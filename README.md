@@ -21,6 +21,7 @@ Each week new pages are added and styles updated as I work through the course as
 - [Advanced Gradients and @property](unit-3/gradients-advanced/)
 - [Custom Media Queries](unit-2/custom-media-queries/)
 - [Logical Properties and Writing Modes](unit-4/logical-properties/)
+- [CSS Masonry Layout](unit-4/css-masonry-layout/)
 
 ## CSS Architecture
 
@@ -54,8 +55,18 @@ css/
 ├── team-teaching/          # Loaded only by Team Teaching demos
 │   ├── gradients-advanced.css
 │   ├── custom-media-queries.css
-│   └── logical-properties.css
+│   ├── logical-properties.css
+│   └── css-masonry-layout.css
 └── main.css                # Layer order + shared imports
+
+js/
+├── theme-preference.js
+├── team-teaching/
+│   ├── logical-properties.js
+│   └── css-masonry-layout.js
+└── vendor/                 # Third-party libraries (committed for GitHub Pages)
+    ├── masonry.pkgd.min.js # Masonry.js v4.2.2
+    └── masonry.LICENSE.txt # MIT license / attribution
 ```
 
 ### Cascade layers
@@ -78,7 +89,20 @@ These sheets keep topic-specific or intentional overrides. They should not resta
 
 ### Team Teaching styles
 
-Demo pages load `css/main.css` plus a demo sheet. Authored demo CSS stays under `css/team-teaching/`. Most demos load that authored sheet directly; demos that need Lightning CSS for unsupported features load the compiled output from `dist/` instead. Demo HTML lives in the matching unit directory (for example `unit-3/gradients-advanced/` or `unit-4/logical-properties/`). Demos reuse `.page-shell`, shared navigation, and the theme menu. The Logical Properties demo uses native CSS only—no compilation step.
+Demo pages load `css/main.css` plus a demo sheet. Authored demo CSS stays under `css/team-teaching/`. Most demos load that authored sheet directly; demos that need Lightning CSS for unsupported features load the compiled output from `dist/` instead. Demo HTML lives in the matching unit directory (for example `unit-3/gradients-advanced/`, `unit-4/logical-properties/`, or `unit-4/css-masonry-layout/`). Demos reuse `.page-shell`, shared navigation, and the theme menu. The Logical Properties and CSS Masonry Layout demos use native CSS only—no compilation step.
+
+### CSS Masonry Layout
+
+`unit-4/css-masonry-layout/` compares four approaches with the same nine numbered cards:
+
+1. Standard CSS Grid (gap problem)
+2. CSS Columns (tighter packing; column-first keyboard order)
+3. Masonry.js shortest-column packing
+4. Native `display: grid-lanes` with progressive enhancement
+
+**Masonry.js:** The demo hosts **Masonry PACKAGED v4.2.2** locally at `js/vendor/masonry.pkgd.min.js` (MIT License; see `js/vendor/masonry.LICENSE.txt`). It is loaded only on the masonry teaching page—no CDN and no jQuery. When the library is unavailable, `.msn-masonry` keeps a standard CSS Grid fallback.
+
+**Native grid-lanes:** `.msn-native` defaults to `display: grid`. Inside `@supports (display: grid-lanes)`, it upgrades to `display: grid-lanes`. A CSS-only support indicator reports whether native masonry or the Grid fallback is active. This demo does **not** require CSS compilation.
 
 ### Shared content cards (logical properties)
 
