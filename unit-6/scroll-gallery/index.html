@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scroll Galleries and SVG Controls</title>
+    <script src="../../js/theme-preference.js"></script>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/team-teaching/scroll-gallery.css">
+</head>
+<body class="page-shell">
+    <nav class="site-nav">
+        <a href="../../index.html">&larr; Home</a>
+        <details class="theme-menu">
+            <summary class="theme-control">
+                <span class="visually-hidden">Color scheme</span>
+            </summary>
+            <div class="theme-extra" role="group" aria-label="Choose color scheme">
+                <label class="theme-control theme-pick" data-theme-pick="light">
+                    <input name="theme-preference" type="radio" value="light">
+                    <span aria-hidden="true">&#9788;&#65039;</span>
+                    <span class="visually-hidden">Light</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="system">
+                    <input name="theme-preference" type="radio" value="system">
+                    <span aria-hidden="true">&#9881;&#65039;</span>
+                    <span class="visually-hidden">System default</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="dark">
+                    <input name="theme-preference" type="radio" value="dark">
+                    <span aria-hidden="true">&#127766;</span>
+                    <span class="visually-hidden">Dark</span>
+                </label>
+            </div>
+        </details>
+    </nav>
+
+    <header class="page-header">
+        <h1>Scroll Galleries and SVG Controls</h1>
+        <p>
+            Build an accessible, CSS-first horizontal scroll gallery starting
+            from a native overflow baseline, then progressively layer scroll
+            snapping, SVG navigation controls, smooth anchor links, overscroll
+            containment, and reduced-motion safeguards.
+        </p>
+    </header>
+
+    <main>
+        <section
+            class="sg-section"
+            id="sg-intro"
+            aria-labelledby="sg-intro-heading"
+        >
+            <h2 id="sg-intro-heading">1. Introduction to Horizontal Scroll Galleries</h2>
+            <p class="sg-section-intro">
+                Horizontal scroll galleries let readers browse a collection of
+                related cards without stacking a long vertical list or loading a
+                heavy carousel library. At its core, a CSS scroll gallery relies
+                on a single-row flex layout paired with
+                <code>overflow-x: auto</code> so the browser handles touch
+                gestures, trackpad panning, scrollbar dragging, and keyboard
+                scrolling natively.
+            </p>
+            <p class="sg-section-intro">
+                Building from that native overflow baseline lets you layer CSS
+                scroll snapping, progressive JavaScript SVG controls, smooth
+                anchor navigation, overscroll containment, and reduced-motion
+                guards without sacrificing usability when scripting is disabled.
+            </p>
+        </section>
+
+        <section
+            class="sg-section"
+            id="sg-gallery-section"
+            aria-labelledby="sg-gallery-heading"
+        >
+            <h2 id="sg-gallery-heading">2. Interactive Scroll Gallery</h2>
+            <p class="sg-section-intro">
+                Scroll horizontally through six previous WDD 331R portfolio
+                teaching topics using the Previous/Next buttons, a trackpad,
+                touch swipe, scrollbar, or by focusing the gallery with
+                <kbd>Tab</kbd> and pressing <kbd>&larr;</kbd> and
+                <kbd>&rarr;</kbd>. Toggle each demonstration setting
+                independently to compare free scrolling, CSS scroll snapping,
+                SVG controls, and smooth scrolling.
+            </p>
+
+            <div
+                class="sg-gallery-shell"
+                id="sg-gallery-shell"
+                data-snap="on"
+                data-controls="on"
+            >
+                <div class="sg-toolbar">
+                    <fieldset class="sg-demo-toggles">
+                        <legend class="sg-demo-legend">Demonstration settings</legend>
+                        <div class="sg-toggle-list">
+                            <label class="sg-toggle-option">
+                                <input
+                                    type="checkbox"
+                                    id="sg-toggle-snap"
+                                    checked
+                                >
+                                <span>Enable scroll snapping</span>
+                            </label>
+                            <label class="sg-toggle-option">
+                                <input
+                                    type="checkbox"
+                                    id="sg-toggle-controls"
+                                    checked
+                                >
+                                <span>Show SVG navigation controls</span>
+                            </label>
+                            <label class="sg-toggle-option">
+                                <input
+                                    type="checkbox"
+                                    id="sg-toggle-smooth"
+                                    checked
+                                >
+                                <span>Enable smooth scrolling</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div
+                        class="sg-nav-controls"
+                        id="sg-nav-controls"
+                        role="group"
+                        aria-label="Gallery navigation"
+                    >
+                        <button
+                            type="button"
+                            class="sg-nav-btn"
+                            id="sg-prev-btn"
+                            aria-label="Previous"
+                            aria-controls="sg-gallery-viewport"
+                        >
+                            <svg
+                                aria-hidden="true"
+                                focusable="false"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M15 18l-6-6 6-6"></path>
+                            </svg>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="sg-nav-btn"
+                            id="sg-next-btn"
+                            aria-label="Next"
+                            aria-controls="sg-gallery-viewport"
+                        >
+                            <svg
+                                aria-hidden="true"
+                                focusable="false"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M9 18l6-6-6-6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="sg-viewport"
+                    id="sg-gallery-viewport"
+                    role="region"
+                    aria-label="Portfolio teaching topics horizontal scroll gallery"
+                    tabindex="0"
+                >
+                    <ul class="sg-track">
+                        <li class="sg-card-item">
+                            <article class="sg-card" id="sg-card-1">
+                                <div
+                                    class="sg-visual"
+                                    data-visual="gradients"
+                                    aria-hidden="true"
+                                ></div>
+                                <div class="sg-card-body">
+                                    <span class="sg-card-number">01</span>
+                                    <h3 class="sg-card-title">Advanced Gradients</h3>
+                                    <p class="sg-card-desc">
+                                        Layer linear, radial, and conic gradients
+                                        with OKLCH color interpolation to craft
+                                        expressive surfaces purely in CSS.
+                                    </p>
+                                </div>
+                            </article>
+                        </li>
+
+                        <li class="sg-card-item">
+                            <article class="sg-card" id="sg-card-2">
+                                <div
+                                    class="sg-visual"
+                                    data-visual="logical"
+                                    aria-hidden="true"
+                                ></div>
+                                <div class="sg-card-body">
+                                    <span class="sg-card-number">02</span>
+                                    <h3 class="sg-card-title">Logical Properties</h3>
+                                    <p class="sg-card-desc">
+                                        Replace physical left/right spacing and
+                                        sizing with flow-relative inline and block
+                                        properties that adapt to writing modes.
+                                    </p>
+                                </div>
+                            </article>
+                        </li>
+
+                        <li class="sg-card-item">
+                            <article class="sg-card" id="sg-card-3">
+                                <div
+                                    class="sg-visual"
+                                    data-visual="masonry"
+                                    aria-hidden="true"
+                                ></div>
+                                <div class="sg-card-body">
+                                    <span class="sg-card-number">03</span>
+                                    <h3 class="sg-card-title">CSS Masonry Layout</h3>
+                                    <p class="sg-card-desc">
+                                        Pack variable-height cards tightly across
+                                        columns to eliminate uneven vertical gaps in
+                                        content-rich layouts.
+                                    </p>
+                                </div>
+                            </article>
+                        </li>
+
+                        <li class="sg-card-item">
+                            <article class="sg-card" id="sg-card-4">
+                                <div
+                                    class="sg-visual"
+                                    data-visual="fonts"
+                                    aria-hidden="true"
+                                ></div>
+                                <div class="sg-card-body">
+                                    <span class="sg-card-number">04</span>
+                                    <h3 class="sg-card-title">Font Subsetting</h3>
+                                    <p class="sg-card-desc">
+                                        Trim unused glyphs from WOFF2 files and pair
+                                        subsets with <code>unicode-range</code> for
+                                        smaller payloads and faster text rendering.
+                                    </p>
+                                </div>
+                            </article>
+                        </li>
+
+                        <li class="sg-card-item">
+                            <article class="sg-card" id="sg-card-5">
+                                <div
+                                    class="sg-visual"
+                                    data-visual="interpolate"
+                                    aria-hidden="true"
+                                ></div>
+                                <div class="sg-card-body">
+                                    <span class="sg-card-number">05</span>
+                                    <h3 class="sg-card-title">Interpolate Size</h3>
+                                    <p class="sg-card-desc">
+                                        Opt into <code>interpolate-size: allow-keywords</code>
+                                        so intrinsic heights like <code>auto</code>
+                                        animate cleanly without fixed pixel hacks.
+                                    </p>
+                                </div>
+                            </article>
+                        </li>
+
+                        <li class="sg-card-item">
+                            <article class="sg-card" id="sg-card-6">
+                                <div
+                                    class="sg-visual"
+                                    data-visual="transitions"
+                                    aria-hidden="true"
+                                ></div>
+                                <div class="sg-card-body">
+                                    <span class="sg-card-number">06</span>
+                                    <h3 class="sg-card-title">View Transitions API</h3>
+                                    <p class="sg-card-desc">
+                                        Capture before-and-after snapshots around
+                                        DOM updates to crossfade or morph shared
+                                        elements smoothly between views.
+                                    </p>
+                                </div>
+                            </article>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sg-anchor-bar">
+                    <a
+                        class="sg-anchor-link"
+                        id="sg-jump-to-anchors"
+                        href="#sg-anchor-nav"
+                    >
+                        Jump to Smooth Anchor Navigation
+                        <span aria-hidden="true">&darr;</span>
+                    </a>
+                    <a
+                        class="sg-anchor-link"
+                        id="sg-jump-to-overscroll"
+                        href="#sg-overscroll"
+                    >
+                        Jump to Overscroll &amp; Chaining
+                        <span aria-hidden="true">&darr;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="sg-section"
+            id="sg-svg-controls"
+            aria-labelledby="sg-svg-controls-heading"
+        >
+            <h2 id="sg-svg-controls-heading">3. SVG Controls and JavaScript Scrolling</h2>
+            <p class="sg-section-intro">
+                Adding Previous and Next buttons gives mouse and keyboard users
+                an obvious way to step through a horizontal gallery while
+                keeping native CSS scrolling intact. Accessible controls combine
+                semantic HTML buttons, decorative inline SVGs, dynamic step
+                measurement, and intentional scroll-snap behavior.
+            </p>
+
+            <dl class="sg-concept-grid">
+                <div class="sg-concept-card">
+                    <dt>Buttons rather than links for scroll actions</dt>
+                    <dd>
+                        Stepping a gallery forward or backward triggers an
+                        in-page UI action rather than navigating to a new URL.
+                        Using <code>&lt;button type=&quot;button&quot;&gt;</code>
+                        provides native <kbd>Enter</kbd> and <kbd>Space</kbd>
+                        activation, built-in <code>disabled</code> semantics at
+                        scroll boundaries, and prevents unintended form
+                        submission.
+                    </dd>
+                </div>
+
+                <div class="sg-concept-card">
+                    <dt>How assistive technology announces buttons vs. links</dt>
+                    <dd>
+                        Screen readers announce <code>&lt;button&gt;</code>
+                        elements with the <strong>button</strong> role
+                        (signaling an interactive command on the current page),
+                        whereas <code>&lt;a href&gt;</code> elements are
+                        announced as <strong>link</strong> (signaling navigation
+                        to another location and appearing in the screen
+                        reader&rsquo;s Links list).
+                    </dd>
+                </div>
+
+                <div class="sg-concept-card">
+                    <dt>Accessible names via <code>aria-label</code></dt>
+                    <dd>
+                        Because icon-only buttons contain no visible text label,
+                        <code>aria-label=&quot;Previous&quot;</code> and
+                        <code>aria-label=&quot;Next&quot;</code> supply clear
+                        computed accessible names, while
+                        <code>aria-controls=&quot;sg-gallery-viewport&quot;</code>
+                        associates each button with the scroll container it
+                        controls.
+                    </dd>
+                </div>
+
+                <div class="sg-concept-card">
+                    <dt>Hiding decorative SVGs with <code>aria-hidden</code> and <code>focusable=&quot;false&quot;</code></dt>
+                    <dd>
+                        The chevron icon is purely visual reinforcement for the
+                        button&rsquo;s label. Setting
+                        <code>aria-hidden=&quot;true&quot;</code> excludes the
+                        SVG from the accessibility tree so assistive technology
+                        does not announce raw graphics, and
+                        <code>focusable=&quot;false&quot;</code> prevents legacy
+                        browsers from creating an extra tab stop inside the
+                        button.
+                    </dd>
+                </div>
+
+                <div class="sg-concept-card">
+                    <dt>Theme-aware icons with <code>stroke=&quot;currentColor&quot;</code></dt>
+                    <dd>
+                        Setting <code>stroke=&quot;currentColor&quot;</code>
+                        makes the SVG chevron inherit the button&rsquo;s
+                        computed <code>color</code> property. Whenever the
+                        button switches between light, dark, hover, or disabled
+                        states, the icon color updates automatically with no
+                        separate icon CSS rules.
+                    </dd>
+                </div>
+
+                <div class="sg-concept-card">
+                    <dt>Dynamic step sizing: <code>offsetWidth</code> + computed gap</dt>
+                    <dd>
+                        Each click measures the first card item&rsquo;s current
+                        <code>offsetWidth</code> and adds the flex track&rsquo;s
+                        computed horizontal gap parsed with
+                        <code>parseFloat()</code>. Recalculating on every
+                        activation avoids hardcoded pixel assumptions and stays
+                        accurate after viewport resizing, orientation changes,
+                        or zoom adjustments.
+                    </dd>
+                </div>
+            </dl>
+
+            <div class="sg-code-grid">
+                <div class="sg-code-card">
+                    <h3>Accessible SVG button markup</h3>
+                    <pre class="sg-code-block"><code>&lt;button
+    type="button"
+    class="sg-nav-btn"
+    aria-label="Previous"
+    aria-controls="sg-gallery-viewport"
+&gt;
+    &lt;svg
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    &gt;
+        &lt;path d="M15 18l-6-6 6-6"&gt;&lt;/path&gt;
+    &lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+                </div>
+
+                <div class="sg-code-card">
+                    <h3>Dynamic card-step calculation with <code>scrollBy()</code></h3>
+                    <pre class="sg-code-block"><code>function getCardStep() {
+    const firstCard = track.querySelector(".sg-card-item");
+    if (!firstCard) return 0;
+
+    const styles = window.getComputedStyle(track);
+    const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+    return firstCard.offsetWidth + gap;
+}
+
+function scrollGallery(direction) {
+    const cardStep = getCardStep();
+    if (!cardStep) return;
+
+    const prefersReduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    viewport.scrollBy({
+        left: direction * cardStep,
+        behavior: prefersReduced || !smoothEnabled
+            ? "instant"
+            : "smooth"
+    });
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="sg-compare-grid">
+                <article class="sg-compare-card">
+                    <h3><code>scroll-snap-type: x mandatory</code> (used here)</h3>
+                    <p>
+                        Always settles on a snap point whenever scrolling stops.
+                        Ideal for card galleries where every swipe, scrollbar
+                        release, or button step should land cleanly aligned with
+                        a card edge rather than stopping halfway across a card.
+                    </p>
+                </article>
+
+                <article class="sg-compare-card">
+                    <h3><code>scroll-snap-type: x proximity</code></h3>
+                    <p>
+                        Only snaps when the resting scroll position is already
+                        close to a snap point; otherwise the browser lets the
+                        user stop freely in between. Better suited to wide
+                        sections or long content where strict snapping could
+                        feel restrictive.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section
+            class="sg-section"
+            id="sg-anchor-nav"
+            aria-labelledby="sg-anchor-nav-heading"
+        >
+            <h2 id="sg-anchor-nav-heading">4. Smooth Anchor Navigation</h2>
+            <p class="sg-section-intro">
+                In-page fragment links (such as
+                <code>href=&quot;#sg-gallery-section&quot;</code>) navigate the
+                document to a target landmark while updating the URL hash and
+                browser history. Enabling <code>scroll-behavior: smooth</code>
+                on <code>html</code> inside a reduced-motion guard turns those
+                abrupt jumps into smooth transitions without any JavaScript.
+            </p>
+
+            <div class="sg-anchor-demo-card">
+                <p class="sg-anchor-demo-copy">
+                    Use the return anchor below to navigate back to Section 2,
+                    then try toggling <strong>Enable smooth scrolling</strong>
+                    in the gallery toolbar to compare smooth CSS anchor
+                    navigation against instantaneous jumps.
+                </p>
+                <div class="sg-anchor-bar">
+                    <a
+                        class="sg-anchor-link"
+                        id="sg-back-to-gallery"
+                        href="#sg-gallery-section"
+                    >
+                        <span aria-hidden="true">&uarr;</span>
+                        Back to Interactive Scroll Gallery
+                    </a>
+                    <a
+                        class="sg-anchor-link"
+                        id="sg-jump-to-reduced-motion"
+                        href="#sg-reduced-motion"
+                    >
+                        Jump to Reduced-Motion Accessibility
+                        <span aria-hidden="true">&darr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="sg-compare-grid sg-compare-grid--spaced">
+                <article class="sg-compare-card">
+                    <h3>Anchor links navigate to a location</h3>
+                    <p>
+                        An <code>&lt;a href=&quot;#section-id&quot;&gt;</code>
+                        moves the reader to a named destination in the document,
+                        adds a hash entry to browser history, and is announced
+                        by assistive technology as a <strong>link</strong>.
+                        Adding <code>scroll-margin-block-start</code> to target
+                        sections keeps headings comfortably clear of top
+                        navigation bars.
+                    </p>
+                </article>
+
+                <article class="sg-compare-card">
+                    <h3>Gallery buttons perform a scrolling action</h3>
+                    <p>
+                        The Previous and Next controls use
+                        <code>&lt;button type=&quot;button&quot;&gt;</code>
+                        because they step an existing container forward or
+                        backward rather than navigating to a new address or
+                        landmark. They do not alter the URL hash and are
+                        announced as <strong>buttons</strong>.
+                    </p>
+                </article>
+            </div>
+
+            <div class="sg-code-card">
+                <h3>CSS smooth anchor scrolling with reduced-motion guard</h3>
+                <pre class="sg-code-block"><code>@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+.sg-section {
+    scroll-margin-block-start: var(--space-lg);
+}</code></pre>
+            </div>
+        </section>
+
+        <section
+            class="sg-section"
+            id="sg-overscroll"
+            aria-labelledby="sg-overscroll-heading"
+        >
+            <h2 id="sg-overscroll-heading">5. Overscroll Behavior and Scroll Chaining</h2>
+            <p class="sg-section-intro">
+                When a scrollable container reaches its start or end boundary,
+                browsers normally pass remaining wheel or touch momentum upward
+                to the next scrollable ancestor&mdash;a behavior called
+                <strong>scroll chaining</strong>. The
+                <code>overscroll-behavior</code> property lets you contain that
+                boundary handoff intentionally.
+            </p>
+
+            <div class="sg-note">
+                <h3>Why the gallery uses <code>overscroll-behavior-x: contain</code></h3>
+                <p>
+                    The horizontal gallery in Section 2 declares
+                    <code>overscroll-behavior-x: contain</code> so horizontal
+                    swipes at the first or last card do not trigger browser
+                    back/forward history gestures or chain horizontally into
+                    parent containers. Scoping containment strictly to the
+                    <code>x</code> axis preserves natural vertical page
+                    scrolling whenever a pointer or finger rests over the
+                    gallery.
+                </p>
+            </div>
+
+            <div
+                class="sg-chain-demo"
+                id="sg-chain-demo"
+                data-chaining="contain"
+            >
+                <div class="sg-chain-controls">
+                    <label class="sg-toggle-option">
+                        <input
+                            type="checkbox"
+                            id="sg-toggle-chaining"
+                            checked
+                        >
+                        <span>Prevent scroll chaining</span>
+                    </label>
+
+                    <div
+                        class="sg-chain-readout"
+                        id="sg-chain-readout"
+                        aria-live="polite"
+                    >
+                        <span>
+                            Inner scroll:
+                            <strong id="sg-inner-scroll-val">0 / 0 px</strong>
+                        </span>
+                        <span>
+                            Outer scroll:
+                            <strong id="sg-outer-scroll-val">0 / 0 px</strong>
+                        </span>
+                    </div>
+                </div>
+
+                <ol class="sg-chain-steps">
+                    <li>
+                        <strong>Reproduce the bug:</strong> Uncheck
+                        <em>Prevent scroll chaining</em>
+                        (<code>overscroll-behavior: auto</code>), place your
+                        cursor inside the nested drawer below, scroll to its
+                        bottom, and keep scrolling the mouse wheel&mdash;watch
+                        the outer page begin scrolling too.
+                    </li>
+                    <li>
+                        <strong>Demonstrate the fix:</strong> Re-check
+                        <em>Prevent scroll chaining</em>
+                        (<code>overscroll-behavior: contain</code>), scroll the
+                        inner drawer to its top or bottom boundary, and keep
+                        scrolling&mdash;the outer page stays locked in place.
+                    </li>
+                </ol>
+
+                <div
+                    class="sg-chain-outer"
+                    id="sg-chain-outer"
+                    role="region"
+                    aria-label="Simulated background page scroll container"
+                    tabindex="0"
+                >
+                    <div class="sg-chain-outer-header">
+                        <span class="sg-chain-badge">Outer container</span>
+                        <span class="sg-chain-label">Simulated background page (scrolls vertically)</span>
+                    </div>
+
+                    <p class="sg-chain-filler">
+                        Background page introduction: imagine a long article or
+                        dashboard sitting behind an open modal or sidebar
+                        drawer. While reading inside the drawer, unintended
+                        scroll chaining shifts this background content out from
+                        under the reader.
+                    </p>
+
+                    <div class="sg-chain-drawer-frame">
+                        <div class="sg-chain-drawer-header">
+                            <span class="sg-chain-badge sg-chain-badge--accent">Inner container</span>
+                            <span class="sg-chain-label">Simulated modal / drawer content</span>
+                        </div>
+
+                        <div
+                            class="sg-chain-inner"
+                            id="sg-chain-inner"
+                            role="region"
+                            aria-label="Simulated modal drawer scroll container"
+                            tabindex="0"
+                        >
+                            <p>
+                                <strong>Item 1 &mdash; Scroll inside this panel:</strong>
+                                Hover over this box and use your mouse wheel or
+                                trackpad to scroll downward to the end of the
+                                list.
+                            </p>
+                            <p>
+                                <strong>Item 2 &mdash; Native browser behavior:</strong>
+                                No JavaScript wheel listeners are attached here.
+                                The checkbox simply toggles
+                                <code>overscroll-behavior: contain</code> and
+                                <code>overscroll-behavior: auto</code> on this
+                                inner container.
+                            </p>
+                            <p>
+                                <strong>Item 3 &mdash; Boundary handoff:</strong>
+                                With <code>auto</code>, reaching the bottom of
+                                this drawer hands remaining scroll momentum to
+                                the outer container automatically.
+                            </p>
+                            <p>
+                                <strong>Item 4 &mdash; Contained boundary:</strong>
+                                With <code>contain</code>, scrolling stops
+                                cleanly at this drawer&rsquo;s top and bottom
+                                edges without disturbing the background page.
+                            </p>
+                            <p>
+                                <strong>Item 5 &mdash; Bottom boundary reached:</strong>
+                                Keep scrolling one or two wheel notches past
+                                this line and watch the Outer scroll readout
+                                above.
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="sg-chain-filler">
+                        Lower background page section 1: when scroll chaining
+                        is active, continuing to scroll past the bottom of the
+                        inner drawer pulls this lower background content into
+                        view unexpectedly.
+                    </p>
+                    <p class="sg-chain-filler">
+                        Lower background page section 2: extra background
+                        content ensures the outer container has generous
+                        vertical scroll range so chaining is easy to observe in
+                        real time.
+                    </p>
+                    <p class="sg-chain-filler">
+                        Lower background page section 3: end of simulated
+                        background page.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="sg-section"
+            id="sg-reduced-motion"
+            aria-labelledby="sg-reduced-motion-heading"
+        >
+            <h2 id="sg-reduced-motion-heading">6. Reduced-Motion Accessibility</h2>
+            <p class="sg-section-intro">
+                Smooth scrolling motion can trigger discomfort or vestibular
+                symptoms for people who have enabled reduced motion in their
+                operating system. Respecting
+                <code>prefers-reduced-motion</code> requires guarding both CSS
+                anchor navigation and JavaScript <code>scrollBy()</code> calls
+                so OS preferences always take precedence over page settings.
+            </p>
+
+            <p
+                class="sg-motion-status"
+                id="sg-motion-status"
+                role="status"
+                data-reduced="false"
+            >
+                Current media query state:
+                <strong id="sg-motion-status-text">prefers-reduced-motion: no-preference</strong>
+                (updates live when toggled in DevTools).
+            </p>
+
+            <dl class="sg-concept-grid">
+                <div class="sg-concept-card">
+                    <dt>CSS guard for anchor navigation</dt>
+                    <dd>
+                        Wrapping <code>html { scroll-behavior: smooth; }</code>
+                        inside
+                        <code>@media (prefers-reduced-motion: no-preference)</code>
+                        opts into smooth anchor scrolling only when the user has
+                        not requested reduced motion. When reduced motion is
+                        active, the rule does not apply and anchor links jump
+                        instantaneously.
+                    </dd>
+                </div>
+
+                <div class="sg-concept-card">
+                    <dt>JavaScript guard for <code>scrollBy()</code></dt>
+                    <dd>
+                        Inside <code>scrollGallery()</code>, the script checks
+                        <code>window.matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;).matches</code>
+                        on every button activation. Whenever reduced motion is
+                        active, it passes
+                        <code>behavior: &quot;instant&quot;</code> even if the
+                        <em>Enable smooth scrolling</em> checkbox is checked,
+                        with no page reload required.
+                    </dd>
+                </div>
+
+                <div class="sg-concept-card">
+                    <dt>Why both CSS and JavaScript guards are necessary</dt>
+                    <dd>
+                        CSS <code>scroll-behavior</code> governs native anchor
+                        jumps and <code>behavior: &quot;auto&quot;</code>
+                        scrolls, but an explicit JavaScript call like
+                        <code>scrollBy({ behavior: &quot;smooth&quot; })</code>
+                        overrides the CSS setting. Guarding only CSS would still
+                        animate button clicks; guarding only JS would still
+                        animate anchor links.
+                    </dd>
+                </div>
+
+                <div class="sg-concept-card">
+                    <dt>How to emulate reduced motion in DevTools</dt>
+                    <dd>
+                        Open Chrome or Edge DevTools, press
+                        <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> (or
+                        <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> on macOS),
+                        run <strong>Show Rendering</strong>, and set
+                        <strong>Emulate CSS media feature prefers-reduced-motion</strong>
+                        to <code>prefers-reduced-motion: reduce</code>. Test the
+                        anchor links and Previous/Next buttons immediately
+                        without reloading.
+                    </dd>
+                </div>
+            </dl>
+
+            <div class="sg-code-grid">
+                <div class="sg-code-card">
+                    <h3>CSS guard used in this demo</h3>
+                    <pre class="sg-code-block"><code>@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+html[data-sg-smooth="off"] {
+    scroll-behavior: auto;
+}</code></pre>
+                </div>
+
+                <div class="sg-code-card">
+                    <h3>JavaScript guard used in <code>scrollGallery()</code></h3>
+                    <pre class="sg-code-block"><code>const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+viewport.scrollBy({
+    left: direction * cardStep,
+    behavior: prefersReduced || !smoothEnabled
+        ? "instant"
+        : "smooth"
+});</code></pre>
+                </div>
+            </div>
+
+            <div class="sg-note">
+                <h3>Full functionality remains intact without smooth animation</h3>
+                <p>
+                    Disabling smooth scrolling removes only the animated glide.
+                    Mandatory CSS scroll snapping, responsive card stepping,
+                    Previous/Next boundary states, keyboard navigation, and
+                    in-page anchor links all remain completely functional with
+                    immediate, predictable positioning.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <p>Scroll Galleries and SVG Controls &mdash; WDD 331R Team Teaching demo.</p>
+    </footer>
+
+    <script src="../../js/team-teaching/scroll-gallery.js"></script>
+</body>
+</html>

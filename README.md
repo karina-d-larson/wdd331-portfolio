@@ -24,6 +24,8 @@ Each week new pages are added and styles updated as I work through the course as
 - [CSS Masonry Layout](unit-4/css-masonry-layout/)
 - [Font Subsetting and Performance](unit-5/font-subsetting/)
 - [Interpolate Size and Intrinsic Height Transitions](unit-5/interpolate-size/)
+- [View Transitions API](unit-6/view-transitions/)
+- [Scroll Galleries and SVG Controls](unit-6/scroll-gallery/)
 
 ## CSS Architecture
 
@@ -60,7 +62,9 @@ css/
 │   ├── logical-properties.css
 │   ├── css-masonry-layout.css
 │   ├── font-subsetting.css
-│   └── interpolate-size.css
+│   ├── interpolate-size.css
+│   ├── view-transitions.css
+│   └── scroll-gallery.css
 └── main.css                # Layer order + shared imports
 
 js/
@@ -69,7 +73,9 @@ js/
 │   ├── logical-properties.js
 │   ├── css-masonry-layout.js
 │   ├── font-subsetting.js
-│   └── interpolate-size.js
+│   ├── interpolate-size.js
+│   ├── view-transitions.js
+│   └── scroll-gallery.js
 └── vendor/                 # Third-party libraries (committed for GitHub Pages)
     ├── masonry.pkgd.min.js # Masonry.js v4.2.2
     └── masonry.LICENSE.txt # MIT license / attribution
@@ -77,6 +83,12 @@ js/
 unit-5/
 └── interpolate-size/
     └── index.html          # Interpolate Size and Intrinsic Height Transitions demo
+
+unit-6/
+├── view-transitions/
+│   └── index.html          # View Transitions API demo
+└── scroll-gallery/
+    └── index.html          # Scroll Galleries and SVG Controls demo
 
 assets/
 └── fonts/
@@ -164,6 +176,30 @@ This demo uses native CSS only—no CSS compilation step.
 - **Minimal JavaScript scope:** `js/team-teaching/interpolate-size.js` is used solely to synchronize the Section 3 Expand/Collapse comparison button (`aria-expanded`, label state, and `inert` on collapsed panels). It does not control or animate the native `<details>` accordion, which works without JavaScript.
 - **Fallback and reduced motion:** Browsers without keyword interpolation retain full native `<details>`/`<summary>` functionality with instant height changes, and a CSS-only `@supports` indicator reports feature support. `@media (prefers-reduced-motion: reduce)` disables transitions across `::details-content`, `.panel`, and both comparison panels.
 - **No build step or dependencies:** This demo uses native CSS and vanilla JavaScript only—no CSS compilation and no additional dependencies are required.
+
+### View Transitions API
+
+`unit-6/view-transitions/` demonstrates the same-document View Transitions API through an interactive card-gallery-to-detail view with live mode and speed controls, lifecycle explanations, and progressive enhancement notes.
+
+- **Transition modes:** Supports **No transition** (instantaneous DOM updates), **Default View Transition** (initial selection; browser-generated root crossfade via `document.startViewTransition()`), and **Named View Transition** (shared-element position, size, and appearance transitions for the selected card's visual and title).
+- **Animation speeds:** Supports **Default speed** (initial selection; native browser timing) and **Slow motion** (`1.5s` with `cubic-bezier(0.22, 1, 0.36, 1)`), applied to both Default and Named View Transition modes while having no effect in No transition mode.
+- **Dynamic element naming:** In Named View Transition mode, `js/team-teaching/view-transitions.js` assigns unique per-card `view-transition-name` values (`vt-visual-<id>` and `vt-title-<id>`) to the outgoing elements before snapshot capture and transfers them to the matching incoming elements during the DOM update callback, then clears all temporary names once the transition settles (including skipped or rejected transitions).
+- **Pseudo-element customization:** `css/team-teaching/view-transitions.css` customizes `:root[data-vt-speed="slow"]::view-transition-group(*)`, `::view-transition-old(*)`, and `::view-transition-new(*)` so root and dynamically named groups stay synchronized with their old/new snapshot animations without manual transforms or JavaScript animation loops.
+- **Accessibility and robustness:** Uses native `<button type="button">` cards, native `hidden` visibility (preserved by CSS so hidden views are never keyboard-focusable), focus transfer to `#vt-detail-title` on open and restoration to the selected card on **Back to Cards**, transition-in-flight locking to prevent overlapping transitions during rapid interactions, single-execution DOM update guards, and dual reduced-motion protection (both a JavaScript `prefers-reduced-motion: reduce` bypass and a CSS pseudo-element safeguard—slow motion never overrides reduced motion).
+- **Progressive enhancement & cross-document scope:** Uses `typeof document.startViewTransition === "function"` feature detection with live status messaging and falls back to instantaneous DOM updates where unsupported. Section 5 explains cross-document transitions (`@view-transition { navigation: auto; }`) as an illustrative concept only—cross-document transitions are **not** implemented in this demo or enabled across the portfolio.
+- **No build step or dependencies:** Uses native CSS and vanilla JavaScript only—no CSS compilation and no external assets or dependencies.
+
+### Scroll Galleries and SVG Controls
+
+`unit-6/scroll-gallery/` demonstrates a progressive horizontal scroll gallery with CSS scroll snapping, accessible inline SVG controls, smooth anchor navigation, overscroll containment, nested scroll chaining, and reduced-motion safeguards.
+
+- **Mandatory scroll snapping & scroll padding:** `.sg-viewport` uses `overflow-x: auto`, `scroll-snap-type: x mandatory`, and `scroll-padding-inline: var(--space-xs)` paired with `scroll-snap-align: start` on `.sg-card-item` so responsive non-shrinking cards (`flex: 0 0 min(280px, 78vw)`) align consistently with the gallery's inline padding while preserving native scrollbar, touch, trackpad, and keyboard scrolling.
+- **Accessible SVG buttons & dynamic stepping:** Previous and Next controls use native `<button type="button">` elements with `aria-label="Previous"` / `aria-label="Next"`, `aria-controls="sg-gallery-viewport"`, `44 × 44px` touch targets, and inline SVG chevrons (`aria-hidden="true"`, `focusable="false"`, `stroke="currentColor"`). On each activation, `js/team-teaching/scroll-gallery.js` recalculates the step distance from the first card's `offsetWidth` plus the `.sg-track` computed gap (`parseFloat()`), scrolls via `viewport.scrollBy()`, and updates start/end `disabled` boundary states on scroll and resize.
+- **Independent demonstration settings:** Three gallery checkboxes (**Enable scroll snapping**, **Show SVG navigation controls**, and **Enable smooth scrolling**), enabled by default, toggle data attributes independently so free scrolling, snapping, SVG controls, and smooth scrolling can be demonstrated one layer at a time.
+- **Smooth anchor navigation & horizontal overscroll containment:** In-page anchor links navigate between the gallery and lower sections with `scroll-margin-block-start` on `.sg-section` and `@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }`. The gallery viewport uses `overscroll-behavior-x: contain` to prevent horizontal overscroll chaining without restricting vertical page scrolling.
+- **Nested scroll chaining demonstration:** Section 5 provides genuinely scrollable nested outer (background page) and inner (modal/drawer) vertical containers with a **Prevent scroll chaining** checkbox toggling `overscroll-behavior: contain` vs. `overscroll-behavior: auto` and a passive scroll position readout (no simulated wheel handlers).
+- **Dual reduced-motion guards:** Both CSS (`@media (prefers-reduced-motion: no-preference)`) and JavaScript (`window.matchMedia("(prefers-reduced-motion: reduce)").matches` checked on every button activation) guard smooth scrolling so OS reduced-motion preferences always override the smooth-scrolling checkbox without requiring a page reload, while keeping scroll snapping and gallery navigation fully functional.
+- **No build step or dependencies:** Uses native CSS and vanilla JavaScript only—no CSS compilation and no additional dependencies or external image assets are required.
 
 ### Shared content cards (logical properties)
 
