@@ -23,6 +23,7 @@ Each week new pages are added and styles updated as I work through the course as
 - [Logical Properties and Writing Modes](unit-4/logical-properties/)
 - [CSS Masonry Layout](unit-4/css-masonry-layout/)
 - [Font Subsetting and Performance](unit-5/font-subsetting/)
+- [Interpolate Size and Intrinsic Height Transitions](unit-5/interpolate-size/)
 
 ## CSS Architecture
 
@@ -58,7 +59,8 @@ css/
 │   ├── custom-media-queries.css
 │   ├── logical-properties.css
 │   ├── css-masonry-layout.css
-│   └── font-subsetting.css
+│   ├── font-subsetting.css
+│   └── interpolate-size.css
 └── main.css                # Layer order + shared imports
 
 js/
@@ -66,10 +68,15 @@ js/
 ├── team-teaching/
 │   ├── logical-properties.js
 │   ├── css-masonry-layout.js
-│   └── font-subsetting.js
+│   ├── font-subsetting.js
+│   └── interpolate-size.js
 └── vendor/                 # Third-party libraries (committed for GitHub Pages)
     ├── masonry.pkgd.min.js # Masonry.js v4.2.2
     └── masonry.LICENSE.txt # MIT license / attribution
+
+unit-5/
+└── interpolate-size/
+    └── index.html          # Interpolate Size and Intrinsic Height Transitions demo
 
 assets/
 └── fonts/
@@ -147,6 +154,16 @@ uvx --from "fonttools[woff]" pyftsubset assets/fonts/font-subsetting/Inter-Regul
 ```
 
 This demo uses native CSS only—no CSS compilation step.
+
+### Interpolate Size and Intrinsic Height Transitions
+
+`unit-5/interpolate-size/` demonstrates intrinsic height transitions (`height: 0` to `height: auto`) using native `<details>`/`<summary>` disclosures, a synchronized side-by-side comparison against the traditional `max-height: 1000px` workaround, and progressive enhancement notes.
+
+- **Scoped keyword interpolation:** `:root { interpolate-size: allow-keywords; }` is declared only in `css/team-teaching/interpolate-size.css`, keeping shared portfolio styles unchanged.
+- **Smooth opening and closing with `::details-content`:** Because native `<details>` immediately applies `content-visibility: hidden` to its content slot on close, the accordion progressively enhances inside `@supports (interpolate-size: allow-keywords) and selector(details::details-content)` to transition `height` alongside `content-visibility 0.35s allow-discrete` on `details::details-content`, while setting `.panel` to `height: auto; transition: none;` to avoid competing height transitions.
+- **Minimal JavaScript scope:** `js/team-teaching/interpolate-size.js` is used solely to synchronize the Section 3 Expand/Collapse comparison button (`aria-expanded`, label state, and `inert` on collapsed panels). It does not control or animate the native `<details>` accordion, which works without JavaScript.
+- **Fallback and reduced motion:** Browsers without keyword interpolation retain full native `<details>`/`<summary>` functionality with instant height changes, and a CSS-only `@supports` indicator reports feature support. `@media (prefers-reduced-motion: reduce)` disables transitions across `::details-content`, `.panel`, and both comparison panels.
+- **No build step or dependencies:** This demo uses native CSS and vanilla JavaScript only—no CSS compilation and no additional dependencies are required.
 
 ### Shared content cards (logical properties)
 
