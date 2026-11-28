@@ -22,6 +22,7 @@ Each week new pages are added and styles updated as I work through the course as
 - [Custom Media Queries](unit-2/custom-media-queries/)
 - [Logical Properties and Writing Modes](unit-4/logical-properties/)
 - [CSS Masonry Layout](unit-4/css-masonry-layout/)
+- [Font Subsetting and Performance](unit-5/font-subsetting/)
 
 ## CSS Architecture
 
@@ -56,17 +57,28 @@ css/
 │   ├── gradients-advanced.css
 │   ├── custom-media-queries.css
 │   ├── logical-properties.css
-│   └── css-masonry-layout.css
+│   ├── css-masonry-layout.css
+│   └── font-subsetting.css
 └── main.css                # Layer order + shared imports
 
 js/
 ├── theme-preference.js
 ├── team-teaching/
 │   ├── logical-properties.js
-│   └── css-masonry-layout.js
+│   ├── css-masonry-layout.js
+│   └── font-subsetting.js
 └── vendor/                 # Third-party libraries (committed for GitHub Pages)
     ├── masonry.pkgd.min.js # Masonry.js v4.2.2
     └── masonry.LICENSE.txt # MIT license / attribution
+
+assets/
+└── fonts/
+    └── font-subsetting/    # Inter v4.1 baseline, WOFF2 subsets, and SIL OFL 1.1
+        ├── Inter-Regular.woff2
+        ├── Inter-Regular-latin.woff2
+        ├── Inter-Regular-cyrillic.woff2
+        ├── Inter-Regular-custom.woff2
+        └── LICENSE.txt
 ```
 
 ### Cascade layers
@@ -103,6 +115,38 @@ Demo pages load `css/main.css` plus a demo sheet. Authored demo CSS stays under 
 **Masonry.js:** The demo hosts **Masonry PACKAGED v4.2.2** locally at `js/vendor/masonry.pkgd.min.js` (MIT License; see `js/vendor/masonry.LICENSE.txt`). It is loaded only on the masonry teaching page—no CDN and no jQuery. When the library is unavailable, `.msn-masonry` keeps a standard CSS Grid fallback.
 
 **Native grid-lanes:** `.msn-native` defaults to `display: grid`. Inside `@supports (display: grid-lanes)`, it upgrades to `display: grid-lanes`. A CSS-only support indicator reports whether native masonry or the Grid fallback is active. This demo does **not** require CSS compilation.
+
+### Font Subsetting and Performance
+
+`unit-5/font-subsetting/` demonstrates WOFF2 font subsetting, conditional script loading with `unicode-range`, and native `font-display: block` vs. `font-display: swap` behavior using **Inter v4.1** (Regular, weight `400`, official unhinted web WOFF2 from [rsms/inter v4.1](https://github.com/rsms/inter/releases/tag/v4.1)), licensed under the **SIL Open Font License, Version 1.1** (`assets/fonts/font-subsetting/LICENSE.txt`, no Reserved Font Name).
+
+**Query parameters for isolated testing:**
+
+- `?font=full` (default), `?font=latin`, `?font=custom`, or `?font=off` (disables Section 3 font requests)
+- `?language=en`, `?language=ru`, or `?language=both` (controls Section 4 `InterSplit` `unicode-range` samples; omit for inactive)
+- `?display=block` or `?display=swap` (controls Section 5 `font-display` comparison; omit for inactive)
+- Combine parameters for isolated DevTools Network measurements (for example `?font=off&language=ru`, `?font=off&language=both`, `?font=off&display=block`, or `?font=off&display=swap`).
+
+**Reproducible subset generation (separate preparation step):**
+
+Font subsetting is a one-time offline asset preparation step—it is **not** part of `pnpm build` and does not add Python dependencies to the portfolio build. Subsets were generated from `assets/fonts/font-subsetting/Inter-Regular.woff2` using `uv 0.13.10`, `Python 3.15.2`, `fontTools 4.69.1`, and `brotli 1.2.1`:
+
+```powershell
+uvx --from "fonttools[woff]" pyftsubset assets/fonts/font-subsetting/Inter-Regular.woff2 `
+  --output-file=assets/fonts/font-subsetting/Inter-Regular-latin.woff2 `
+  --flavor=woff2 --unicodes="U+0000-00FF,U+2000-206F" --layout-features="*" --name-IDs="*"
+
+uvx --from "fonttools[woff]" pyftsubset assets/fonts/font-subsetting/Inter-Regular.woff2 `
+  --output-file=assets/fonts/font-subsetting/Inter-Regular-cyrillic.woff2 `
+  --flavor=woff2 --unicodes="U+0400-052F" --layout-features="*" --name-IDs="*"
+
+uvx --from "fonttools[woff]" pyftsubset assets/fonts/font-subsetting/Inter-Regular.woff2 `
+  --output-file=assets/fonts/font-subsetting/Inter-Regular-custom.woff2 `
+  --flavor=woff2 --text="The quick brown fox jumps over the lazy dog. THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG. 0123456789." `
+  --layout-features="*" --name-IDs="*"
+```
+
+This demo uses native CSS only—no CSS compilation step.
 
 ### Shared content cards (logical properties)
 

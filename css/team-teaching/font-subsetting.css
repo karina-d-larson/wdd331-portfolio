@@ -1,0 +1,519 @@
+/*
+ * Font Subsetting and Performance Team Teaching demo.
+ * Shared tokens, reset, base, shell, nav, and theme live in css/main.css.
+ * This sheet keeps only font-subsetting demo styles (fs- prefix).
+ */
+
+@font-face {
+    font-family: "InterFull";
+    src: url("../../assets/fonts/font-subsetting/Inter-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "InterLatin";
+    src: url("../../assets/fonts/font-subsetting/Inter-Regular-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "InterCustom";
+    src: url("../../assets/fonts/font-subsetting/Inter-Regular-custom.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Conditional loading with unicode-range (shared family name) */
+@font-face {
+    font-family: "InterSplit";
+    src: url("../../assets/fonts/font-subsetting/Inter-Regular-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+@font-face {
+    font-family: "InterSplit";
+    src: url("../../assets/fonts/font-subsetting/Inter-Regular-cyrillic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0400-052F;
+}
+
+/* Isolated FOIT vs. FOUT strategies (same full Inter file) */
+@font-face {
+    font-family: "InterBlock";
+    src: url("../../assets/fonts/font-subsetting/Inter-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+}
+
+@font-face {
+    font-family: "InterSwap";
+    src: url("../../assets/fonts/font-subsetting/Inter-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@layer components {
+    .page-header {
+        h1 {
+            color: var(--color-primary);
+        }
+
+        p {
+            color: var(--color-text-muted);
+            max-width: 44rem;
+        }
+    }
+
+    .page-footer {
+        color: var(--color-text-muted);
+        font-size: 0.9375rem;
+        border-block-start: 1px solid var(--color-border);
+    }
+
+    code {
+        font-family: var(--font-family-mono);
+        font-size: 0.9em;
+        color: var(--color-primary);
+    }
+
+    .fs-section {
+        padding-block-end: var(--space-xl);
+        border-block-end: 1px solid var(--color-border);
+
+        &:last-child {
+            padding-block-end: 0;
+            border-block-end: none;
+        }
+
+        h2 {
+            color: var(--color-text);
+            margin-block-end: var(--space-sm);
+        }
+    }
+
+    .fs-section-intro {
+        color: var(--color-text-muted);
+        max-width: 44rem;
+        margin-block-end: var(--space-md);
+    }
+
+    .fs-section--placeholder {
+        .fs-section-intro {
+            margin-block-end: 0;
+            padding: var(--space-md);
+            background-color: color-mix(in oklch, var(--color-accent) 8%, var(--color-surface));
+            border: 1px dashed var(--color-border);
+            border-radius: var(--radius-md);
+        }
+    }
+
+    /* ---- Comparison table ---- */
+    .fs-table-wrap {
+        overflow-x: auto;
+        margin-block-end: var(--space-lg);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+
+        &:focus-visible {
+            outline: var(--outline-width) solid var(--color-focus);
+            outline-offset: 2px;
+        }
+    }
+
+    .fs-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9375rem;
+
+        th,
+        td {
+            padding: 0.75rem var(--space-md);
+            text-align: start;
+            border-block-end: 1px solid var(--color-border);
+            white-space: nowrap;
+        }
+
+        thead th {
+            font-weight: 600;
+            color: var(--color-text);
+            background-color: color-mix(in oklch, var(--color-accent) 7%, var(--color-surface));
+        }
+
+        tbody tr:last-child th,
+        tbody tr:last-child td {
+            border-block-end: none;
+        }
+
+        tbody th {
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .fs-num {
+            text-align: end;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    .fs-row--baseline {
+        background-color: color-mix(in oklch, var(--color-accent) 5%, var(--color-surface));
+    }
+
+    /* ---- Horizontal bar visualization ---- */
+    .fs-bars {
+        display: grid;
+        gap: var(--space-md);
+        padding: var(--space-md);
+        margin-block-end: var(--space-lg);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .fs-bar-item {
+        display: grid;
+        gap: var(--space-xs);
+    }
+
+    .fs-bar-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: var(--space-xs) var(--space-sm);
+        font-size: 0.9375rem;
+    }
+
+    .fs-bar-label {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
+        font-weight: 600;
+        color: var(--color-text);
+    }
+
+    .fs-bar-value {
+        font-variant-numeric: tabular-nums;
+        color: var(--color-text-muted);
+    }
+
+    .fs-badge {
+        display: inline-block;
+        padding: 0.125rem 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        border-radius: 999px;
+    }
+
+    .fs-badge--baseline {
+        color: var(--color-accent);
+        background-color: color-mix(in oklch, var(--color-accent) 14%, var(--color-surface));
+    }
+
+    .fs-badge--subset {
+        color: var(--color-secondary-accent);
+        background-color: color-mix(in oklch, var(--color-secondary-accent) 14%, var(--color-surface));
+    }
+
+    .fs-bar-track {
+        height: 0.875rem;
+        width: 100%;
+        background-color: color-mix(in oklch, var(--color-border) 55%, var(--color-bg));
+        border-radius: 999px;
+        overflow: hidden;
+    }
+
+    .fs-bar-fill {
+        height: 100%;
+        width: var(--fs-bar-pct, 100%);
+        border-radius: 999px;
+    }
+
+    .fs-bar-fill--baseline {
+        background-color: var(--color-accent);
+    }
+
+    .fs-bar-fill--subset {
+        background-color: var(--color-secondary-accent);
+    }
+
+    /* ---- Explanation callout ---- */
+    .fs-note {
+        padding: var(--space-md);
+        background-color: color-mix(in oklch, var(--color-secondary-accent) 8%, var(--color-surface));
+        border: 1px solid var(--color-border);
+        border-inline-start: 4px solid var(--color-secondary-accent);
+        border-radius: var(--radius-md);
+
+        h3 {
+            margin-block-end: var(--space-xs);
+            font-size: 1rem;
+            color: var(--color-text);
+        }
+
+        p {
+            margin: 0;
+            color: var(--color-text-muted);
+            font-size: 0.9375rem;
+        }
+    }
+
+    /* ---- Interactive font selector ---- */
+    .fs-selector {
+        margin: 0 0 var(--space-md);
+        padding: var(--space-md);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+    }
+
+    .fs-selector-legend {
+        padding-inline: var(--space-xs);
+        font-weight: 600;
+        font-size: 0.9375rem;
+        color: var(--color-text);
+    }
+
+    .fs-selector-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+        margin-block-start: var(--space-xs);
+    }
+
+    .fs-radio-option {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
+        padding: 0.5rem 0.875rem;
+        border: 1px solid var(--color-border-strong);
+        border-radius: var(--radius-md);
+        background-color: var(--color-bg);
+        color: var(--color-text);
+        font-size: 0.9375rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+            border-color var(--transition-fast),
+            background-color var(--transition-fast);
+
+        input {
+            margin: 0;
+            accent-color: var(--color-accent);
+        }
+
+        &:has(input:checked) {
+            border-color: var(--color-accent);
+            background-color: color-mix(in oklch, var(--color-accent) 12%, var(--color-surface));
+        }
+
+        &:has(input:focus-visible) {
+            outline: var(--outline-width) solid var(--color-focus);
+            outline-offset: 2px;
+        }
+    }
+
+    /* ---- Sample + metadata layout ---- */
+    .fs-demo-grid {
+        display: grid;
+        gap: var(--space-md);
+        align-items: start;
+    }
+
+    @media (min-width: 48rem) {
+        .fs-demo-grid {
+            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        }
+    }
+
+    .fs-sample-card,
+    .fs-meta-card {
+        padding: var(--space-md);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+    }
+
+    .fs-sample-label {
+        margin-block-end: var(--space-sm);
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--color-text-muted);
+    }
+
+    /*
+     * Keep sample content, font size, weight, and line-height identical across
+     * all three modes. Only the selected @font-face family is applied so unused
+     * font files are not downloaded.
+     */
+    .fs-sample-text {
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 400;
+        font-style: normal;
+        line-height: 1.6;
+        color: var(--color-text);
+        overflow-wrap: break-word;
+    }
+
+    :root:not([data-fs-font]) .fs-sample-text,
+    :root[data-fs-font="full"] .fs-sample-text {
+        font-family: "InterFull", system-ui, sans-serif;
+    }
+
+    :root[data-fs-font="latin"] .fs-sample-text {
+        font-family: "InterLatin", system-ui, sans-serif;
+    }
+
+    :root[data-fs-font="custom"] .fs-sample-text {
+        font-family: "InterCustom", system-ui, sans-serif;
+    }
+
+    :root[data-fs-font="off"] .fs-sample-text {
+        font-family: var(--font-family-sans);
+    }
+
+    /* ---- Code block & explanation steps ---- */
+    .fs-code-block {
+        margin: 0 0 var(--space-md);
+        padding: var(--space-md);
+        overflow-x: auto;
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        font-size: 0.875rem;
+        line-height: 1.55;
+
+        code {
+            color: var(--color-text);
+        }
+    }
+
+    .fs-steps {
+        margin: var(--space-xs) 0 0;
+        padding-inline-start: 1.25rem;
+        color: var(--color-text-muted);
+        font-size: 0.9375rem;
+        display: grid;
+        gap: var(--space-xs);
+    }
+
+    .fs-inactive-hint {
+        margin: 0;
+        color: var(--color-text-muted);
+        font-size: 0.9375rem;
+    }
+
+    /* ---- Section 4: unicode-range samples ---- */
+    .fs-split-sample {
+        display: none;
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 400;
+        font-style: normal;
+        line-height: 1.6;
+        color: var(--color-text);
+        overflow-wrap: anywhere;
+    }
+
+    .fs-split-sample + .fs-split-sample {
+        margin-block-start: var(--space-sm);
+    }
+
+    :root[data-fs-language="en"] .fs-split-placeholder,
+    :root[data-fs-language="ru"] .fs-split-placeholder,
+    :root[data-fs-language="both"] .fs-split-placeholder {
+        display: none;
+    }
+
+    :root[data-fs-language="en"] .fs-split-sample--en,
+    :root[data-fs-language="both"] .fs-split-sample--en {
+        display: block;
+        font-family: "InterSplit", system-ui, sans-serif;
+    }
+
+    :root[data-fs-language="ru"] .fs-split-sample--ru,
+    :root[data-fs-language="both"] .fs-split-sample--ru {
+        display: block;
+        font-family: "InterSplit", system-ui, sans-serif;
+    }
+
+    /* ---- Section 5: FOIT vs. FOUT samples ---- */
+    .fs-display-sample {
+        margin: 0;
+        font-family: Georgia, serif;
+        font-size: 1.25rem;
+        font-weight: 400;
+        font-style: normal;
+        line-height: 1.6;
+        color: var(--color-text);
+        overflow-wrap: break-word;
+    }
+
+    :root[data-fs-display="block"] .fs-display-sample {
+        font-family: "InterBlock", Georgia, serif;
+    }
+
+    :root[data-fs-display="swap"] .fs-display-sample {
+        font-family: "InterSwap", Georgia, serif;
+    }
+
+    .fs-demo-grid + .fs-note {
+        margin-block-start: var(--space-md);
+    }
+
+    .fs-meta-heading {
+        margin-block-end: var(--space-sm);
+        font-size: 1rem;
+        color: var(--color-text);
+    }
+
+    .fs-meta-list {
+        display: grid;
+        gap: var(--space-sm);
+        margin: 0;
+    }
+
+    .fs-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: var(--space-xs) var(--space-sm);
+        padding-block-end: var(--space-xs);
+        border-block-end: 1px solid var(--color-border);
+        font-size: 0.9375rem;
+
+        &:last-child {
+            padding-block-end: 0;
+            border-block-end: none;
+        }
+
+        dt {
+            color: var(--color-text-muted);
+        }
+
+        dd {
+            margin: 0;
+            font-weight: 600;
+            color: var(--color-text);
+            font-variant-numeric: tabular-nums;
+            text-align: end;
+        }
+    }
+}
