@@ -15,6 +15,9 @@ Each week new pages are added and styles updated as I work through the course as
 - [Custom Properties and Nesting](unit-1/custom-properties/)
 - [Layered Components](unit-2/layered-components/)
 - [Visual Effects](unit-3/visual-effects/)
+- [Editorial Grid Layout](unit-4/grid-layouts/editorial.html)
+- [Responsive Card Grid](unit-4/grid-layouts/cards.html)
+- [Unit 4A Grid Layouts](unit-4/grid-layouts/)
 
 ## Team Teaching
 
@@ -55,7 +58,10 @@ css/
 ├── assignments/            # Loaded only by coursework pages
 │   ├── custom-properties.css
 │   ├── visual-effects.css
-│   └── layered-components/
+│   ├── layered-components/
+│   └── grid-layouts/
+│       ├── editorial.css
+│       └── cards.css
 ├── team-teaching/          # Loaded only by Team Teaching demos
 │   ├── gradients-advanced.css
 │   ├── custom-media-queries.css
@@ -115,6 +121,7 @@ Coursework pages add a second stylesheet only where needed:
 - Unit 1 → `css/assignments/custom-properties.css`
 - Unit 2 → `css/assignments/layered-components/main.css`
 - Unit 3 → `css/assignments/visual-effects.css`
+- Unit 4A → `css/assignments/grid-layouts/editorial.css` and `css/assignments/grid-layouts/cards.css`
 
 These sheets keep topic-specific or intentional overrides. They should not restate shared chrome already provided by `main.css`.
 

@@ -1,0 +1,239 @@
+/* Unit 4A — Editorial grid layout (named areas + logical properties). */
+
+.editorial-page {
+    /* Reset shared body padding so header/footer can span the viewport. */
+    padding: 0;
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+
+    /* Shared shell constrains every main; undo that inside this page grid. */
+    main {
+        max-inline-size: none;
+        inline-size: auto;
+        margin-inline: 0;
+    }
+
+    /* ---- Header (outside the grid) ---- */
+    > header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-sm) var(--space-md);
+        padding-block: var(--space-md);
+        padding-inline: var(--space-md);
+        background-color: var(--color-surface);
+        border-block-end: 1px solid var(--color-border);
+        color: var(--color-text);
+
+        > a {
+            color: var(--color-accent);
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: lowercase;
+
+            &:hover {
+                color: var(--color-accent-hover);
+            }
+
+            &:focus-visible {
+                outline: var(--outline-width) solid var(--color-focus);
+                outline-offset: var(--outline-width);
+            }
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-sm) var(--space-md);
+            margin-inline-start: auto;
+
+            a {
+                color: var(--color-text);
+                text-decoration: none;
+                font-weight: 500;
+
+                &:hover {
+                    color: var(--color-accent);
+                }
+
+                &:focus-visible {
+                    outline: var(--outline-width) solid var(--color-focus);
+                    outline-offset: var(--outline-width);
+                }
+            }
+        }
+
+        .theme-menu {
+            margin-inline-start: 0;
+        }
+    }
+
+    /* ---- Named-area grid ---- */
+    .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "main"
+            "aside";
+        gap: var(--space-lg);
+        flex: 1;
+        inline-size: min(100%, 70rem);
+        margin-inline: auto;
+        padding-block: var(--space-xl);
+        padding-inline: var(--space-md);
+
+        > main {
+            grid-area: main;
+            min-inline-size: 0;
+        }
+
+        > aside {
+            grid-area: aside;
+            min-inline-size: 0;
+        }
+    }
+
+    @media (min-width: 48rem) {
+        .layout {
+            grid-template-columns: minmax(0, 1fr) 18rem;
+            grid-template-areas: "main aside";
+            align-items: start;
+        }
+    }
+
+    /* ---- Article ---- */
+    article {
+        max-inline-size: 65ch;
+
+        h1 {
+            margin-block: 0 var(--space-sm);
+            margin-inline: 0;
+            color: var(--color-text);
+        }
+
+        h2 {
+            margin-block: var(--space-lg) var(--space-sm);
+            margin-inline: 0;
+            color: var(--color-text);
+        }
+
+        p {
+            margin-block: 0 var(--space-md);
+            margin-inline: 0;
+            color: var(--color-text);
+        }
+    }
+
+    .byline {
+        margin-block: 0 var(--space-lg);
+        color: var(--color-text-muted);
+        font-size: 0.9375rem;
+    }
+
+    blockquote {
+        margin-block: var(--space-lg);
+        margin-inline: 0;
+        padding-block: var(--space-md);
+        padding-inline: var(--space-lg);
+        border-inline-start: 4px solid var(--color-accent);
+        background-color: color-mix(in oklch, var(--color-accent) 8%, var(--color-surface));
+        border-start-end-radius: var(--radius-md);
+        border-end-end-radius: var(--radius-md);
+        color: var(--color-text);
+
+        p {
+            margin: 0;
+            font-style: italic;
+            color: var(--color-text);
+        }
+    }
+
+    /* ---- Sidebar ---- */
+    aside {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-lg);
+
+        section {
+            padding-block: var(--space-md);
+            padding-inline: var(--space-md);
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
+        }
+
+        h2 {
+            margin-block: 0 var(--space-sm);
+            margin-inline: 0;
+            font-size: var(--font-size-h3);
+            color: var(--color-text);
+        }
+
+        ul:not(.tags) {
+            margin-block: 0;
+            margin-inline: 0;
+            padding-inline-start: var(--space-md);
+            color: var(--color-text);
+
+            li + li {
+                margin-block-start: var(--space-sm);
+            }
+
+            a {
+                color: var(--color-accent);
+                text-decoration: none;
+
+                &:hover {
+                    color: var(--color-accent-hover);
+                    text-decoration: underline;
+                }
+
+                &:focus-visible {
+                    outline: var(--outline-width) solid var(--color-focus);
+                    outline-offset: var(--outline-width);
+                }
+            }
+        }
+    }
+
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li {
+            padding-block: var(--space-xs);
+            padding-inline: var(--space-sm);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            background-color: color-mix(in oklch, var(--color-secondary-accent) 12%, var(--color-surface));
+            color: var(--color-text);
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+    }
+
+    /* ---- Footer (outside the grid) ---- */
+    > footer {
+        margin-block-start: auto;
+        padding-block: var(--space-md);
+        padding-inline: var(--space-md);
+        border-block-start: 1px solid var(--color-border);
+        background-color: var(--color-surface);
+        color: var(--color-text-muted);
+        text-align: center;
+
+        p {
+            margin: 0;
+            font-size: 0.9375rem;
+        }
+    }
+}
