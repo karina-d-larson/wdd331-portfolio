@@ -329,4 +329,101 @@
             }
         }
     }
+
+    /* ---- Advanced gradient patterns (choose topic) ---- */
+    .gradient-patterns-section {
+        --pattern-tile: 1.5rem;
+        --pattern-a: var(--color-secondary-accent);
+        --pattern-b: var(--color-accent);
+
+        max-width: var(--max-width);
+        margin-inline: auto;
+        padding: var(--spacing-xl) var(--spacing-md);
+        color: var(--color-text);
+
+        h2 {
+            margin: 0 0 var(--spacing-md);
+            color: var(--color-text);
+        }
+
+        > p {
+            margin: 0 0 var(--spacing-lg);
+            max-width: 40rem;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+        }
+    }
+
+    .gradient-patterns {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        gap: var(--spacing-md);
+    }
+
+    .gradient-pattern {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-md);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+        color: var(--color-text);
+
+        h3 {
+            margin: 0;
+            color: var(--color-text);
+            font-size: var(--font-size-h3);
+            line-height: 1.3;
+        }
+
+        p {
+            margin: 0;
+            color: var(--color-text-muted);
+            line-height: 1.5;
+        }
+
+        code {
+            font-family: var(--font-family-mono);
+            font-size: 0.9em;
+            color: var(--color-accent);
+        }
+    }
+
+    .gradient-patterns-section .pattern-swatch {
+        width: 100%;
+        height: 8rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        background-color: var(--color-surface);
+    }
+
+    .pattern-diagonal-stripes {
+        background-image: repeating-linear-gradient(
+            -45deg,
+            var(--pattern-a) 0 10px,
+            var(--pattern-b) 10px 20px
+        );
+    }
+
+    .pattern-polka-dots {
+        /* Fill color lives in the gradient so it wins over .pattern-swatch. */
+        background-image: radial-gradient(
+            circle at center,
+            var(--pattern-a) 0 28%,
+            var(--pattern-b) 29%
+        );
+        background-size: var(--pattern-tile) var(--pattern-tile);
+        background-repeat: repeat;
+    }
+
+    .pattern-grid-lines {
+        background-color: var(--color-surface);
+        background-image:
+            linear-gradient(var(--pattern-a) 1px, transparent 1px),
+            linear-gradient(90deg, var(--pattern-a) 1px, transparent 1px);
+        background-size: var(--pattern-tile) var(--pattern-tile);
+        background-repeat: repeat;
+    }
 }
