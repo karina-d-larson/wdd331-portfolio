@@ -1,0 +1,140 @@
+/* Unit 4A — Responsive card grid (auto-fit + logical properties). */
+
+.articles-page {
+    padding: 0;
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+
+    /* Shared shell max-width on main would fight the fluid card grid. */
+    main {
+        flex: 1;
+        max-inline-size: min(100%, 70rem);
+        inline-size: 100%;
+        margin-inline: auto;
+        padding-block: var(--space-lg);
+        padding-inline: var(--space-md);
+    }
+
+    /* ---- Page header ---- */
+    > header {
+        padding-block: var(--space-md) var(--space-lg);
+        padding-inline: var(--space-md);
+        background-color: var(--color-surface);
+        border-block-end: 1px solid var(--color-border);
+        color: var(--color-text);
+
+        .page-chrome {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-sm) var(--space-md);
+            margin-block-end: var(--space-lg);
+
+            > a {
+                color: var(--color-accent);
+                font-weight: 600;
+                text-decoration: none;
+                text-transform: lowercase;
+
+                &:hover {
+                    color: var(--color-accent-hover);
+                }
+
+                &:focus-visible {
+                    outline: var(--outline-width) solid var(--color-focus);
+                    outline-offset: var(--outline-width);
+                }
+            }
+        }
+
+        h1 {
+            margin-block: 0 var(--space-sm);
+            margin-inline: 0;
+            max-inline-size: 40rem;
+            color: var(--color-text);
+        }
+
+        > p {
+            margin: 0;
+            max-inline-size: 40rem;
+            color: var(--color-text-muted);
+        }
+    }
+
+    /* ---- Auto-fit card grid ---- */
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        gap: var(--space-md);
+        align-items: stretch;
+    }
+
+    .card {
+        display: flex;
+        flex-direction: column;
+        min-inline-size: 0;
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-card);
+        overflow: hidden;
+        color: var(--color-text);
+
+        /* Image placeholder */
+        > div:first-child {
+            block-size: 8rem;
+            flex-shrink: 0;
+            background-image: linear-gradient(
+                135deg,
+                color-mix(in oklch, var(--color-accent) 55%, var(--color-surface)),
+                color-mix(in oklch, var(--color-secondary-accent) 45%, var(--color-surface))
+            );
+        }
+
+        /* Content body fills remaining height so links can sit on the baseline. */
+        > div:last-child {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: var(--space-sm);
+            padding-block: var(--space-md);
+            padding-inline: var(--space-md);
+            min-block-size: 0;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: var(--font-size-h3);
+            line-height: 1.3;
+            color: var(--color-text);
+        }
+
+        p {
+            margin: 0;
+            color: var(--color-text-muted);
+            line-height: var(--line-height-body);
+        }
+
+        a {
+            margin-block-start: auto;
+            padding-block-start: var(--space-sm);
+            color: var(--color-accent);
+            font-weight: 600;
+            text-decoration: none;
+
+            &:hover {
+                color: var(--color-accent-hover);
+                text-decoration: underline;
+            }
+
+            &:focus-visible {
+                outline: var(--outline-width) solid var(--color-focus);
+                outline-offset: var(--outline-width);
+            }
+        }
+    }
+}
