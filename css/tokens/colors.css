@@ -5,7 +5,8 @@
     --seed-bg: #f4f6f8;
     --seed-surface: #ffffff;
     --seed-text: #1e293b;
-    --seed-text-muted: #64748b;
+    /* Slightly darker than slate-500 for ≥4.5:1 on --seed-bg in light mode */
+    --seed-text-muted: #627288;
 
     --seed-accent: oklch(0.55 0.18 300);
     --seed-accent-hover: color-mix(in oklch, var(--seed-accent) 80%, black);

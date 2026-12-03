@@ -219,6 +219,8 @@ The site supports **Light**, **Dark**, and **System** preferences.
 - Theme UI: `css/components/theme-toggle.css`
 - Persistence: `js/theme-preference.js` (`localStorage`)
 
+Color tokens start from OKLCH accent seeds (primary purple `--seed-accent`, optional teal `--seed-secondary-accent`) plus hex seeds for background, text, and borders. Each accent builds a `color-mix()` ramp (`--accent-200` through `--accent-800`, and matching secondary steps) used for hover/chrome states. Semantic `--color-*` tokens wrap those seeds in `light-dark()` so one stylesheet serves all three preferences.
+
 Prefer semantic tokens (`--color-text`, `--color-accent`, `--color-surface`, and so on) instead of hardcoded light/dark colors.
 
 ## Design token conventions
