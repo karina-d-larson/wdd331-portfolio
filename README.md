@@ -227,19 +227,20 @@ Use **trailing-slash directory URLs** for coursework and demos (for example `uni
 
 ## Local development and build
 
-This project uses **pnpm**. Most pages load authored CSS directly from `css/`—no compilation step.
-
-**Lightning CSS** is only required for demos that depend on CSS features browsers do not yet support natively (for example custom media queries). Those demos keep authored source under `css/team-teaching/` and load a compiled sheet from `dist/`.
+This project uses **pnpm** and **Lightning CSS**. Pages load shared authored CSS from `css/main.css`. Lightning CSS also produces tracked build output under `dist/`.
 
 ```bash
 pnpm install
 pnpm build
 ```
 
-`pnpm build` currently runs `build:custom-media`, which compiles `css/team-teaching/custom-media-queries.css` into `dist/custom-media-queries.css` with `--custom-media`, `--bundle`, and `--targets "defaults"`. That step expands `@media (--tablet)` aliases into standard media queries. Shared styles continue to load from `css/main.css` with no build step.
+`pnpm build` runs two scripts:
 
-Whenever you change `@custom-media` definitions or the Custom Media Queries demo source, run `pnpm build` again before previewing or deploying.
+1. **`build:shared`** — bundles and minifies `css/main.css` (and every sheet it imports) into `dist/styles.css`. This file is the Architecture and Build assignment receipt. Live pages continue to load `css/main.css`; they do not switch to the minified bundle.
+2. **`build:custom-media`** — compiles `css/team-teaching/custom-media-queries.css` into `dist/custom-media-queries.css` with `--custom-media`, `--bundle`, and `--targets "defaults"`. That step expands `@media (--tablet)` aliases into standard media queries for the Custom Media Queries demo, which loads the compiled sheet from `dist/`.
+
+Whenever you change shared CSS under `css/` (especially files imported by `main.css`), `@custom-media` definitions, or the Custom Media Queries demo source, run `pnpm build` again before previewing or deploying.
 
 Preview the site with a local static server from the repo root (for example `npx serve`), then open pages with trailing-slash paths.
 
-Commit `pnpm-lock.yaml` so dependency versions stay consistent. Commit the generated `dist/custom-media-queries.css` as well so GitHub Pages can serve the compiled demo stylesheet (the deploy workflow does not run `pnpm build`).
+Commit `pnpm-lock.yaml` so dependency versions stay consistent. Commit both generated files — `dist/styles.css` and `dist/custom-media-queries.css` — so GitHub Pages can serve the custom-media demo stylesheet and the shared build receipt remains in the repository (the deploy workflow does not run `pnpm build`).
