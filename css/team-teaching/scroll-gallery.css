@@ -1,0 +1,936 @@
+/*
+ * Scroll Galleries and SVG Controls Team Teaching demo.
+ * Shared tokens, reset, base, shell, nav, buttons, and theme live in css/main.css.
+ * This sheet keeps only scroll-gallery demo styles (sg- prefix).
+ */
+
+@layer components {
+    .page-header {
+        h1 {
+            color: var(--color-primary);
+        }
+
+        p {
+            color: var(--color-text-muted);
+            max-width: 44rem;
+        }
+    }
+
+    .page-footer {
+        color: var(--color-text-muted);
+        font-size: 0.9375rem;
+        border-block-start: 1px solid var(--color-border);
+    }
+
+    code {
+        font-family: var(--font-family-mono);
+        font-size: 0.9em;
+        color: var(--color-primary);
+    }
+
+    kbd {
+        display: inline-block;
+        padding: 0.1em 0.4em;
+        border: 1px solid var(--color-border-strong);
+        border-radius: var(--radius-sm);
+        background-color: var(--color-surface);
+        font-family: var(--font-family-mono);
+        font-size: 0.85em;
+        color: var(--color-text);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .sg-section {
+        min-width: 0;
+        scroll-margin-block-start: var(--space-lg);
+        padding-block-end: var(--space-xl);
+        border-block-end: 1px solid var(--color-border);
+
+        &:last-child {
+            padding-block-end: 0;
+            border-block-end: none;
+        }
+
+        h2 {
+            color: var(--color-text);
+            margin-block-end: var(--space-sm);
+        }
+    }
+
+    .sg-section-intro {
+        color: var(--color-text-muted);
+        max-width: 44rem;
+        margin-block-end: var(--space-md);
+
+        &:last-child {
+            margin-block-end: 0;
+        }
+    }
+
+    /* ---- Gallery toolbar: demo toggles & SVG navigation controls ---- */
+    .sg-gallery-shell {
+        min-width: 0;
+    }
+
+    .sg-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: var(--space-md);
+        margin-block-end: var(--space-md);
+    }
+
+    .sg-demo-toggles {
+        min-width: 0;
+        margin: 0;
+        padding: var(--space-sm) var(--space-md);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .sg-demo-legend {
+        padding-inline: var(--space-xs);
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: var(--color-text);
+    }
+
+    .sg-toggle-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm) var(--space-md);
+        margin-block-start: var(--space-xs);
+    }
+
+    .sg-toggle-option {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
+        min-block-size: 2rem;
+        font-size: 0.9375rem;
+        color: var(--color-text);
+        cursor: pointer;
+
+        input[type="checkbox"] {
+            inline-size: 1.125rem;
+            block-size: 1.125rem;
+            flex-shrink: 0;
+            accent-color: var(--color-accent);
+            cursor: pointer;
+        }
+
+        &:has(input[type="checkbox"]:focus-visible) {
+            outline: var(--outline-width) solid var(--color-focus);
+            outline-offset: 3px;
+            border-radius: var(--radius-sm);
+        }
+    }
+
+    .sg-nav-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
+    }
+
+    .sg-gallery-shell[data-controls="off"] .sg-nav-controls {
+        display: none;
+    }
+
+    .sg-nav-btn {
+        display: inline-grid;
+        place-items: center;
+        min-inline-size: 2.75rem;
+        min-block-size: 2.75rem;
+        padding: var(--space-sm);
+        border: 1px solid var(--color-border-strong);
+        border-radius: var(--radius-md);
+        background-color: var(--color-surface);
+        color: var(--color-text);
+        box-shadow: var(--shadow-sm);
+        cursor: pointer;
+        transition:
+            background-color var(--transition-fast),
+            border-color var(--transition-fast),
+            color var(--transition-fast);
+
+        svg {
+            inline-size: var(--icon-size-sm);
+            block-size: var(--icon-size-sm);
+            display: block;
+        }
+
+        &:hover:not(:disabled) {
+            border-color: var(--color-accent);
+            background-color: color-mix(in oklch, var(--color-accent) 12%, var(--color-surface));
+            color: var(--color-accent);
+        }
+
+        &:focus-visible {
+            outline: var(--outline-width) solid var(--color-focus);
+            outline-offset: 2px;
+            border-color: var(--color-accent);
+        }
+
+        &:disabled {
+            color: var(--color-disabled);
+            border-color: var(--color-border);
+            background-color: color-mix(in oklch, var(--color-surface) 75%, var(--color-bg));
+            opacity: 0.55;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+    }
+
+    /* ---- Horizontal scroll gallery with mandatory snapping & horizontal overscroll containment ---- */
+    .sg-viewport {
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
+        padding-block: var(--space-xs) var(--space-md);
+        padding-inline: var(--space-xs);
+        border-radius: var(--radius-lg);
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: var(--space-xs);
+
+        &:focus-visible {
+            outline: var(--outline-width) solid var(--color-focus);
+            outline-offset: 4px;
+        }
+    }
+
+    .sg-gallery-shell[data-snap="off"] .sg-viewport {
+        scroll-snap-type: none;
+    }
+
+    .sg-track {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: var(--space-md);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        width: max-content;
+    }
+
+    .sg-card-item {
+        flex: 0 0 min(280px, 78vw);
+        display: flex;
+        scroll-snap-align: start;
+    }
+
+    .sg-gallery-shell[data-snap="off"] .sg-card-item {
+        scroll-snap-align: none;
+    }
+
+    .sg-card {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        overflow: hidden;
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+    }
+
+    .sg-card-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: var(--space-sm);
+        padding: var(--space-md);
+    }
+
+    .sg-card-number {
+        align-self: flex-start;
+        display: inline-block;
+        padding: var(--space-xs) var(--space-sm);
+        border-radius: var(--radius-sm);
+        background-color: color-mix(in oklch, var(--color-accent) 12%, var(--color-surface));
+        color: var(--color-accent);
+        font-family: var(--font-family-mono);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 1.2;
+    }
+
+    .sg-card-title {
+        margin: 0;
+        font-size: var(--font-size-h3);
+        line-height: 1.3;
+        color: var(--color-text);
+    }
+
+    .sg-card-desc {
+        margin: 0;
+        color: var(--color-text-muted);
+        font-size: 0.9375rem;
+        line-height: 1.55;
+    }
+
+    /* ---- Anchor navigation bar & links ---- */
+    .sg-anchor-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm) var(--space-md);
+        margin-block-start: var(--space-md);
+    }
+
+    .sg-anchor-link {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-xs);
+        padding: var(--space-sm) var(--space-md);
+        border: 1px solid var(--color-border-strong);
+        border-radius: var(--radius-md);
+        background-color: var(--color-surface);
+        color: var(--color-link);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: var(--shadow-sm);
+        transition:
+            border-color var(--transition-fast),
+            background-color var(--transition-fast),
+            color var(--transition-fast);
+
+        &:hover {
+            border-color: var(--color-accent);
+            background-color: color-mix(in oklch, var(--color-accent) 10%, var(--color-surface));
+            color: var(--color-link-hover);
+            text-decoration: underline;
+        }
+
+        &:focus-visible {
+            outline: var(--outline-width) solid var(--color-focus);
+            outline-offset: 2px;
+        }
+    }
+
+    .sg-anchor-demo-card {
+        padding: var(--space-md);
+        margin-block-end: var(--space-lg);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .sg-anchor-demo-copy {
+        margin: 0;
+        max-width: 44rem;
+        color: var(--color-text-muted);
+        font-size: 0.9375rem;
+    }
+
+    /* ---- Decorative CSS-generated card visuals ---- */
+    .sg-visual {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border-block-end: 1px solid var(--color-border);
+        background-color: var(--color-bg);
+    }
+
+    /* 01. Advanced Gradients: layered radial + conic OKLCH prism */
+    .sg-visual[data-visual="gradients"] {
+        background-image:
+            radial-gradient(
+                circle at 22% 28%,
+                color-mix(in oklch, var(--color-accent) 72%, transparent) 0%,
+                transparent 56%
+            ),
+            radial-gradient(
+                circle at 80% 74%,
+                color-mix(in oklch, var(--color-secondary-accent) 78%, transparent) 0%,
+                transparent 58%
+            ),
+            conic-gradient(
+                from 215deg at 52% 52%,
+                color-mix(in oklch, var(--color-accent) 34%, var(--color-surface)),
+                color-mix(in oklch, var(--color-secondary-accent) 42%, var(--color-surface)),
+                color-mix(in oklch, var(--color-accent) 55%, var(--color-bg)),
+                color-mix(in oklch, var(--color-secondary-accent) 28%, var(--color-surface)),
+                color-mix(in oklch, var(--color-accent) 34%, var(--color-surface))
+            );
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 14% 12%;
+            border-radius: var(--radius-lg);
+            border: 1px solid color-mix(in oklch, var(--color-surface) 45%, transparent);
+            background: linear-gradient(
+                135deg,
+                color-mix(in oklch, var(--color-surface) 28%, transparent) 0%,
+                transparent 55%,
+                color-mix(in oklch, var(--color-accent) 22%, transparent) 100%
+            );
+        }
+    }
+
+    /* 02. Logical Properties: flow-relative inline and block axes */
+    .sg-visual[data-visual="logical"] {
+        background-color: color-mix(in oklch, var(--color-secondary-accent) 8%, var(--color-bg));
+        background-image:
+            linear-gradient(
+                to right,
+                color-mix(in oklch, var(--color-accent) 24%, transparent) 0 100%
+            ),
+            linear-gradient(
+                to bottom,
+                color-mix(in oklch, var(--color-secondary-accent) 26%, transparent) 0 100%
+            ),
+            repeating-linear-gradient(
+                to right,
+                color-mix(in oklch, var(--color-border-strong) 40%, transparent) 0 1px,
+                transparent 1px 1.5rem
+            );
+        background-repeat: no-repeat, no-repeat, repeat;
+        background-size:
+            68% 14%,
+            10% 62%,
+            100% 100%;
+        background-position:
+            16% 24%,
+            16% 24%,
+            0 0;
+
+        &::before {
+            content: "inline \2192";
+            position: absolute;
+            inset-inline-start: 16%;
+            inset-block-start: 18%;
+            padding: 0.15rem 0.45rem;
+            border-radius: var(--radius-sm);
+            background-color: var(--color-accent);
+            color: var(--color-surface);
+            font-family: var(--font-family-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        &::after {
+            content: "block \2193";
+            position: absolute;
+            inset-inline-end: 10%;
+            inset-block-end: 14%;
+            padding: 0.15rem 0.45rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid color-mix(in oklch, var(--color-secondary-accent) 50%, var(--color-border));
+            background-color: color-mix(in oklch, var(--color-secondary-accent) 18%, var(--color-surface));
+            color: var(--color-secondary-accent);
+            font-family: var(--font-family-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+    }
+
+    /* 03. CSS Masonry Layout: staggered variable-height track blocks */
+    .sg-visual[data-visual="masonry"] {
+        background-color: color-mix(in oklch, var(--color-secondary-accent) 10%, var(--color-bg));
+        background-image:
+            linear-gradient(
+                color-mix(in oklch, var(--color-accent) 72%, var(--color-surface)),
+                color-mix(in oklch, var(--color-accent) 52%, var(--color-surface))
+            ),
+            linear-gradient(
+                color-mix(in oklch, var(--color-secondary-accent) 62%, var(--color-surface)),
+                color-mix(in oklch, var(--color-secondary-accent) 44%, var(--color-surface))
+            ),
+            linear-gradient(
+                color-mix(in oklch, var(--color-secondary-accent) 76%, var(--color-surface)),
+                color-mix(in oklch, var(--color-secondary-accent) 55%, var(--color-surface))
+            ),
+            linear-gradient(
+                color-mix(in oklch, var(--color-accent) 42%, var(--color-surface)),
+                color-mix(in oklch, var(--color-accent) 26%, var(--color-surface))
+            ),
+            linear-gradient(
+                color-mix(in oklch, var(--color-accent) 58%, var(--color-surface)),
+                color-mix(in oklch, var(--color-secondary-accent) 52%, var(--color-surface))
+            ),
+            linear-gradient(
+                color-mix(in oklch, var(--color-accent) 80%, var(--color-surface)),
+                color-mix(in oklch, var(--color-accent) 60%, var(--color-surface))
+            );
+        background-repeat: no-repeat;
+        background-size:
+            24% 46%,
+            24% 32%,
+            26% 30%,
+            26% 48%,
+            24% 54%,
+            24% 24%;
+        background-position:
+            9% 12%,
+            9% 84%,
+            49% 12%,
+            49% 84%,
+            91% 12%,
+            91% 88%;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(
+                to right,
+                transparent 0%,
+                transparent 33%,
+                color-mix(in oklch, var(--color-border-strong) 45%, transparent) 33%,
+                color-mix(in oklch, var(--color-border-strong) 45%, transparent) 33.4%,
+                transparent 33.4%,
+                transparent 66.5%,
+                color-mix(in oklch, var(--color-border-strong) 45%, transparent) 66.5%,
+                color-mix(in oklch, var(--color-border-strong) 45%, transparent) 66.9%,
+                transparent 66.9%
+            );
+        }
+    }
+
+    /* 04. Font Subsetting: typographic specimen over a subtle glyph grid */
+    .sg-visual[data-visual="fonts"] {
+        background-color: color-mix(in oklch, var(--color-accent) 8%, var(--color-bg));
+        background-image:
+            repeating-linear-gradient(
+                to right,
+                color-mix(in oklch, var(--color-border-strong) 45%, transparent) 0 1px,
+                transparent 1px 1.5rem
+            ),
+            repeating-linear-gradient(
+                to bottom,
+                color-mix(in oklch, var(--color-border-strong) 45%, transparent) 0 1px,
+                transparent 1px 1.5rem
+            );
+
+        &::before {
+            content: "Aa";
+            position: absolute;
+            inset-inline-start: 10%;
+            inset-block-start: 50%;
+            transform: translateY(-54%);
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            color: var(--color-accent);
+        }
+
+        &::after {
+            content: "U+0000-00FF";
+            position: absolute;
+            inset-inline-end: 8%;
+            inset-block-end: 14%;
+            padding: 0.2rem 0.45rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid color-mix(in oklch, var(--color-secondary-accent) 45%, var(--color-border));
+            background-color: color-mix(in oklch, var(--color-secondary-accent) 16%, var(--color-surface));
+            color: var(--color-secondary-accent);
+            font-family: var(--font-family-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+    }
+
+    /* 05. Interpolate Size: expanding intrinsic height steps */
+    .sg-visual[data-visual="interpolate"] {
+        background-color: color-mix(in oklch, var(--color-accent) 7%, var(--color-bg));
+        background-image:
+            linear-gradient(
+                to right,
+                color-mix(in oklch, var(--color-accent) 30%, var(--color-surface)),
+                color-mix(in oklch, var(--color-accent) 55%, var(--color-surface))
+            ),
+            linear-gradient(
+                to right,
+                color-mix(in oklch, var(--color-accent) 52%, var(--color-surface)),
+                color-mix(in oklch, var(--color-secondary-accent) 58%, var(--color-surface))
+            ),
+            linear-gradient(
+                to right,
+                color-mix(in oklch, var(--color-secondary-accent) 45%, var(--color-surface)),
+                color-mix(in oklch, var(--color-secondary-accent) 72%, var(--color-surface))
+            );
+        background-repeat: no-repeat;
+        background-size:
+            34% 16%,
+            58% 18%,
+            80% 20%;
+        background-position:
+            10% 20%,
+            10% 50%,
+            10% 82%;
+
+        &::after {
+            content: "0 \2192  auto";
+            position: absolute;
+            inset-inline-end: 8%;
+            inset-block-start: 14%;
+            padding: 0.15rem 0.45rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid color-mix(in oklch, var(--color-accent) 40%, var(--color-border));
+            background-color: var(--color-surface);
+            color: var(--color-accent);
+            font-family: var(--font-family-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+    }
+
+    /* 06. View Transitions API: overlapping before/after snapshot frames */
+    .sg-visual[data-visual="transitions"] {
+        background-color: color-mix(in oklch, var(--color-secondary-accent) 8%, var(--color-bg));
+        background-image: radial-gradient(
+            circle at 75% 25%,
+            color-mix(in oklch, var(--color-accent) 26%, transparent) 0%,
+            transparent 60%
+        );
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset-inline-start: 14%;
+            inset-block-start: 18%;
+            inline-size: 46%;
+            block-size: 58%;
+            border-radius: var(--radius-md);
+            border: 2px dashed color-mix(in oklch, var(--color-accent) 55%, var(--color-border-strong));
+            background-color: color-mix(in oklch, var(--color-accent) 16%, var(--color-surface));
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset-inline-end: 14%;
+            inset-block-end: 16%;
+            inline-size: 48%;
+            block-size: 60%;
+            border-radius: var(--radius-md);
+            border: 2px solid color-mix(in oklch, var(--color-secondary-accent) 70%, var(--color-border));
+            background: linear-gradient(
+                135deg,
+                color-mix(in oklch, var(--color-secondary-accent) 32%, var(--color-surface)),
+                color-mix(in oklch, var(--color-accent) 24%, var(--color-surface))
+            );
+            box-shadow: var(--shadow-sm);
+        }
+    }
+
+    /* ---- Teaching explanation cards, code blocks, notes, and comparisons ---- */
+    .sg-concept-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+        margin: 0 0 var(--space-lg);
+    }
+
+    @media (min-width: 40rem) {
+        .sg-concept-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .sg-concept-card {
+        min-width: 0;
+        padding: var(--space-md);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+
+        dt {
+            margin-block-end: var(--space-xs);
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        dd {
+            margin: 0;
+            font-size: 0.9375rem;
+            color: var(--color-text-muted);
+        }
+    }
+
+    .sg-code-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+        margin-block-end: var(--space-lg);
+    }
+
+    @media (min-width: 48rem) {
+        .sg-code-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .sg-code-card {
+        min-width: 0;
+        padding: var(--space-md);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+
+        h3 {
+            margin: 0 0 var(--space-sm);
+            font-size: 1rem;
+            color: var(--color-text);
+        }
+    }
+
+    .sg-code-block {
+        margin: 0;
+        padding: var(--space-md);
+        overflow-x: auto;
+        background-color: var(--color-bg);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        font-size: 0.8125rem;
+        line-height: 1.55;
+
+        code {
+            color: var(--color-text);
+        }
+    }
+
+    .sg-compare-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+    }
+
+    .sg-compare-grid--spaced {
+        margin-block-end: var(--space-lg);
+    }
+
+    @media (min-width: 44rem) {
+        .sg-compare-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .sg-compare-card,
+    .sg-note {
+        min-width: 0;
+        padding: var(--space-md);
+        background-color: color-mix(in oklch, var(--color-secondary-accent) 7%, var(--color-surface));
+        border: 1px solid var(--color-border);
+        border-inline-start: 4px solid var(--color-secondary-accent);
+        border-radius: var(--radius-md);
+
+        h3 {
+            margin: 0 0 var(--space-xs);
+            font-size: 1rem;
+            color: var(--color-text);
+        }
+
+        p {
+            margin: 0;
+            font-size: 0.9375rem;
+            color: var(--color-text-muted);
+        }
+    }
+
+    .sg-note {
+        margin-block-end: var(--space-lg);
+
+        &:last-child {
+            margin-block-end: 0;
+        }
+    }
+
+    /* ---- Section 5: Nested scroll chaining demonstration ---- */
+    .sg-chain-demo {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+    }
+
+    .sg-chain-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-sm) var(--space-md);
+        padding: var(--space-sm) var(--space-md);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .sg-chain-readout {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm) var(--space-md);
+        font-family: var(--font-family-mono);
+        font-size: 0.8125rem;
+        color: var(--color-text-muted);
+
+        strong {
+            color: var(--color-text);
+        }
+    }
+
+    .sg-chain-steps {
+        margin: 0;
+        padding-inline-start: 1.25rem;
+        display: grid;
+        gap: var(--space-xs);
+        max-width: 48rem;
+        color: var(--color-text-muted);
+        font-size: 0.9375rem;
+
+        strong {
+            color: var(--color-text);
+        }
+    }
+
+    .sg-chain-outer {
+        block-size: 24rem;
+        overflow-y: auto;
+        padding: var(--space-md);
+        background-color: color-mix(in oklch, var(--color-bg) 85%, var(--color-surface));
+        border: 2px solid var(--color-border-strong);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+
+        &:focus-visible {
+            outline: var(--outline-width) solid var(--color-focus);
+            outline-offset: 3px;
+        }
+    }
+
+    .sg-chain-outer-header,
+    .sg-chain-drawer-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-sm);
+        margin-block-end: var(--space-sm);
+    }
+
+    .sg-chain-badge {
+        display: inline-block;
+        padding: 0.15rem 0.5rem;
+        border-radius: var(--radius-sm);
+        background-color: color-mix(in oklch, var(--color-secondary-accent) 16%, var(--color-surface));
+        color: var(--color-secondary-accent);
+        font-family: var(--font-family-mono);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+    }
+
+    .sg-chain-badge--accent {
+        background-color: color-mix(in oklch, var(--color-accent) 16%, var(--color-surface));
+        color: var(--color-accent);
+    }
+
+    .sg-chain-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--color-text);
+    }
+
+    .sg-chain-filler {
+        margin: 0 0 var(--space-md);
+        padding: var(--space-md);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        color: var(--color-text-muted);
+        font-size: 0.9375rem;
+
+        &:last-child {
+            margin-block-end: 0;
+        }
+    }
+
+    .sg-chain-drawer-frame {
+        margin-block: var(--space-md);
+        padding: var(--space-md);
+        background-color: var(--color-surface);
+        border: 2px solid color-mix(in oklch, var(--color-accent) 55%, var(--color-border));
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+    }
+
+    .sg-chain-inner {
+        block-size: 11.5rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: var(--space-md);
+        background-color: var(--color-bg);
+        border: 1px solid var(--color-border-strong);
+        border-radius: var(--radius-md);
+
+        &:focus-visible {
+            outline: var(--outline-width) solid var(--color-focus);
+            outline-offset: 2px;
+        }
+
+        p {
+            margin: 0 0 var(--space-md);
+            font-size: 0.9375rem;
+            color: var(--color-text-muted);
+
+            strong {
+                color: var(--color-text);
+            }
+
+            &:last-child {
+                margin-block-end: 0;
+            }
+        }
+    }
+
+    .sg-chain-demo[data-chaining="auto"] .sg-chain-inner {
+        overscroll-behavior: auto;
+    }
+
+    .sg-chain-demo[data-chaining="contain"] .sg-chain-inner {
+        overscroll-behavior: contain;
+    }
+
+    /* ---- Section 6: Live reduced-motion status ---- */
+    .sg-motion-status {
+        margin: 0 0 var(--space-lg);
+        padding: var(--space-sm) var(--space-md);
+        max-width: 48rem;
+        border: 1px solid var(--color-border);
+        border-inline-start: 4px solid var(--color-accent);
+        border-radius: var(--radius-md);
+        background-color: color-mix(in oklch, var(--color-accent) 10%, var(--color-surface));
+        color: var(--color-text);
+        font-size: 0.9375rem;
+
+        &[data-reduced="true"] {
+            border-inline-start-color: var(--color-secondary-accent);
+            background-color: color-mix(in oklch, var(--color-secondary-accent) 12%, var(--color-surface));
+        }
+    }
+}
+
+/* ---- Smooth anchor navigation guarded by prefers-reduced-motion ---- */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+html[data-sg-smooth="off"] {
+    scroll-behavior: auto;
+}

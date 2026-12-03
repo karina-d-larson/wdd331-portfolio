@@ -1,0 +1,366 @@
+/*
+ * Interpolate Size and Intrinsic Height Transitions Team Teaching demo.
+ * Shared tokens, reset, base, shell, nav, and theme live in css/main.css.
+ * This sheet keeps only interpolate-size demo styles (is- prefix).
+ */
+
+:root {
+    interpolate-size: allow-keywords;
+}
+
+@layer components {
+    .page-header {
+        h1 {
+            color: var(--color-primary);
+        }
+
+        p {
+            color: var(--color-text-muted);
+            max-width: 44rem;
+        }
+    }
+
+    .page-footer {
+        color: var(--color-text-muted);
+        font-size: 0.9375rem;
+        border-block-start: 1px solid var(--color-border);
+    }
+
+    code {
+        font-family: var(--font-family-mono);
+        font-size: 0.9em;
+        color: var(--color-primary);
+    }
+
+    .is-section {
+        padding-block-end: var(--space-xl);
+        border-block-end: 1px solid var(--color-border);
+
+        &:last-child {
+            padding-block-end: 0;
+            border-block-end: none;
+        }
+
+        h2 {
+            color: var(--color-text);
+            margin-block-end: var(--space-sm);
+        }
+    }
+
+    .is-section-intro {
+        color: var(--color-text-muted);
+        max-width: 44rem;
+        margin-block-end: var(--space-md);
+    }
+
+    .is-section--placeholder {
+        .is-section-intro {
+            margin-block-end: 0;
+            padding: var(--space-md);
+            background-color: color-mix(in oklch, var(--color-accent) 8%, var(--color-surface));
+            border: 1px dashed var(--color-border);
+            border-radius: var(--radius-md);
+        }
+    }
+
+    /* ---- Native accordion demonstration ---- */
+    .is-accordion {
+        display: grid;
+        gap: var(--space-sm);
+    }
+
+    .is-disclosure {
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        transition: border-color var(--transition-fast);
+
+        &[open] {
+            border-color: var(--color-accent);
+        }
+    }
+
+    .is-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-md);
+        padding: var(--space-md);
+        font-weight: 600;
+        color: var(--color-text);
+        cursor: pointer;
+        list-style: none;
+        border-radius: var(--radius-lg);
+        transition:
+            background-color var(--transition-fast),
+            color var(--transition-fast);
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &:hover {
+            background-color: color-mix(in oklch, var(--color-accent) 8%, var(--color-surface));
+            color: var(--color-accent);
+        }
+
+        &:focus-visible {
+            outline: var(--outline-width) solid var(--color-focus);
+            outline-offset: 2px;
+        }
+    }
+
+    .is-disclosure[open] .is-summary {
+        background-color: color-mix(in oklch, var(--color-accent) 10%, var(--color-surface));
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+    }
+
+    .is-summary-text {
+        min-width: 0;
+    }
+
+    .is-summary-icon {
+        flex-shrink: 0;
+        inline-size: 1.5rem;
+        block-size: 1.5rem;
+        display: inline-grid;
+        place-items: center;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--color-border-strong);
+        background-color: var(--color-bg);
+        color: var(--color-accent);
+
+        &::before {
+            content: "";
+            inline-size: 0.45rem;
+            block-size: 0.45rem;
+            border-inline-end: 2px solid currentColor;
+            border-block-end: 2px solid currentColor;
+            transform: translateY(-0.1rem) rotate(45deg);
+            transition: transform var(--transition-base);
+        }
+    }
+
+    .is-disclosure[open] .is-summary-icon::before {
+        transform: translateY(0.1rem) rotate(-135deg);
+    }
+
+    /* Traditional height: 0 -> height: auto transition (fallback for browsers without ::details-content) */
+    .is-accordion .panel {
+        height: 0;
+        overflow: hidden;
+        transition: height 0.35s ease;
+    }
+
+    .is-accordion details[open] .panel {
+        height: auto;
+    }
+
+    /* Progressive enhancement: animate native ::details-content in both directions */
+    @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+        .is-accordion details::details-content {
+            height: 0;
+            overflow: hidden;
+            transition:
+                height 0.35s ease,
+                content-visibility 0.35s allow-discrete;
+        }
+
+        .is-accordion details[open]::details-content {
+            height: auto;
+        }
+
+        .is-accordion .panel {
+            height: auto;
+            transition: none;
+        }
+    }
+
+    /* Inner wrapper holds padding so a collapsed panel takes zero extra space */
+    .is-panel-inner {
+        padding: var(--space-md);
+        border-block-start: 1px solid var(--color-border);
+        color: var(--color-text-muted);
+
+        p {
+            max-width: 44rem;
+        }
+    }
+
+    /* ---- Section 3: Max-height workaround comparison ---- */
+    .is-compare-controls {
+        margin-block-end: var(--space-md);
+    }
+
+    .is-compare-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+        align-items: start;
+    }
+
+    @media (min-width: 48rem) {
+        .is-compare-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .is-compare-card {
+        min-width: 0;
+        padding: var(--space-md);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+
+        h3 {
+            margin: 0 0 var(--space-sm);
+            font-size: 1.05rem;
+            color: var(--color-text);
+        }
+    }
+
+    .is-compare-panel {
+        border-radius: var(--radius-md);
+        background-color: color-mix(in oklch, var(--color-accent) 7%, var(--color-bg));
+    }
+
+    .is-compare-panel--max-height {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 1s ease;
+    }
+
+    .is-compare-grid[data-expanded="true"] .is-compare-panel--max-height {
+        max-height: 1000px;
+    }
+
+    .is-compare-panel--auto {
+        height: 0;
+        overflow: hidden;
+        transition: height 1s ease;
+    }
+
+    .is-compare-grid[data-expanded="true"] .is-compare-panel--auto {
+        height: auto;
+    }
+
+    .is-compare-panel-inner {
+        padding: var(--space-md);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        color: var(--color-text-muted);
+        font-size: 0.9375rem;
+
+        p {
+            margin: 0 0 var(--space-sm);
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    .is-compare-link {
+        font-weight: 600;
+        text-underline-offset: 0.2em;
+    }
+
+    .is-code-block {
+        margin: var(--space-md) 0 0;
+        padding: var(--space-md);
+        overflow-x: auto;
+        background-color: var(--color-bg);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        font-size: 0.8125rem;
+        line-height: 1.55;
+
+        code {
+            color: var(--color-text);
+        }
+    }
+
+    /* ---- Section 4: Progressive enhancement and browser support ---- */
+    .is-support {
+        margin: 0 0 var(--space-lg);
+        padding: var(--space-sm) var(--space-md);
+        max-width: 44rem;
+        border: 1px solid var(--color-border);
+        border-inline-start: 4px solid var(--color-secondary-accent);
+        border-radius: var(--radius-md);
+        background-color: color-mix(in oklch, var(--color-secondary-accent) 10%, var(--color-surface));
+        color: var(--color-text);
+        font-size: 0.9375rem;
+        font-weight: 600;
+    }
+
+    .is-support-msg--native {
+        display: none;
+    }
+
+    .is-support-msg--fallback {
+        display: inline;
+    }
+
+    @supports (interpolate-size: allow-keywords) {
+        .is-support-msg--fallback {
+            display: none;
+        }
+
+        .is-support-msg--native {
+            display: inline;
+        }
+
+        .is-support {
+            border-inline-start-color: var(--color-accent);
+            background-color: color-mix(in oklch, var(--color-accent) 10%, var(--color-surface));
+        }
+    }
+
+    .is-pe-list {
+        display: grid;
+        gap: var(--space-md);
+        margin: 0;
+    }
+
+    @media (min-width: 48rem) {
+        .is-pe-list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .is-pe-item {
+        padding: var(--space-md);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+
+        dt {
+            margin-block-end: var(--space-xs);
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        dd {
+            margin: 0;
+            color: var(--color-text-muted);
+            font-size: 0.9375rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .is-accordion details::details-content,
+        .is-accordion .panel,
+        .is-disclosure,
+        .is-summary,
+        .is-summary-icon::before,
+        .is-compare-panel--max-height,
+        .is-compare-panel--auto {
+            transition: none;
+        }
+    }
+}

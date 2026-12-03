@@ -35,8 +35,8 @@
     }
 
     &:focus-visible {
-        outline: 2px solid var(--color-focus);
-        outline-offset: 2px;
+        outline: var(--outline-width) solid var(--color-focus);
+        outline-offset: var(--outline-width);
     }
 
     &.primary {
@@ -56,7 +56,7 @@
         color: var(--color-primary);
 
         &:not(:disabled):hover {
-            background-color: var(--color-background);
+            background-color: var(--color-bg);
             border-color: var(--color-primary-hover);
             color: var(--color-primary-hover);
         }

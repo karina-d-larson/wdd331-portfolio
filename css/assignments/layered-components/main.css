@@ -3,7 +3,7 @@
 @import url('tokens/colors.css') layer(tokens);
 @import url('tokens/variables.css') layer(tokens);
 
-@import url('../../base/reset.css') layer(base);
+/* Shared reset lives in css/base/reset.css and loads via css/main.css (base layer). */
 @import url('base/elements.css') layer(base);
 
 @import url('layout/primary.css') layer(layout);

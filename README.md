@@ -21,6 +21,11 @@ Each week new pages are added and styles updated as I work through the course as
 - [Advanced Gradients and @property](unit-3/gradients-advanced/)
 - [Custom Media Queries](unit-2/custom-media-queries/)
 - [Logical Properties and Writing Modes](unit-4/logical-properties/)
+- [CSS Masonry Layout](unit-4/css-masonry-layout/)
+- [Font Subsetting and Performance](unit-5/font-subsetting/)
+- [Interpolate Size and Intrinsic Height Transitions](unit-5/interpolate-size/)
+- [View Transitions API](unit-6/view-transitions/)
+- [Scroll Galleries and SVG Controls](unit-6/scroll-gallery/)
 
 ## CSS Architecture
 
@@ -54,8 +59,45 @@ css/
 ├── team-teaching/          # Loaded only by Team Teaching demos
 │   ├── gradients-advanced.css
 │   ├── custom-media-queries.css
-│   └── logical-properties.css
+│   ├── logical-properties.css
+│   ├── css-masonry-layout.css
+│   ├── font-subsetting.css
+│   ├── interpolate-size.css
+│   ├── view-transitions.css
+│   └── scroll-gallery.css
 └── main.css                # Layer order + shared imports
+
+js/
+├── theme-preference.js
+├── team-teaching/
+│   ├── logical-properties.js
+│   ├── css-masonry-layout.js
+│   ├── font-subsetting.js
+│   ├── interpolate-size.js
+│   ├── view-transitions.js
+│   └── scroll-gallery.js
+└── vendor/                 # Third-party libraries (committed for GitHub Pages)
+    ├── masonry.pkgd.min.js # Masonry.js v4.2.2
+    └── masonry.LICENSE.txt # MIT license / attribution
+
+unit-5/
+└── interpolate-size/
+    └── index.html          # Interpolate Size and Intrinsic Height Transitions demo
+
+unit-6/
+├── view-transitions/
+│   └── index.html          # View Transitions API demo
+└── scroll-gallery/
+    └── index.html          # Scroll Galleries and SVG Controls demo
+
+assets/
+└── fonts/
+    └── font-subsetting/    # Inter v4.1 baseline, WOFF2 subsets, and SIL OFL 1.1
+        ├── Inter-Regular.woff2
+        ├── Inter-Regular-latin.woff2
+        ├── Inter-Regular-cyrillic.woff2
+        ├── Inter-Regular-custom.woff2
+        └── LICENSE.txt
 ```
 
 ### Cascade layers
@@ -78,7 +120,86 @@ These sheets keep topic-specific or intentional overrides. They should not resta
 
 ### Team Teaching styles
 
-Demo pages load `css/main.css` plus a demo sheet. Authored demo CSS stays under `css/team-teaching/`. Most demos load that authored sheet directly; demos that need Lightning CSS for unsupported features load the compiled output from `dist/` instead. Demo HTML lives in the matching unit directory (for example `unit-3/gradients-advanced/` or `unit-4/logical-properties/`). Demos reuse `.page-shell`, shared navigation, and the theme menu. The Logical Properties demo uses native CSS only—no compilation step.
+Demo pages load `css/main.css` plus a demo sheet. Authored demo CSS stays under `css/team-teaching/`. Most demos load that authored sheet directly; demos that need Lightning CSS for unsupported features load the compiled output from `dist/` instead. Demo HTML lives in the matching unit directory (for example `unit-3/gradients-advanced/`, `unit-4/logical-properties/`, or `unit-4/css-masonry-layout/`). Demos reuse `.page-shell`, shared navigation, and the theme menu. The Logical Properties and CSS Masonry Layout demos use native CSS only—no compilation step.
+
+### CSS Masonry Layout
+
+`unit-4/css-masonry-layout/` compares four approaches with the same nine numbered cards:
+
+1. Standard CSS Grid (gap problem)
+2. CSS Columns (tighter packing; column-first keyboard order)
+3. Masonry.js shortest-column packing
+4. Native `display: grid-lanes` with progressive enhancement
+
+**Masonry.js:** The demo hosts **Masonry PACKAGED v4.2.2** locally at `js/vendor/masonry.pkgd.min.js` (MIT License; see `js/vendor/masonry.LICENSE.txt`). It is loaded only on the masonry teaching page—no CDN and no jQuery. When the library is unavailable, `.msn-masonry` keeps a standard CSS Grid fallback.
+
+**Native grid-lanes:** `.msn-native` defaults to `display: grid`. Inside `@supports (display: grid-lanes)`, it upgrades to `display: grid-lanes`. A CSS-only support indicator reports whether native masonry or the Grid fallback is active. This demo does **not** require CSS compilation.
+
+### Font Subsetting and Performance
+
+`unit-5/font-subsetting/` demonstrates WOFF2 font subsetting, conditional script loading with `unicode-range`, and native `font-display: block` vs. `font-display: swap` behavior using **Inter v4.1** (Regular, weight `400`, official unhinted web WOFF2 from [rsms/inter v4.1](https://github.com/rsms/inter/releases/tag/v4.1)), licensed under the **SIL Open Font License, Version 1.1** (`assets/fonts/font-subsetting/LICENSE.txt`, no Reserved Font Name).
+
+**Query parameters for isolated testing:**
+
+- `?font=full` (default), `?font=latin`, `?font=custom`, or `?font=off` (disables Section 3 font requests)
+- `?language=en`, `?language=ru`, or `?language=both` (controls Section 4 `InterSplit` `unicode-range` samples; omit for inactive)
+- `?display=block` or `?display=swap` (controls Section 5 `font-display` comparison; omit for inactive)
+- Combine parameters for isolated DevTools Network measurements (for example `?font=off&language=ru`, `?font=off&language=both`, `?font=off&display=block`, or `?font=off&display=swap`).
+
+**Reproducible subset generation (separate preparation step):**
+
+Font subsetting is a one-time offline asset preparation step—it is **not** part of `pnpm build` and does not add Python dependencies to the portfolio build. Subsets were generated from `assets/fonts/font-subsetting/Inter-Regular.woff2` using `uv 0.13.10`, `Python 3.15.2`, `fontTools 4.69.1`, and `brotli 1.2.1`:
+
+```powershell
+uvx --from "fonttools[woff]" pyftsubset assets/fonts/font-subsetting/Inter-Regular.woff2 `
+  --output-file=assets/fonts/font-subsetting/Inter-Regular-latin.woff2 `
+  --flavor=woff2 --unicodes="U+0000-00FF,U+2000-206F" --layout-features="*" --name-IDs="*"
+
+uvx --from "fonttools[woff]" pyftsubset assets/fonts/font-subsetting/Inter-Regular.woff2 `
+  --output-file=assets/fonts/font-subsetting/Inter-Regular-cyrillic.woff2 `
+  --flavor=woff2 --unicodes="U+0400-052F" --layout-features="*" --name-IDs="*"
+
+uvx --from "fonttools[woff]" pyftsubset assets/fonts/font-subsetting/Inter-Regular.woff2 `
+  --output-file=assets/fonts/font-subsetting/Inter-Regular-custom.woff2 `
+  --flavor=woff2 --text="The quick brown fox jumps over the lazy dog. THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG. 0123456789." `
+  --layout-features="*" --name-IDs="*"
+```
+
+This demo uses native CSS only—no CSS compilation step.
+
+### Interpolate Size and Intrinsic Height Transitions
+
+`unit-5/interpolate-size/` demonstrates intrinsic height transitions (`height: 0` to `height: auto`) using native `<details>`/`<summary>` disclosures, a synchronized side-by-side comparison against the traditional `max-height: 1000px` workaround, and progressive enhancement notes.
+
+- **Scoped keyword interpolation:** `:root { interpolate-size: allow-keywords; }` is declared only in `css/team-teaching/interpolate-size.css`, keeping shared portfolio styles unchanged.
+- **Smooth opening and closing with `::details-content`:** Because native `<details>` immediately applies `content-visibility: hidden` to its content slot on close, the accordion progressively enhances inside `@supports (interpolate-size: allow-keywords) and selector(details::details-content)` to transition `height` alongside `content-visibility 0.35s allow-discrete` on `details::details-content`, while setting `.panel` to `height: auto; transition: none;` to avoid competing height transitions.
+- **Minimal JavaScript scope:** `js/team-teaching/interpolate-size.js` is used solely to synchronize the Section 3 Expand/Collapse comparison button (`aria-expanded`, label state, and `inert` on collapsed panels). It does not control or animate the native `<details>` accordion, which works without JavaScript.
+- **Fallback and reduced motion:** Browsers without keyword interpolation retain full native `<details>`/`<summary>` functionality with instant height changes, and a CSS-only `@supports` indicator reports feature support. `@media (prefers-reduced-motion: reduce)` disables transitions across `::details-content`, `.panel`, and both comparison panels.
+- **No build step or dependencies:** This demo uses native CSS and vanilla JavaScript only—no CSS compilation and no additional dependencies are required.
+
+### View Transitions API
+
+`unit-6/view-transitions/` demonstrates the same-document View Transitions API through an interactive card-gallery-to-detail view with live mode and speed controls, lifecycle explanations, and progressive enhancement notes.
+
+- **Transition modes:** Supports **No transition** (instantaneous DOM updates), **Default View Transition** (initial selection; browser-generated root crossfade via `document.startViewTransition()`), and **Named View Transition** (shared-element position, size, and appearance transitions for the selected card's visual and title).
+- **Animation speeds:** Supports **Default speed** (initial selection; native browser timing) and **Slow motion** (`1.5s` with `cubic-bezier(0.22, 1, 0.36, 1)`), applied to both Default and Named View Transition modes while having no effect in No transition mode.
+- **Dynamic element naming:** In Named View Transition mode, `js/team-teaching/view-transitions.js` assigns unique per-card `view-transition-name` values (`vt-visual-<id>` and `vt-title-<id>`) to the outgoing elements before snapshot capture and transfers them to the matching incoming elements during the DOM update callback, then clears all temporary names once the transition settles (including skipped or rejected transitions).
+- **Pseudo-element customization:** `css/team-teaching/view-transitions.css` customizes `:root[data-vt-speed="slow"]::view-transition-group(*)`, `::view-transition-old(*)`, and `::view-transition-new(*)` so root and dynamically named groups stay synchronized with their old/new snapshot animations without manual transforms or JavaScript animation loops.
+- **Accessibility and robustness:** Uses native `<button type="button">` cards, native `hidden` visibility (preserved by CSS so hidden views are never keyboard-focusable), focus transfer to `#vt-detail-title` on open and restoration to the selected card on **Back to Cards**, transition-in-flight locking to prevent overlapping transitions during rapid interactions, single-execution DOM update guards, and dual reduced-motion protection (both a JavaScript `prefers-reduced-motion: reduce` bypass and a CSS pseudo-element safeguard—slow motion never overrides reduced motion).
+- **Progressive enhancement & cross-document scope:** Uses `typeof document.startViewTransition === "function"` feature detection with live status messaging and falls back to instantaneous DOM updates where unsupported. Section 5 explains cross-document transitions (`@view-transition { navigation: auto; }`) as an illustrative concept only—cross-document transitions are **not** implemented in this demo or enabled across the portfolio.
+- **No build step or dependencies:** Uses native CSS and vanilla JavaScript only—no CSS compilation and no external assets or dependencies.
+
+### Scroll Galleries and SVG Controls
+
+`unit-6/scroll-gallery/` demonstrates a progressive horizontal scroll gallery with CSS scroll snapping, accessible inline SVG controls, smooth anchor navigation, overscroll containment, nested scroll chaining, and reduced-motion safeguards.
+
+- **Mandatory scroll snapping & scroll padding:** `.sg-viewport` uses `overflow-x: auto`, `scroll-snap-type: x mandatory`, and `scroll-padding-inline: var(--space-xs)` paired with `scroll-snap-align: start` on `.sg-card-item` so responsive non-shrinking cards (`flex: 0 0 min(280px, 78vw)`) align consistently with the gallery's inline padding while preserving native scrollbar, touch, trackpad, and keyboard scrolling.
+- **Accessible SVG buttons & dynamic stepping:** Previous and Next controls use native `<button type="button">` elements with `aria-label="Previous"` / `aria-label="Next"`, `aria-controls="sg-gallery-viewport"`, `44 × 44px` touch targets, and inline SVG chevrons (`aria-hidden="true"`, `focusable="false"`, `stroke="currentColor"`). On each activation, `js/team-teaching/scroll-gallery.js` recalculates the step distance from the first card's `offsetWidth` plus the `.sg-track` computed gap (`parseFloat()`), scrolls via `viewport.scrollBy()`, and updates start/end `disabled` boundary states on scroll and resize.
+- **Independent demonstration settings:** Three gallery checkboxes (**Enable scroll snapping**, **Show SVG navigation controls**, and **Enable smooth scrolling**), enabled by default, toggle data attributes independently so free scrolling, snapping, SVG controls, and smooth scrolling can be demonstrated one layer at a time.
+- **Smooth anchor navigation & horizontal overscroll containment:** In-page anchor links navigate between the gallery and lower sections with `scroll-margin-block-start` on `.sg-section` and `@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }`. The gallery viewport uses `overscroll-behavior-x: contain` to prevent horizontal overscroll chaining without restricting vertical page scrolling.
+- **Nested scroll chaining demonstration:** Section 5 provides genuinely scrollable nested outer (background page) and inner (modal/drawer) vertical containers with a **Prevent scroll chaining** checkbox toggling `overscroll-behavior: contain` vs. `overscroll-behavior: auto` and a passive scroll position readout (no simulated wheel handlers).
+- **Dual reduced-motion guards:** Both CSS (`@media (prefers-reduced-motion: no-preference)`) and JavaScript (`window.matchMedia("(prefers-reduced-motion: reduce)").matches` checked on every button activation) guard smooth scrolling so OS reduced-motion preferences always override the smooth-scrolling checkbox without requiring a page reload, while keeping scroll snapping and gallery navigation fully functional.
+- **No build step or dependencies:** Uses native CSS and vanilla JavaScript only—no CSS compilation and no additional dependencies or external image assets are required.
 
 ### Shared content cards (logical properties)
 
@@ -98,7 +219,17 @@ The site supports **Light**, **Dark**, and **System** preferences.
 - Theme UI: `css/components/theme-toggle.css`
 - Persistence: `js/theme-preference.js` (`localStorage`)
 
-Prefer semantic tokens (`--color-text`, `--color-primary`, `--color-surface`, and so on) instead of hardcoded light/dark colors.
+Prefer semantic tokens (`--color-text`, `--color-accent`, `--color-surface`, and so on) instead of hardcoded light/dark colors.
+
+## Design token conventions
+
+Shared tokens live in `css/tokens/` (`colors.css` for color/theme values, `variables.css` for spacing, type, radii, motion, and layout).
+
+- Prefer `--space-*` for new spacing references. `--spacing-*` remains as the px source behind those aliases for compatibility.
+- Prefer semantic `--color-accent*` names over legacy `--color-primary*` aliases. Keep using `--color-focus` for focus indicators.
+- Legacy aliases such as `--color-primary` remain defined so existing assignments and demos keep working.
+- Assignment-specific tokens and overrides stay in that assignment’s stylesheet (for example Unit 1 `custom-properties.css`, Unit 2 `layered-components/tokens/`, Unit 3 effect tokens in `visual-effects.css`).
+- Demo-specific custom properties stay in the matching `css/team-teaching/` sheet.
 
 ## URL convention
 
@@ -106,19 +237,20 @@ Use **trailing-slash directory URLs** for coursework and demos (for example `uni
 
 ## Local development and build
 
-This project uses **pnpm**. Most pages load authored CSS directly from `css/`—no compilation step.
-
-**Lightning CSS** is only required for demos that depend on CSS features browsers do not yet support natively (for example custom media queries). Those demos keep authored source under `css/team-teaching/` and load a compiled sheet from `dist/`.
+This project uses **pnpm** and **Lightning CSS**. Pages load shared authored CSS from `css/main.css`. Lightning CSS also produces tracked build output under `dist/`.
 
 ```bash
 pnpm install
 pnpm build
 ```
 
-`pnpm build` currently runs `build:custom-media`, which compiles `css/team-teaching/custom-media-queries.css` into `dist/custom-media-queries.css` with `--custom-media`, `--bundle`, and `--targets "defaults"`. That step expands `@media (--tablet)` aliases into standard media queries. Shared styles continue to load from `css/main.css` with no build step.
+`pnpm build` runs two scripts:
 
-Whenever you change `@custom-media` definitions or the Custom Media Queries demo source, run `pnpm build` again before previewing or deploying.
+1. **`build:shared`** — bundles and minifies `css/main.css` (and every sheet it imports) into `dist/styles.css`. This file is the Architecture and Build assignment receipt. Live pages continue to load `css/main.css`; they do not switch to the minified bundle.
+2. **`build:custom-media`** — compiles `css/team-teaching/custom-media-queries.css` into `dist/custom-media-queries.css` with `--custom-media`, `--bundle`, and `--targets "defaults"`. That step expands `@media (--tablet)` aliases into standard media queries for the Custom Media Queries demo, which loads the compiled sheet from `dist/`.
+
+Whenever you change shared CSS under `css/` (especially files imported by `main.css`), `@custom-media` definitions, or the Custom Media Queries demo source, run `pnpm build` again before previewing or deploying.
 
 Preview the site with a local static server from the repo root (for example `npx serve`), then open pages with trailing-slash paths.
 
-Commit `pnpm-lock.yaml` so dependency versions stay consistent. Commit the generated `dist/custom-media-queries.css` as well so GitHub Pages can serve the compiled demo stylesheet (the deploy workflow does not run `pnpm build`).
+Commit `pnpm-lock.yaml` so dependency versions stay consistent. Commit both generated files — `dist/styles.css` and `dist/custom-media-queries.css` — so GitHub Pages can serve the custom-media demo stylesheet and the shared build receipt remains in the repository (the deploy workflow does not run `pnpm build`).

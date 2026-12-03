@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Transitions API</title>
+    <script src="../../js/theme-preference.js"></script>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/team-teaching/view-transitions.css">
+</head>
+<body class="page-shell">
+    <nav class="site-nav">
+        <a href="../../index.html">&larr; Home</a>
+        <details class="theme-menu">
+            <summary class="theme-control">
+                <span class="visually-hidden">Color scheme</span>
+            </summary>
+            <div class="theme-extra" role="group" aria-label="Choose color scheme">
+                <label class="theme-control theme-pick" data-theme-pick="light">
+                    <input name="theme-preference" type="radio" value="light">
+                    <span aria-hidden="true">&#9788;&#65039;</span>
+                    <span class="visually-hidden">Light</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="system">
+                    <input name="theme-preference" type="radio" value="system">
+                    <span aria-hidden="true">&#9881;&#65039;</span>
+                    <span class="visually-hidden">System default</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="dark">
+                    <input name="theme-preference" type="radio" value="dark">
+                    <span aria-hidden="true">&#127766;</span>
+                    <span class="visually-hidden">Dark</span>
+                </label>
+            </div>
+        </details>
+    </nav>
+
+    <header class="page-header">
+        <h1>View Transitions API</h1>
+        <p>
+            Explore how the browser&rsquo;s View Transitions API turns abrupt DOM
+            state swaps into smooth, continuity-preserving visual transitions
+            layered over an accessible baseline.
+        </p>
+    </header>
+
+    <main>
+        <section class="vt-section" id="vt-intro" aria-labelledby="vt-intro-heading">
+            <h2 id="vt-intro-heading">1. Introduction to the View Transitions API</h2>
+            <p class="vt-section-intro">
+                Modern interfaces frequently swap entire views&mdash;such as moving
+                from a grid of summary cards into a focused detail panel. In standard
+                DOM updates, those state changes happen instantaneously: one subtree
+                disappears and another takes its place, forcing the reader&rsquo;s eye
+                to re-orient from scratch.
+            </p>
+            <p class="vt-section-intro">
+                The <strong>View Transitions API</strong> gives the browser a built-in
+                way to capture the visual state before and after a DOM update and
+                animate between them without complex manual position math. This demo
+                compares an instantaneous list-to-detail baseline against default
+                crossfades and named shared-element transitions while preserving
+                semantic HTML and accessible focus management throughout.
+            </p>
+        </section>
+
+        <section class="vt-section" id="vt-demo" aria-labelledby="vt-demo-heading">
+            <h2 id="vt-demo-heading">2. Interactive Card-to-Detail Demonstration</h2>
+            <p class="vt-section-intro">
+                Select any topic card below to open its detail view, then use
+                <strong>Back to Cards</strong> to return to the gallery. Switch
+                between <strong>No transition</strong>,
+                <strong>Default View Transition</strong>, and
+                <strong>Named View Transition</strong> to compare an instantaneous
+                DOM swap, a full-page crossfade, and shared-element motion.
+            </p>
+
+            <div class="vt-controls-row">
+                <fieldset class="vt-controls">
+                    <legend class="vt-controls-legend">Transition mode</legend>
+                    <div class="vt-mode-options">
+                        <label class="vt-mode-option">
+                            <input
+                                type="radio"
+                                name="vt-transition-mode"
+                                value="none"
+                            >
+                            <span class="vt-mode-copy">
+                                <span class="vt-mode-title">No transition</span>
+                                <span class="vt-mode-desc">
+                                    Runs ordinary DOM updates immediately with no visual transition.
+                                </span>
+                            </span>
+                        </label>
+
+                        <label class="vt-mode-option">
+                            <input
+                                type="radio"
+                                name="vt-transition-mode"
+                                value="default"
+                                checked
+                            >
+                            <span class="vt-mode-copy">
+                                <span class="vt-mode-title">Default View Transition</span>
+                                <span class="vt-mode-desc">
+                                    Wraps the same DOM update in <code>document.startViewTransition()</code> for the browser&rsquo;s built-in crossfade.
+                                </span>
+                            </span>
+                        </label>
+
+                        <label class="vt-mode-option">
+                            <input
+                                type="radio"
+                                name="vt-transition-mode"
+                                value="named"
+                            >
+                            <span class="vt-mode-copy">
+                                <span class="vt-mode-title">Named View Transition</span>
+                                <span class="vt-mode-desc">
+                                    Assigns matching <code>view-transition-name</code> values so individual elements animate between their old and new positions, sizes, and appearances.
+                                </span>
+                            </span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="vt-controls vt-controls--speed">
+                    <legend class="vt-controls-legend">Animation speed</legend>
+                    <div class="vt-speed-options">
+                        <label class="vt-mode-option">
+                            <input
+                                type="radio"
+                                name="vt-transition-speed"
+                                value="default"
+                                checked
+                            >
+                            <span class="vt-mode-copy">
+                                <span class="vt-mode-title">Default speed</span>
+                                <span class="vt-mode-desc">
+                                    Uses the browser&rsquo;s native transition duration.
+                                </span>
+                            </span>
+                        </label>
+
+                        <label class="vt-mode-option">
+                            <input
+                                type="radio"
+                                name="vt-transition-speed"
+                                value="slow"
+                            >
+                            <span class="vt-mode-copy">
+                                <span class="vt-mode-title">Slow motion</span>
+                                <span class="vt-mode-desc">
+                                    Extends Default and Named transitions to <code>1.5s</code> so snapshot crossfades and geometry morphs are easy to inspect.
+                                </span>
+                            </span>
+                        </label>
+                    </div>
+                </fieldset>
+            </div>
+
+            <p class="vt-support" id="vt-support" role="status" data-supported="false">
+                Checking browser support for <code>document.startViewTransition()</code>&hellip;
+            </p>
+
+            <div class="vt-stage">
+                <div class="vt-gallery" id="vt-gallery" role="list" aria-label="CSS topic cards">
+                    <div class="vt-card-item" role="listitem">
+                        <button
+                            type="button"
+                            class="vt-card"
+                            data-card-id="gradients"
+                        >
+                            <span class="vt-visual vt-card-visual" data-visual="gradients" aria-hidden="true"></span>
+                            <span class="vt-card-body">
+                                <span class="vt-category">Color &amp; Backgrounds</span>
+                                <span class="vt-card-title">Advanced Gradients</span>
+                                <span class="vt-card-summary">
+                                    Layer linear, radial, and conic gradients with OKLCH
+                                    interpolation to build rich surfaces without image files.
+                                </span>
+                                <span class="vt-card-action">
+                                    Open details <span aria-hidden="true">&rarr;</span>
+                                </span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <div class="vt-card-item" role="listitem">
+                        <button
+                            type="button"
+                            class="vt-card"
+                            data-card-id="masonry"
+                        >
+                            <span class="vt-visual vt-card-visual" data-visual="masonry" aria-hidden="true"></span>
+                            <span class="vt-card-body">
+                                <span class="vt-category">Layout</span>
+                                <span class="vt-card-title">CSS Masonry Layout</span>
+                                <span class="vt-card-summary">
+                                    Pack variable-height items tightly across tracks to
+                                    eliminate uneven vertical gaps in card collections.
+                                </span>
+                                <span class="vt-card-action">
+                                    Open details <span aria-hidden="true">&rarr;</span>
+                                </span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <div class="vt-card-item" role="listitem">
+                        <button
+                            type="button"
+                            class="vt-card"
+                            data-card-id="fonts"
+                        >
+                            <span class="vt-visual vt-card-visual" data-visual="fonts" aria-hidden="true"></span>
+                            <span class="vt-card-body">
+                                <span class="vt-category">Typography &amp; Performance</span>
+                                <span class="vt-card-title">Font Subsetting</span>
+                                <span class="vt-card-summary">
+                                    Strip unused glyphs from WOFF2 files and pair subsets
+                                    with <code>unicode-range</code> for faster text rendering.
+                                </span>
+                                <span class="vt-card-action">
+                                    Open details <span aria-hidden="true">&rarr;</span>
+                                </span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <article
+                    class="vt-detail"
+                    id="vt-detail"
+                    aria-labelledby="vt-detail-title"
+                    hidden
+                >
+                    <div class="vt-detail-toolbar">
+                        <button
+                            type="button"
+                            class="btn secondary vt-back-btn"
+                            id="vt-back-btn"
+                        >
+                            &larr; Back to Cards
+                        </button>
+                    </div>
+
+                    <header class="vt-detail-header">
+                        <div
+                            class="vt-visual vt-detail-visual"
+                            id="vt-detail-visual"
+                            data-visual="gradients"
+                            aria-hidden="true"
+                        ></div>
+                        <div class="vt-detail-heading-group">
+                            <p class="vt-category vt-detail-category" id="vt-detail-category"></p>
+                            <h3 class="vt-detail-title" id="vt-detail-title" tabindex="-1"></h3>
+                            <p class="vt-detail-lead" id="vt-detail-lead"></p>
+                        </div>
+                    </header>
+
+                    <div class="vt-detail-body">
+                        <div class="vt-detail-copy" id="vt-detail-copy"></div>
+                        <div class="vt-detail-highlights">
+                            <h4 class="vt-detail-subheading">Key Takeaways</h4>
+                            <ul class="vt-detail-list" id="vt-detail-list"></ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section
+            class="vt-section"
+            id="vt-snapshot-model"
+            aria-labelledby="vt-snapshot-model-heading"
+        >
+            <h2 id="vt-snapshot-model-heading">3. The Snapshot-and-Animate Model</h2>
+            <p class="vt-section-intro">
+                Instead of keeping both views in the DOM at the same time,
+                <code>document.startViewTransition()</code> captures visual
+                snapshots around a single DOM update and animates between them in a
+                four-step lifecycle.
+            </p>
+
+            <ol class="vt-lifecycle">
+                <li class="vt-lifecycle-step">
+                    <span class="vt-step-number" aria-hidden="true">1</span>
+                    <div class="vt-step-content">
+                        <h3>Capture the old visual state</h3>
+                        <p>
+                            Before running your callback, the browser takes a visual
+                            snapshot of the current page as it appears on screen.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="vt-lifecycle-step">
+                    <span class="vt-step-number" aria-hidden="true">2</span>
+                    <div class="vt-step-content">
+                        <h3>Run the callback to update the DOM</h3>
+                        <p>
+                            Rendering briefly pauses while your callback performs the
+                            exact same DOM changes&mdash;hiding the gallery and
+                            revealing the populated detail view.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="vt-lifecycle-step">
+                    <span class="vt-step-number" aria-hidden="true">3</span>
+                    <div class="vt-step-content">
+                        <h3>Capture the new visual state</h3>
+                        <p>
+                            Once the callback finishes, the browser captures a live
+                            representation of the updated DOM in its new layout.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="vt-lifecycle-step">
+                    <span class="vt-step-number" aria-hidden="true">4</span>
+                    <div class="vt-step-content">
+                        <h3>Animate between the two states</h3>
+                        <p>
+                            The browser cross-fades from the old snapshot to the new
+                            state automatically, then removes the temporary transition
+                            layer when the animation finishes.
+                        </p>
+                    </div>
+                </li>
+            </ol>
+
+            <div class="vt-code-grid">
+                <div class="vt-code-card">
+                    <h3>Ordinary DOM update</h3>
+                    <pre class="vt-code-block"><code>// Instant state swap
+showDetailDom(item);</code></pre>
+                </div>
+
+                <div class="vt-code-card">
+                    <h3>Wrapped in <code>document.startViewTransition()</code></h3>
+                    <pre class="vt-code-block"><code>// Snapshot-and-animate swap
+if (typeof document.startViewTransition === "function") {
+    document.startViewTransition(() =&gt; {
+        showDetailDom(item);
+    });
+} else {
+    showDetailDom(item);
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="vt-note">
+                <h3>How the browser displays both states</h3>
+                <p>
+                    During an active transition, the browser builds a temporary
+                    overlay tree of transition pseudo-elements above the document
+                    (including <code>::view-transition</code>,
+                    <code>::view-transition-group()</code>,
+                    <code>::view-transition-image-pair()</code>,
+                    <code>::view-transition-old()</code>, and
+                    <code>::view-transition-new()</code>). By default, the old
+                    snapshot fades out in <code>::view-transition-old(root)</code>
+                    while the updated view fades in through
+                    <code>::view-transition-new(root)</code>, so the real DOM only
+                    ever holds one view at a time.
+                </p>
+            </div>
+        </section>
+
+        <section
+            class="vt-section"
+            id="vt-named-elements"
+            aria-labelledby="vt-named-elements-heading"
+        >
+            <h2 id="vt-named-elements-heading">4. Named Elements and Animation Customization</h2>
+            <p class="vt-section-intro">
+                By default, the View Transitions API snapshots the entire viewport as
+                a single <code>root</code> layer and cross-fades it. Adding a
+                matching <code>view-transition-name</code> pulls specific elements
+                into their own named transition groups so the browser can animate
+                them smoothly between their old and new positions, sizes, and
+                appearances while the rest of the page cross-fades underneath.
+            </p>
+
+            <dl class="vt-concept-grid">
+                <div class="vt-concept-card">
+                    <dt>Connecting elements across states</dt>
+                    <dd>
+                        Giving an element in the old view and a corresponding element
+                        in the new view the same <code>view-transition-name</code>
+                        (such as <code>vt-visual-gradients</code> or
+                        <code>vt-title-gradients</code>) tells the browser to pair
+                        their snapshots in a dedicated
+                        <code>::view-transition-group()</code> and interpolate
+                        position and dimensions automatically.
+                    </dd>
+                </div>
+
+                <div class="vt-concept-card">
+                    <dt>Different DOM nodes, same visual continuity</dt>
+                    <dd>
+                        The paired elements do not need to be the same DOM node or
+                        even the same HTML tag. Here, each gallery card&rsquo;s
+                        <code>&lt;span class=&quot;vt-card-title&quot;&gt;</code>
+                        transitions directly into the detail view&rsquo;s
+                        <code>&lt;h3 class=&quot;vt-detail-title&quot;&gt;</code>
+                        purely because both share the same name across the two
+                        snapshots.
+                    </dd>
+                </div>
+
+                <div class="vt-concept-card">
+                    <dt>Uniqueness within each rendered state</dt>
+                    <dd>
+                        Every rendered element with a <code>view-transition-name</code>
+                        must have a unique name during snapshot capture. If two
+                        visible elements share the same name at once, the browser
+                        aborts and skips the transition. Assigning names dynamically
+                        from the selected card ID ensures only the active card
+                        participates.
+                    </dd>
+                </div>
+
+                <div class="vt-concept-card">
+                    <dt>Timing: before capture and during the DOM update</dt>
+                    <dd>
+                        Names are applied to the outgoing elements right before
+                        <code>document.startViewTransition()</code> captures the old
+                        snapshot, then moved to the incoming elements inside the
+                        DOM-update callback before the new snapshot is captured.
+                        Removing all temporary names once the transition settles
+                        prevents stale names from interfering with future swaps or
+                        other modes.
+                    </dd>
+                </div>
+            </dl>
+
+            <div class="vt-code-card vt-code-card--single">
+                <h3>Dynamic <code>view-transition-name</code> pairing</h3>
+                <pre class="vt-code-block"><code>// 1. Before old snapshot: name the selected gallery card's elements
+cardVisual.style.viewTransitionName = "vt-visual-gradients";
+cardTitle.style.viewTransitionName = "vt-title-gradients";
+
+// 2. Inside startViewTransition(): move those names to the detail view
+const transition = document.startViewTransition(() =&gt; {
+    cardVisual.style.viewTransitionName = "";
+    cardTitle.style.viewTransitionName = "";
+
+    showDetailDom(item);
+
+    detailVisual.style.viewTransitionName = "vt-visual-gradients";
+    detailTitle.style.viewTransitionName = "vt-title-gradients";
+});
+
+// 3. After the transition settles: remove temporary names
+transition.finished.finally(() =&gt; {
+    detailVisual.style.viewTransitionName = "";
+    detailTitle.style.viewTransitionName = "";
+});</code></pre>
+            </div>
+
+            <div class="vt-note">
+                <h3>How named transitions differ from the default root crossfade</h3>
+                <p>
+                    In <strong>Default View Transition</strong> mode, every element
+                    stays inside the single <code>root</code> snapshot, so the browser
+                    only cross-fades the entire viewport. In
+                    <strong>Named View Transition</strong> mode, the selected visual
+                    and title animate along their own geometry paths between the card
+                    and detail header while all unnamed content continues to use the
+                    default root crossfade.
+                </p>
+            </div>
+
+            <div class="vt-custom-anim">
+                <h3 class="vt-subsection-heading">Customizing the Transition Pseudo-Elements</h3>
+                <p class="vt-section-intro">
+                    Every named group (as well as the default <code>root</code>) is
+                    exposed to CSS as a structured set of pseudo-elements. You can
+                    customize <code>animation-duration</code>,
+                    <code>animation-timing-function</code>, or even custom
+                    <code>@keyframes</code> directly in CSS without touching
+                    JavaScript. Enabling <strong>Slow motion</strong> above slows
+                    these pseudo-elements to <code>1.5s</code> so you can watch the
+                    old snapshot fade out, the new view fade in, and the named visual
+                    and title glide into their new geometry.
+                </p>
+
+                <dl class="vt-pseudo-list">
+                    <div class="vt-concept-card">
+                        <dt><code>::view-transition-group()</code></dt>
+                        <dd>
+                            The outer animated container that wraps both visual
+                            states for a transition name and interpolates position
+                            and dimensions from the old box to the new box.
+                        </dd>
+                    </div>
+
+                    <div class="vt-concept-card">
+                        <dt><code>::view-transition-old()</code></dt>
+                        <dd>
+                            Represents the static raster snapshot of the outgoing
+                            element captured before the DOM update.
+                        </dd>
+                    </div>
+
+                    <div class="vt-concept-card">
+                        <dt><code>::view-transition-new()</code></dt>
+                        <dd>
+                            Represents the live visual rendering of the incoming
+                            element after the DOM update completes.
+                        </dd>
+                    </div>
+                </dl>
+
+                <div class="vt-code-card vt-code-card--single">
+                    <h3>Slow-motion CSS pattern used in this demo</h3>
+                    <pre class="vt-code-block"><code>/* Synchronize group geometry and old/new crossfades across root and named elements */
+:root[data-vt-speed="slow"]::view-transition-group(*),
+:root[data-vt-speed="slow"]::view-transition-old(*),
+:root[data-vt-speed="slow"]::view-transition-new(*) {
+    animation-duration: 1.5s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reduced-motion safeguard in addition to the JavaScript bypass */
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="vt-section"
+            id="vt-progressive-enhancement"
+            aria-labelledby="vt-progressive-enhancement-heading"
+        >
+            <h2 id="vt-progressive-enhancement-heading">5. Progressive Enhancement and Cross-Document Transitions</h2>
+            <p class="vt-section-intro">
+                View Transitions work best when treated as a progressive enhancement
+                layered over a complete, accessible interaction. The View Transitions
+                specification also defines two distinct scopes: same-document updates
+                within a single page and cross-document transitions between separate
+                HTML pages.
+            </p>
+
+            <div class="vt-compare-grid">
+                <article class="vt-compare-card">
+                    <h3>Same-document transitions (used in this gallery)</h3>
+                    <ul>
+                        <li>
+                            JavaScript initiates the transition by calling
+                            <code>document.startViewTransition()</code>.
+                        </li>
+                        <li>
+                            The callback mutates the current document&rsquo;s DOM
+                            (such as swapping gallery and detail views).
+                        </li>
+                        <li>
+                            This interactive gallery uses same-document transitions
+                            with dynamic <code>view-transition-name</code> pairing.
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="vt-compare-card">
+                    <h3>Cross-document transitions (illustrative example)</h3>
+                    <ul>
+                        <li>
+                            Transitions run automatically across full-page
+                            navigations between separate HTML documents.
+                        </li>
+                        <li>
+                            Both the outgoing and incoming documents must explicitly
+                            opt in via CSS, and the navigation must be same-origin.
+                        </li>
+                        <li>
+                            Cross-document transitions have separate browser-support
+                            requirements from same-document
+                            <code>document.startViewTransition()</code>.
+                        </li>
+                    </ul>
+                </article>
+            </div>
+
+            <div class="vt-code-card vt-code-card--single">
+                <h3>Illustrative cross-document opt-in (not enabled in this gallery)</h3>
+                <pre class="vt-code-block"><code>/* Example only &mdash; not active on this page or across the portfolio */
+@view-transition {
+    navigation: auto;
+}</code></pre>
+            </div>
+
+            <dl class="vt-concept-grid">
+                <div class="vt-concept-card">
+                    <dt>Feature detection with <code>typeof document.startViewTransition === &quot;function&quot;</code></dt>
+                    <dd>
+                        Check for the API directly instead of sniffing browser names.
+                        When unsupported, the script skips the wrapper and calls the
+                        exact same DOM-update function immediately.
+                    </dd>
+                </div>
+
+                <div class="vt-concept-card">
+                    <dt>Instant DOM updates as the baseline fallback</dt>
+                    <dd>
+                        Because the state change logic is separated from the
+                        animation wrapper, every card, detail view, and Back button
+                        remains fully usable with instantaneous updates wherever the
+                        API is unavailable.
+                    </dd>
+                </div>
+
+                <div class="vt-concept-card">
+                    <dt>Respecting <code>prefers-reduced-motion</code></dt>
+                    <dd>
+                        JavaScript checks
+                        <code>window.matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;)</code>
+                        before starting a transition, and CSS adds a reduced-motion
+                        rule on the transition pseudo-elements as a second safeguard.
+                        Slow motion never overrides reduced motion.
+                    </dd>
+                </div>
+
+                <div class="vt-concept-card">
+                    <dt>Cleaning up temporary <code>view-transition-name</code> values</dt>
+                    <dd>
+                        Removing temporary names once a transition settles prevents
+                        duplicate-name collisions on later swaps, keeps other modes
+                        clean, and avoids unintended elements participating in future
+                        transitions.
+                    </dd>
+                </div>
+            </dl>
+
+            <div class="vt-note">
+                <h3>Enhancement, not a requirement</h3>
+                <p>
+                    Animated view transitions help orient the eye across layout
+                    changes, but they should never gate core functionality, keyboard
+                    access, or focus management. When the underlying DOM updates are
+                    clean and accessible on their own, transitions layer smoothly on
+                    top for supporting browsers without breaking anyone else.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <p>View Transitions API &mdash; WDD 331R Team Teaching demo.</p>
+    </footer>
+
+    <script src="../../js/team-teaching/view-transitions.js"></script>
+</body>
+</html>

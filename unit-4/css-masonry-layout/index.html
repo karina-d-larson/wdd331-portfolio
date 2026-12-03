@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Masonry Layout</title>
+    <script src="../../js/theme-preference.js"></script>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/team-teaching/css-masonry-layout.css">
+</head>
+<body class="page-shell">
+    <nav class="site-nav">
+        <a href="../../index.html">&larr; Home</a>
+        <details class="theme-menu">
+            <summary class="theme-control">
+                <span class="visually-hidden">Color scheme</span>
+            </summary>
+            <div class="theme-extra" role="group" aria-label="Choose color scheme">
+                <label class="theme-control theme-pick" data-theme-pick="light">
+                    <input name="theme-preference" type="radio" value="light">
+                    <span aria-hidden="true">&#9788;&#65039;</span>
+                    <span class="visually-hidden">Light</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="system">
+                    <input name="theme-preference" type="radio" value="system">
+                    <span aria-hidden="true">&#9881;&#65039;</span>
+                    <span class="visually-hidden">System default</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="dark">
+                    <input name="theme-preference" type="radio" value="dark">
+                    <span aria-hidden="true">&#127766;</span>
+                    <span class="visually-hidden">Dark</span>
+                </label>
+            </div>
+        </details>
+    </nav>
+
+    <header class="page-header">
+        <h1>CSS Masonry Layout</h1>
+        <p>
+            Compare how standard CSS Grid, CSS Columns, Masonry.js, and native
+            <code>grid-lanes</code> handle uneven content heights.
+        </p>
+    </header>
+
+    <main>
+        <section class="msn-section" id="msn-intro" aria-labelledby="msn-intro-heading">
+            <h2 id="msn-intro-heading">1. Introduction</h2>
+            <p class="msn-section-intro">
+                A masonry layout packs items of different heights into columns so
+                empty gaps are minimized. Pinterest-style boards are a common
+                example. CSS has several ways to approach this problem, from
+                standard Grid to emerging native features.
+            </p>
+        </section>
+
+        <section class="msn-section" id="msn-standard-grid" aria-labelledby="msn-grid-heading">
+            <h2 id="msn-grid-heading">2. Standard CSS Grid and the Gap Problem</h2>
+            <p class="msn-section-intro">
+                With regular CSS Grid and <code>align-items: start</code>, each item
+                sits at the start of its grid area. Shorter cards leave empty space
+                below them because the next row cannot climb into that gap. That is
+                the classic masonry gap problem.
+            </p>
+
+            <div class="msn-grid" role="list">
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">1</span> Sunrise Notes</h3>
+                    <p>A short reminder about morning light.</p>
+                    <a class="msn-card-action" href="#msn-standard-grid">Open note 1</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">2</span> Trail Checklist</h3>
+                    <p>
+                        Pack water, a map, and layers. Check the weather before you
+                        leave, and tell someone your expected return time.
+                    </p>
+                    <a class="msn-card-action" href="#msn-standard-grid">Open note 2</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">3</span> Quick Tip</h3>
+                    <p>Save drafts often.</p>
+                    <a class="msn-card-action" href="#msn-standard-grid">Open note 3</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">4</span> Kitchen Experiment</h3>
+                    <p>
+                        Roasted carrots with cumin, honey, and a squeeze of lime.
+                        Serve with yogurt and herbs for a simple weeknight side that
+                        still feels special.
+                    </p>
+                    <a class="msn-card-action" href="#msn-standard-grid">Open note 4</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">5</span> Reading List</h3>
+                    <p>
+                        Finish the chapter on cascade layers, then skim the notes on
+                        container queries. Keep a list of questions for the next lab.
+                    </p>
+                    <a class="msn-card-action" href="#msn-standard-grid">Open note 5</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">6</span> Sketch</h3>
+                    <p>Thumbnail layouts for the portfolio hero.</p>
+                    <a class="msn-card-action" href="#msn-standard-grid">Open note 6</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">7</span> Weekend Plan</h3>
+                    <p>
+                        Saturday: farmers market, library hold pickup, and a long walk
+                        along the river path. Sunday: batch-cook lunches, tidy the desk,
+                        and block two quiet hours for the masonry demo write-up so the
+                        examples stay clear and consistent.
+                    </p>
+                    <a class="msn-card-action" href="#msn-standard-grid">Open note 7</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">8</span> Audio Note</h3>
+                    <p>
+                        Record a short voice memo while the idea is fresh, then
+                        transcribe the useful parts later.
+                    </p>
+                    <a class="msn-card-action" href="#msn-standard-grid">Open note 8</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">9</span> Closing Thought</h3>
+                    <p>Leave space for the unexpected.</p>
+                    <a class="msn-card-action" href="#msn-standard-grid">Open note 9</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="msn-section" id="msn-columns" aria-labelledby="msn-columns-heading">
+            <h2 id="msn-columns-heading">3. CSS Columns Workaround</h2>
+            <p class="msn-section-intro">
+                CSS multi-column layout packs uneven content more tightly by flowing
+                items down each column before starting the next. That tighter packing
+                comes with a trade-off: keyboard and screen-reader order follow the
+                DOM down column one, then column two, and so on—not left-to-right
+                across the visual rows. The numbered cards below make that
+                column-first focus path easy to hear and see.
+            </p>
+
+            <div class="msn-columns" role="list">
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">1</span> Sunrise Notes</h3>
+                    <p>A short reminder about morning light.</p>
+                    <a class="msn-card-action" href="#msn-columns">Open note 1</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">2</span> Trail Checklist</h3>
+                    <p>
+                        Pack water, a map, and layers. Check the weather before you
+                        leave, and tell someone your expected return time.
+                    </p>
+                    <a class="msn-card-action" href="#msn-columns">Open note 2</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">3</span> Quick Tip</h3>
+                    <p>Save drafts often.</p>
+                    <a class="msn-card-action" href="#msn-columns">Open note 3</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">4</span> Kitchen Experiment</h3>
+                    <p>
+                        Roasted carrots with cumin, honey, and a squeeze of lime.
+                        Serve with yogurt and herbs for a simple weeknight side that
+                        still feels special.
+                    </p>
+                    <a class="msn-card-action" href="#msn-columns">Open note 4</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">5</span> Reading List</h3>
+                    <p>
+                        Finish the chapter on cascade layers, then skim the notes on
+                        container queries. Keep a list of questions for the next lab.
+                    </p>
+                    <a class="msn-card-action" href="#msn-columns">Open note 5</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">6</span> Sketch</h3>
+                    <p>Thumbnail layouts for the portfolio hero.</p>
+                    <a class="msn-card-action" href="#msn-columns">Open note 6</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">7</span> Weekend Plan</h3>
+                    <p>
+                        Saturday: farmers market, library hold pickup, and a long walk
+                        along the river path. Sunday: batch-cook lunches, tidy the desk,
+                        and block two quiet hours for the masonry demo write-up so the
+                        examples stay clear and consistent.
+                    </p>
+                    <a class="msn-card-action" href="#msn-columns">Open note 7</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">8</span> Audio Note</h3>
+                    <p>
+                        Record a short voice memo while the idea is fresh, then
+                        transcribe the useful parts later.
+                    </p>
+                    <a class="msn-card-action" href="#msn-columns">Open note 8</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">9</span> Closing Thought</h3>
+                    <p>Leave space for the unexpected.</p>
+                    <a class="msn-card-action" href="#msn-columns">Open note 9</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="msn-section" id="msn-masonry-js" aria-labelledby="msn-masonry-js-heading">
+            <h2 id="msn-masonry-js-heading">4. Masonry.js</h2>
+            <p class="msn-section-intro">
+                Masonry.js measures each card&rsquo;s height, then places the next
+                item into the shortest available column—like fitting stones into a
+                wall. Unlike CSS Columns, items stay in DOM order for keyboard
+                navigation while still packing tightly. If JavaScript is unavailable,
+                this section falls back to the same standard Grid layout as section 2.
+            </p>
+
+            <div class="msn-masonry" role="list">
+                <div class="msn-masonry-sizer" aria-hidden="true"></div>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">1</span> Sunrise Notes</h3>
+                    <p>A short reminder about morning light.</p>
+                    <a class="msn-card-action" href="#msn-masonry-js">Open note 1</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">2</span> Trail Checklist</h3>
+                    <p>
+                        Pack water, a map, and layers. Check the weather before you
+                        leave, and tell someone your expected return time.
+                    </p>
+                    <a class="msn-card-action" href="#msn-masonry-js">Open note 2</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">3</span> Quick Tip</h3>
+                    <p>Save drafts often.</p>
+                    <a class="msn-card-action" href="#msn-masonry-js">Open note 3</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">4</span> Kitchen Experiment</h3>
+                    <p>
+                        Roasted carrots with cumin, honey, and a squeeze of lime.
+                        Serve with yogurt and herbs for a simple weeknight side that
+                        still feels special.
+                    </p>
+                    <a class="msn-card-action" href="#msn-masonry-js">Open note 4</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">5</span> Reading List</h3>
+                    <p>
+                        Finish the chapter on cascade layers, then skim the notes on
+                        container queries. Keep a list of questions for the next lab.
+                    </p>
+                    <a class="msn-card-action" href="#msn-masonry-js">Open note 5</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">6</span> Sketch</h3>
+                    <p>Thumbnail layouts for the portfolio hero.</p>
+                    <a class="msn-card-action" href="#msn-masonry-js">Open note 6</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">7</span> Weekend Plan</h3>
+                    <p>
+                        Saturday: farmers market, library hold pickup, and a long walk
+                        along the river path. Sunday: batch-cook lunches, tidy the desk,
+                        and block two quiet hours for the masonry demo write-up so the
+                        examples stay clear and consistent.
+                    </p>
+                    <a class="msn-card-action" href="#msn-masonry-js">Open note 7</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">8</span> Audio Note</h3>
+                    <p>
+                        Record a short voice memo while the idea is fresh, then
+                        transcribe the useful parts later.
+                    </p>
+                    <a class="msn-card-action" href="#msn-masonry-js">Open note 8</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">9</span> Closing Thought</h3>
+                    <p>Leave space for the unexpected.</p>
+                    <a class="msn-card-action" href="#msn-masonry-js">Open note 9</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="msn-section" id="msn-grid-lanes" aria-labelledby="msn-grid-lanes-heading">
+            <h2 id="msn-grid-lanes-heading">5. Native CSS grid-lanes</h2>
+            <p class="msn-section-intro">
+                Native <code>display: grid-lanes</code> aims to give CSS a built-in
+                masonry packing model while keeping sequential DOM order. This demo
+                starts with standard Grid, then upgrades inside
+                <code>@supports (display: grid-lanes)</code>—so unsupported browsers
+                keep a readable fallback without JavaScript.
+            </p>
+
+            <ul class="msn-prop-list" aria-label="Relevant CSS declarations">
+                <li><code>display: grid</code> <span>(fallback)</span></li>
+                <li><code>grid-template-columns</code> <span>at 1 / 2 / 3 columns</span></li>
+                <li><code>gap: var(--space-md)</code></li>
+                <li><code>align-items: start</code></li>
+                <li><code>@supports (display: grid-lanes) { display: grid-lanes; }</code></li>
+            </ul>
+
+            <p class="msn-support" role="status">
+                <span class="msn-support-msg msn-support-msg--fallback">
+                    Native grid-lanes unavailable — standard Grid fallback active.
+                </span>
+                <span class="msn-support-msg msn-support-msg--native">
+                    Native grid-lanes supported — masonry layout active.
+                </span>
+            </p>
+
+            <div class="msn-native" role="list">
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">1</span> Sunrise Notes</h3>
+                    <p>A short reminder about morning light.</p>
+                    <a class="msn-card-action" href="#msn-grid-lanes">Open note 1</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">2</span> Trail Checklist</h3>
+                    <p>
+                        Pack water, a map, and layers. Check the weather before you
+                        leave, and tell someone your expected return time.
+                    </p>
+                    <a class="msn-card-action" href="#msn-grid-lanes">Open note 2</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">3</span> Quick Tip</h3>
+                    <p>Save drafts often.</p>
+                    <a class="msn-card-action" href="#msn-grid-lanes">Open note 3</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">4</span> Kitchen Experiment</h3>
+                    <p>
+                        Roasted carrots with cumin, honey, and a squeeze of lime.
+                        Serve with yogurt and herbs for a simple weeknight side that
+                        still feels special.
+                    </p>
+                    <a class="msn-card-action" href="#msn-grid-lanes">Open note 4</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">5</span> Reading List</h3>
+                    <p>
+                        Finish the chapter on cascade layers, then skim the notes on
+                        container queries. Keep a list of questions for the next lab.
+                    </p>
+                    <a class="msn-card-action" href="#msn-grid-lanes">Open note 5</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">6</span> Sketch</h3>
+                    <p>Thumbnail layouts for the portfolio hero.</p>
+                    <a class="msn-card-action" href="#msn-grid-lanes">Open note 6</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">7</span> Weekend Plan</h3>
+                    <p>
+                        Saturday: farmers market, library hold pickup, and a long walk
+                        along the river path. Sunday: batch-cook lunches, tidy the desk,
+                        and block two quiet hours for the masonry demo write-up so the
+                        examples stay clear and consistent.
+                    </p>
+                    <a class="msn-card-action" href="#msn-grid-lanes">Open note 7</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">8</span> Audio Note</h3>
+                    <p>
+                        Record a short voice memo while the idea is fresh, then
+                        transcribe the useful parts later.
+                    </p>
+                    <a class="msn-card-action" href="#msn-grid-lanes">Open note 8</a>
+                </article>
+
+                <article class="msn-card" role="listitem">
+                    <h3><span class="msn-card-number">9</span> Closing Thought</h3>
+                    <p>Leave space for the unexpected.</p>
+                    <a class="msn-card-action" href="#msn-grid-lanes">Open note 9</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <p>CSS Masonry Layout &mdash; WDD 331R Team Teaching demo.</p>
+    </footer>
+
+    <script src="../../js/vendor/masonry.pkgd.min.js"></script>
+    <script src="../../js/team-teaching/css-masonry-layout.js"></script>
+</body>
+</html>

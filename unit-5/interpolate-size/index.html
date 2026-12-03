@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interpolate Size and Intrinsic Height Transitions</title>
+    <script src="../../js/theme-preference.js"></script>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/team-teaching/interpolate-size.css">
+</head>
+<body class="page-shell">
+    <nav class="site-nav">
+        <a href="../../index.html">&larr; Home</a>
+        <details class="theme-menu">
+            <summary class="theme-control">
+                <span class="visually-hidden">Color scheme</span>
+            </summary>
+            <div class="theme-extra" role="group" aria-label="Choose color scheme">
+                <label class="theme-control theme-pick" data-theme-pick="light">
+                    <input name="theme-preference" type="radio" value="light">
+                    <span aria-hidden="true">&#9788;&#65039;</span>
+                    <span class="visually-hidden">Light</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="system">
+                    <input name="theme-preference" type="radio" value="system">
+                    <span aria-hidden="true">&#9881;&#65039;</span>
+                    <span class="visually-hidden">System default</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="dark">
+                    <input name="theme-preference" type="radio" value="dark">
+                    <span aria-hidden="true">&#127766;</span>
+                    <span class="visually-hidden">Dark</span>
+                </label>
+            </div>
+        </details>
+    </nav>
+
+    <header class="page-header">
+        <h1>Interpolate Size and Intrinsic Height Transitions</h1>
+        <p>
+            Explore why CSS has historically snapped when transitioning between
+            <code>height: 0</code> and <code>height: auto</code>, and compare
+            classic workarounds against modern intrinsic size interpolation.
+        </p>
+    </header>
+
+    <main>
+        <section class="is-section" id="is-intro" aria-labelledby="is-intro-heading">
+            <h2 id="is-intro-heading">1. Introduction to Intrinsic Size Transitions</h2>
+            <p class="is-section-intro">
+                Disclosure widgets, accordions, and expandable panels almost always
+                have unknown content heights that depend on copy length, font
+                metrics, and viewport width. Transitioning smoothly from a
+                collapsed state (<code>height: 0</code>) to a container&rsquo;s
+                natural height (<code>height: auto</code>) is one of the oldest
+                layout animation challenges in CSS because numeric lengths and
+                intrinsic sizing keywords traditionally could not be interpolated
+                together.
+            </p>
+        </section>
+
+        <section class="is-section" id="is-native-accordion" aria-labelledby="is-native-accordion-heading">
+            <h2 id="is-native-accordion-heading">2. Native Accordion Demonstration</h2>
+            <p class="is-section-intro">
+                Each item below uses native <code>&lt;details&gt;</code> and
+                <code>&lt;summary&gt;</code> elements with no JavaScript. With
+                <code>interpolate-size: allow-keywords</code> and
+                <code>::details-content</code> transitioning
+                <code>height</code> and <code>content-visibility</code> over
+                <code>0.35s</code>, each panel expands and collapses smoothly to its
+                own natural height in supporting browsers while falling back to
+                instant native disclosure where unsupported.
+            </p>
+
+            <div class="is-accordion">
+                <details class="is-disclosure">
+                    <summary class="is-summary">
+                        <span class="is-summary-text">Why <code>height: auto</code> traditionally cannot transition</span>
+                        <span class="is-summary-icon" aria-hidden="true"></span>
+                    </summary>
+                    <div class="panel">
+                        <div class="is-panel-inner">
+                            <p>
+                                CSS transitions calculate intermediate frames by
+                                interpolating between two compatible numeric values,
+                                such as <code>0px</code> and <code>200px</code>.
+                                Because <code>auto</code> is an intrinsic sizing
+                                keyword rather than a fixed length, the browser
+                                falls back to a discrete step and snaps directly to
+                                the final height.
+                            </p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="is-disclosure">
+                    <summary class="is-summary">
+                        <span class="is-summary-text">The limitations of the <code>max-height</code> workaround</span>
+                        <span class="is-summary-icon" aria-hidden="true"></span>
+                    </summary>
+                    <div class="panel">
+                        <div class="is-panel-inner">
+                            <p>
+                                To work around discrete <code>auto</code> heights,
+                                developers often transition <code>max-height</code>
+                                from <code>0</code> to an arbitrary large value such
+                                as <code>1000px</code>. Because both endpoints are
+                                concrete lengths, the browser can interpolate
+                                between them.
+                            </p>
+                            <p>
+                                However, that ceiling is only a guess. If the chosen
+                                <code>max-height</code> is too small, tall content
+                                gets clipped on narrow screens or larger text
+                                sizes. If it is much larger than the actual panel,
+                                the easing curve spends most of its duration
+                                animating invisible extra height—making opening feel
+                                rushed and closing feel delayed before anything
+                                visibly moves.
+                            </p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="is-disclosure">
+                    <summary class="is-summary">
+                        <span class="is-summary-text">Progressive enhancement and reduced motion</span>
+                        <span class="is-summary-icon" aria-hidden="true"></span>
+                    </summary>
+                    <div class="panel">
+                        <div class="is-panel-inner">
+                            <p>
+                                Native <code>&lt;details&gt;</code> and
+                                <code>&lt;summary&gt;</code> elements provide
+                                built-in semantics, independent open/close state,
+                                and keyboard support with <code>Enter</code> and
+                                <code>Space</code> without requiring JavaScript.
+                                Treating smooth height animation as a progressive
+                                enhancement keeps every disclosure readable and
+                                operable even in browsers that do not animate
+                                intrinsic sizes.
+                            </p>
+                            <p>
+                                Motion preferences are equally important for
+                                accessibility. Some visitors experience discomfort
+                                or distraction from sliding layout transitions, so
+                                every animated disclosure should respect the user&rsquo;s
+                                operating-system preference via
+                                <code>@media (prefers-reduced-motion: reduce)</code>.
+                            </p>
+                            <p>
+                                When reduced motion is requested, disabling the
+                                transition removes movement while preserving the
+                                exact same open and closed states, focus order, and
+                                visual hierarchy. Intrinsic size interpolation
+                                layers smoothly on top of this accessible baseline
+                                without breaking either unsupported browsers or
+                                reduced-motion settings.
+                            </p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="is-section" id="is-max-height" aria-labelledby="is-max-height-heading">
+            <h2 id="is-max-height-heading">3. Max-Height Workaround Comparison</h2>
+            <p class="is-section-intro">
+                Both panels below contain identical copy and share the exact same
+                <code>1s ease</code> transition timing, but they animate very
+                differently. The <code>max-height</code> workaround animates toward
+                an arbitrary <code>1000px</code> ceiling that is much taller than
+                the actual content, so it finishes expanding visibly early and
+                appears to pause before visibly collapsing. The intrinsic
+                <code>height: auto</code> transition uses the content&rsquo;s real
+                height as its endpoint and interpolates smoothly across the full
+                one-second duration.
+            </p>
+
+            <div class="is-compare-controls">
+                <button
+                    type="button"
+                    class="btn primary is-compare-toggle"
+                    id="is-compare-toggle"
+                    aria-expanded="false"
+                    aria-controls="is-compare-max-panel is-compare-auto-panel"
+                >
+                    Expand both panels
+                </button>
+            </div>
+
+            <div class="is-compare-grid" data-expanded="false">
+                <article class="is-compare-card" aria-labelledby="is-compare-max-heading">
+                    <h3 id="is-compare-max-heading">Traditional <code>max-height</code> workaround</h3>
+                    <div class="is-compare-panel is-compare-panel--max-height" id="is-compare-max-panel" inert>
+                        <div class="is-compare-panel-inner">
+                            <p>
+                                Both comparison panels share this exact text so
+                                their natural height is identical and substantially
+                                shorter than <code>1000px</code>. Watch how quickly
+                                the box finishes opening—and how long it pauses
+                                before visibly shrinking when collapsed.
+                            </p>
+                            <p class="is-compare-panel-meta">
+                                <a class="is-compare-link" href="#is-support">Read progressive enhancement notes</a>
+                            </p>
+                        </div>
+                    </div>
+                    <pre class="is-code-block"><code>.is-compare-panel--max-height {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 1s ease;
+}
+
+.is-compare-grid[data-expanded="true"]
+.is-compare-panel--max-height {
+    max-height: 1000px;
+}</code></pre>
+                </article>
+
+                <article class="is-compare-card" aria-labelledby="is-compare-auto-heading">
+                    <h3 id="is-compare-auto-heading">Modern <code>interpolate-size</code> approach</h3>
+                    <div class="is-compare-panel is-compare-panel--auto" id="is-compare-auto-panel" inert>
+                        <div class="is-compare-panel-inner">
+                            <p>
+                                Both comparison panels share this exact text so
+                                their natural height is identical and substantially
+                                shorter than <code>1000px</code>. Watch how quickly
+                                the box finishes opening—and how long it pauses
+                                before visibly shrinking when collapsed.
+                            </p>
+                            <p class="is-compare-panel-meta">
+                                <a class="is-compare-link" href="#is-support">Read progressive enhancement notes</a>
+                            </p>
+                        </div>
+                    </div>
+                    <pre class="is-code-block"><code>.is-compare-panel--auto {
+    height: 0;
+    overflow: hidden;
+    transition: height 1s ease;
+}
+
+.is-compare-grid[data-expanded="true"]
+.is-compare-panel--auto {
+    height: auto;
+}</code></pre>
+                </article>
+            </div>
+        </section>
+
+        <section class="is-section" id="is-support" aria-labelledby="is-support-heading">
+            <h2 id="is-support-heading">4. Progressive Enhancement and Browser Support</h2>
+            <p class="is-section-intro">
+                Because disclosure behavior belongs to HTML and smooth sizing
+                belongs to CSS, intrinsic height animation layers cleanly as a
+                progressive enhancement. Browsers without
+                <code>interpolate-size: allow-keywords</code> can still open and
+                close every native accordion item&mdash;the size changes simply
+                occur instantly.
+            </p>
+
+            <p class="is-support" role="status">
+                <span class="is-support-msg is-support-msg--fallback">
+                    <code>interpolate-size: allow-keywords</code> is not supported in this browser &mdash; native disclosures remain fully usable with instant height changes.
+                </span>
+                <span class="is-support-msg is-support-msg--native">
+                    <code>interpolate-size: allow-keywords</code> is supported in this browser &mdash; smooth intrinsic height transitions are active.
+                </span>
+            </p>
+
+            <dl class="is-pe-list">
+                <div class="is-pe-item">
+                    <dt>Native <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> handle state</dt>
+                    <dd>
+                        HTML manages open/closed state, accessible disclosure
+                        semantics, and keyboard activation with
+                        <code>Enter</code> and <code>Space</code> without
+                        JavaScript.
+                    </dd>
+                </div>
+
+                <div class="is-pe-item">
+                    <dt>CSS handles the height animation</dt>
+                    <dd>
+                        Enabling <code>interpolate-size: allow-keywords</code> lets
+                        standard CSS transitions interpolate directly between
+                        <code>height: 0</code> and <code>height: auto</code> using
+                        each panel&rsquo;s natural height.
+                    </dd>
+                </div>
+
+                <div class="is-pe-item">
+                    <dt>Why <code>::details-content</code> and <code>content-visibility</code> are used</dt>
+                    <dd>
+                        When a native <code>&lt;details&gt;</code> closes, the
+                        browser immediately hides its internal
+                        <code>::details-content</code> slot with
+                        <code>content-visibility: hidden</code>, cutting off any
+                        closing animation on inner elements. Transitioning
+                        <code>height</code> alongside
+                        <code>content-visibility 0.35s allow-discrete</code> on
+                        <code>details::details-content</code> keeps the panel
+                        visible until the closing transition finishes.
+                    </dd>
+                </div>
+
+                <div class="is-pe-item">
+                    <dt>Optional JavaScript <code>scrollHeight</code> workaround</dt>
+                    <dd>
+                        If smooth animation is required in browsers that do not yet
+                        support keyword interpolation, a script can measure
+                        <code>element.scrollHeight</code>, animate between
+                        <code>0px</code> and that pixel value, and restore
+                        <code>height: auto</code> once the transition ends.
+                    </dd>
+                </div>
+
+                <div class="is-pe-item">
+                    <dt>Guard any JavaScript fallback with <code>CSS.supports()</code></dt>
+                    <dd>
+                        Checking
+                        <code>!CSS.supports(&quot;interpolate-size&quot;, &quot;allow-keywords&quot;)</code>
+                        ensures the fallback only runs in unsupported browsers,
+                        preventing unnecessary layout reads and avoiding competing
+                        JavaScript and CSS transitions.
+                    </dd>
+                </div>
+
+                <div class="is-pe-item">
+                    <dt>Reduced-motion support</dt>
+                    <dd>
+                        A <code>@media (prefers-reduced-motion: reduce)</code> rule
+                        disables transitions across <code>::details-content</code>,
+                        <code>.panel</code>, and both comparison panels so
+                        motion-sensitive users get immediate open and close state
+                        changes.
+                    </dd>
+                </div>
+            </dl>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <p>Interpolate Size and Intrinsic Height Transitions &mdash; WDD 331R Team Teaching demo.</p>
+    </footer>
+
+    <script src="../../js/team-teaching/interpolate-size.js"></script>
+</body>
+</html>

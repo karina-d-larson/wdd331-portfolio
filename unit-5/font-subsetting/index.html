@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Font Subsetting and Performance</title>
+    <script src="../../js/theme-preference.js"></script>
+    <script src="../../js/team-teaching/font-subsetting.js"></script>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/team-teaching/font-subsetting.css">
+</head>
+<body class="page-shell">
+    <nav class="site-nav">
+        <a href="../../index.html">&larr; Home</a>
+        <details class="theme-menu">
+            <summary class="theme-control">
+                <span class="visually-hidden">Color scheme</span>
+            </summary>
+            <div class="theme-extra" role="group" aria-label="Choose color scheme">
+                <label class="theme-control theme-pick" data-theme-pick="light">
+                    <input name="theme-preference" type="radio" value="light">
+                    <span aria-hidden="true">&#9788;&#65039;</span>
+                    <span class="visually-hidden">Light</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="system">
+                    <input name="theme-preference" type="radio" value="system">
+                    <span aria-hidden="true">&#9881;&#65039;</span>
+                    <span class="visually-hidden">System default</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="dark">
+                    <input name="theme-preference" type="radio" value="dark">
+                    <span aria-hidden="true">&#127766;</span>
+                    <span class="visually-hidden">Dark</span>
+                </label>
+            </div>
+        </details>
+    </nav>
+
+    <header class="page-header">
+        <h1>Font Subsetting and Performance</h1>
+        <p>
+            Measure how removing unused characters from a multi-script WOFF2 font
+            reduces download size while preserving typography and layout.
+        </p>
+    </header>
+
+    <main>
+        <section class="fs-section" id="fs-intro" aria-labelledby="fs-intro-heading">
+            <h2 id="fs-intro-heading">1. Introduction to Font Subsetting</h2>
+            <p class="fs-section-intro">
+                Web fonts often ship with thousands of glyphs covering multiple
+                scripts, symbols, and stylistic alternates. Most pages only render a
+                fraction of those characters. <strong>Font subsetting</strong> strips
+                unused glyphs from a font file before deployment so visitors download
+                only what the page needs—shrinking transfer size and speeding up text
+                rendering without changing visual appearance.
+            </p>
+        </section>
+
+        <section class="fs-section" id="fs-comparison" aria-labelledby="fs-comparison-heading">
+            <h2 id="fs-comparison-heading">2. Actual Font Size and Glyph-Count Comparison</h2>
+            <p class="fs-section-intro">
+                All four files below come from the same unhinted
+                <code>Inter-Regular.woff2</code> (v4.1, weight 400) baseline,
+                subsetted with FontTools <code>pyftsubset</code> into WOFF2 while
+                preserving metadata and OpenType layout features.
+            </p>
+
+            <div class="fs-table-wrap" role="region" aria-label="Font subset size and glyph measurements" tabindex="0">
+                <table class="fs-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Font</th>
+                            <th scope="col" class="fs-num">Bytes</th>
+                            <th scope="col" class="fs-num">KiB</th>
+                            <th scope="col" class="fs-num">Glyphs</th>
+                            <th scope="col" class="fs-num">Mapped code points</th>
+                            <th scope="col" class="fs-num">Reduction</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="fs-row--baseline">
+                            <th scope="row">Full</th>
+                            <td class="fs-num">111,268</td>
+                            <td class="fs-num">108.66</td>
+                            <td class="fs-num">2,937</td>
+                            <td class="fs-num">2,852</td>
+                            <td class="fs-num">0%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Latin</th>
+                            <td class="fs-num">27,728</td>
+                            <td class="fs-num">27.08</td>
+                            <td class="fs-num">740</td>
+                            <td class="fs-num">268</td>
+                            <td class="fs-num">75.08%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Cyrillic</th>
+                            <td class="fs-num">11,768</td>
+                            <td class="fs-num">11.49</td>
+                            <td class="fs-num">318</td>
+                            <td class="fs-num">249</td>
+                            <td class="fs-num">89.42%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Custom</th>
+                            <td class="fs-num">12,800</td>
+                            <td class="fs-num">12.50</td>
+                            <td class="fs-num">317</td>
+                            <td class="fs-num">64</td>
+                            <td class="fs-num">88.50%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="fs-bars" role="list" aria-label="Relative file size bars compared to Full baseline">
+                <div class="fs-bar-item fs-bar-item--baseline" role="listitem">
+                    <div class="fs-bar-header">
+                        <span class="fs-bar-label">Full <span class="fs-badge fs-badge--baseline">Baseline</span></span>
+                        <span class="fs-bar-value">108.66 KiB (100%)</span>
+                    </div>
+                    <div class="fs-bar-track" aria-hidden="true">
+                        <div class="fs-bar-fill fs-bar-fill--baseline" style="--fs-bar-pct: 100%"></div>
+                    </div>
+                </div>
+
+                <div class="fs-bar-item" role="listitem">
+                    <div class="fs-bar-header">
+                        <span class="fs-bar-label">Latin <span class="fs-badge fs-badge--subset">&minus;75.08%</span></span>
+                        <span class="fs-bar-value">27.08 KiB (24.92%)</span>
+                    </div>
+                    <div class="fs-bar-track" aria-hidden="true">
+                        <div class="fs-bar-fill fs-bar-fill--subset" style="--fs-bar-pct: 24.92%"></div>
+                    </div>
+                </div>
+
+                <div class="fs-bar-item" role="listitem">
+                    <div class="fs-bar-header">
+                        <span class="fs-bar-label">Cyrillic <span class="fs-badge fs-badge--subset">&minus;89.42%</span></span>
+                        <span class="fs-bar-value">11.49 KiB (10.58%)</span>
+                    </div>
+                    <div class="fs-bar-track" aria-hidden="true">
+                        <div class="fs-bar-fill fs-bar-fill--subset" style="--fs-bar-pct: 10.58%"></div>
+                    </div>
+                </div>
+
+                <div class="fs-bar-item" role="listitem">
+                    <div class="fs-bar-header">
+                        <span class="fs-bar-label">Custom <span class="fs-badge fs-badge--subset">&minus;88.50%</span></span>
+                        <span class="fs-bar-value">12.50 KiB (11.50%)</span>
+                    </div>
+                    <div class="fs-bar-track" aria-hidden="true">
+                        <div class="fs-bar-fill fs-bar-fill--subset" style="--fs-bar-pct: 11.50%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fs-note">
+                <h3>Why glyph count exceeds mapped code points</h3>
+                <p>
+                    A font’s <strong>mapped code points</strong> are the Unicode
+                    characters directly addressable in its <code>cmap</code> table,
+                    while <strong>glyphs</strong> also include unmapped outlines such as
+                    ligatures, contextual alternates, tabular figures, fractions, and
+                    stylistic sets accessed through OpenType <code>GSUB</code> rules.
+                    Preserving all OpenType layout features
+                    (<code>--layout-features="*"</code>) keeps those alternate glyphs in
+                    the file—which is why the 64-character Custom Latin subset retains
+                    317 glyphs (12.50 KiB), slightly larger than the 249-character
+                    Cyrillic subset (318 glyphs, 11.49 KiB), which has fewer Latin
+                    stylistic alternates.
+                </p>
+            </div>
+        </section>
+
+        <section class="fs-section" id="fs-loader" aria-labelledby="fs-loader-heading">
+            <h2 id="fs-loader-heading">3. Full Font vs. Subset Loading</h2>
+            <p class="fs-section-intro">
+                Choose a font below, then perform a fresh, uncached reload in
+                DevTools (Network tab filtered to <strong>Font</strong>) to verify
+                that the browser downloads only the selected WOFF2 file. The choice
+                persists in the URL via <code>?font=full</code>,
+                <code>?font=latin</code>, or <code>?font=custom</code>, and applies
+                only to the sample text.
+            </p>
+
+            <fieldset class="fs-selector">
+                <legend class="fs-selector-legend">Active font for sample text</legend>
+                <div class="fs-selector-options">
+                    <label class="fs-radio-option">
+                        <input type="radio" name="fs-font-mode" value="full" checked>
+                        <span>Full font</span>
+                    </label>
+                    <label class="fs-radio-option">
+                        <input type="radio" name="fs-font-mode" value="latin">
+                        <span>Latin subset</span>
+                    </label>
+                    <label class="fs-radio-option">
+                        <input type="radio" name="fs-font-mode" value="custom">
+                        <span>Custom text subset</span>
+                    </label>
+                    <label class="fs-radio-option">
+                        <input type="radio" name="fs-font-mode" value="off">
+                        <span>Inactive</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <div class="fs-demo-grid">
+                <div class="fs-sample-card">
+                    <p class="fs-sample-label" id="fs-sample-label">Rendered sample (Inter Regular, 400)</p>
+                    <p class="fs-sample-text" id="fs-sample-text">The quick brown fox jumps over the lazy dog. THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG. 0123456789.</p>
+                </div>
+
+                <aside class="fs-meta-card" aria-label="Selected font details" aria-live="polite">
+                    <h3 class="fs-meta-heading">Selected file</h3>
+                    <dl class="fs-meta-list">
+                        <div class="fs-meta-row">
+                            <dt>Filename</dt>
+                            <dd><code id="fs-meta-file">Inter-Regular.woff2</code></dd>
+                        </div>
+                        <div class="fs-meta-row">
+                            <dt>File size</dt>
+                            <dd id="fs-meta-size">111,268 bytes (108.66 KiB)</dd>
+                        </div>
+                        <div class="fs-meta-row">
+                            <dt>Reduction</dt>
+                            <dd id="fs-meta-reduction">0% (baseline)</dd>
+                        </div>
+                    </dl>
+                </aside>
+            </div>
+        </section>
+
+        <section class="fs-section" id="fs-unicode-range" aria-labelledby="fs-unicode-range-heading">
+            <h2 id="fs-unicode-range-heading">4. Conditional Loading with <code>unicode-range</code></h2>
+            <p class="fs-section-intro">
+                Multiple <code>@font-face</code> rules can share one CSS
+                <code>font-family</code> name (<code>InterSplit</code>) while
+                assigning each file a distinct <code>unicode-range</code>. The
+                browser inspects the characters actually rendered in that family and
+                downloads only the subset files whose ranges match—skipping unused
+                scripts completely.
+            </p>
+
+            <pre class="fs-code-block"><code>@font-face {
+    font-family: "InterSplit";
+    src: url("../../assets/fonts/font-subsetting/Inter-Regular-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+@font-face {
+    font-family: "InterSplit";
+    src: url("../../assets/fonts/font-subsetting/Inter-Regular-cyrillic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0400-052F;
+}</code></pre>
+
+            <fieldset class="fs-selector">
+                <legend class="fs-selector-legend">Language sample for <code>InterSplit</code></legend>
+                <div class="fs-selector-options">
+                    <label class="fs-radio-option">
+                        <input type="radio" name="fs-language-mode" value="off" checked>
+                        <span>Inactive</span>
+                    </label>
+                    <label class="fs-radio-option">
+                        <input type="radio" name="fs-language-mode" value="en">
+                        <span>English</span>
+                    </label>
+                    <label class="fs-radio-option">
+                        <input type="radio" name="fs-language-mode" value="ru">
+                        <span>Russian</span>
+                    </label>
+                    <label class="fs-radio-option">
+                        <input type="radio" name="fs-language-mode" value="both">
+                        <span>Both</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <div class="fs-demo-grid">
+                <div class="fs-sample-card">
+                    <p class="fs-sample-label" id="fs-lang-label">InterSplit sample (inactive)</p>
+                    <p class="fs-inactive-hint fs-split-placeholder">Select English, Russian, or Both—and set Section 3 to Inactive (<code>?font=off</code>)—then reload with cache disabled to observe isolated subset requests.</p>
+                    <p class="fs-split-sample fs-split-sample--en" lang="en">The quick brown fox jumps over the lazy dog.</p>
+                    <p class="fs-split-sample fs-split-sample--ru" lang="ru">Съешьещёэтихмягкихфранцузскихбулок</p>
+                </div>
+
+                <aside class="fs-meta-card" aria-label="Expected unicode-range download" aria-live="polite">
+                    <h3 class="fs-meta-heading">Expected subset request</h3>
+                    <dl class="fs-meta-list">
+                        <div class="fs-meta-row">
+                            <dt>Query param</dt>
+                            <dd><code id="fs-lang-param">none (inactive)</code></dd>
+                        </div>
+                        <div class="fs-meta-row">
+                            <dt>Matched subset</dt>
+                            <dd id="fs-lang-files">None (InterSplit not applied)</dd>
+                        </div>
+                    </dl>
+                </aside>
+            </div>
+
+            <div class="fs-note">
+                <h3>Why the Russian-only sample omits spaces and punctuation</h3>
+                <p>
+                    ASCII spaces (<code>U+0020</code>) and standard punctuation fall
+                    inside the Latin range (<code>U+0000-00FF</code>). The Russian-only
+                    sample omits them so DevTools shows a clean, isolated request for
+                    <code>Inter-Regular-cyrillic.woff2</code>. Real multilingual pages
+                    containing spaces, numbers, or shared punctuation typically trigger
+                    both the Latin and Cyrillic subsets.
+                </p>
+            </div>
+        </section>
+
+        <section class="fs-section" id="fs-foit-fout" aria-labelledby="fs-foit-fout-heading">
+            <h2 id="fs-foit-fout-heading">5. FOIT vs. FOUT</h2>
+            <p class="fs-section-intro">
+                <code>font-display</code> controls what the browser paints while a
+                web font is still downloading. <code>font-display: block</code> can
+                briefly hide text (Flash of Invisible Text, or <strong>FOIT</strong>),
+                while <code>font-display: swap</code> renders the fallback font
+                immediately and swaps once the web font arrives (Flash of Unstyled
+                Text, or <strong>FOUT</strong>). Smaller subsets shorten the download
+                window, but they do not guarantee that flashing or layout shifts
+                disappear—especially on slow connections or when fallback metrics
+                differ.
+            </p>
+
+            <fieldset class="fs-selector">
+                <legend class="fs-selector-legend"><code>font-display</code> strategy (using full <code>Inter-Regular.woff2</code> + <code>Georgia, serif</code> fallback)</legend>
+                <div class="fs-selector-options">
+                    <label class="fs-radio-option">
+                        <input type="radio" name="fs-display-mode" value="off" checked>
+                        <span>Inactive</span>
+                    </label>
+                    <label class="fs-radio-option">
+                        <input type="radio" name="fs-display-mode" value="block">
+                        <span>Block</span>
+                    </label>
+                    <label class="fs-radio-option">
+                        <input type="radio" name="fs-display-mode" value="swap">
+                        <span>Swap</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <div class="fs-demo-grid">
+                <div class="fs-sample-card">
+                    <p class="fs-sample-label" id="fs-display-label">Loading strategy sample (inactive &mdash; Georgia fallback only)</p>
+                    <p class="fs-display-sample" id="fs-display-sample">The quick brown fox jumps over the lazy dog. THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG. 0123456789.</p>
+                </div>
+
+                <aside class="fs-meta-card" aria-label="Selected font-display details" aria-live="polite">
+                    <h3 class="fs-meta-heading">Active strategy</h3>
+                    <dl class="fs-meta-list">
+                        <div class="fs-meta-row">
+                            <dt>Query param</dt>
+                            <dd><code id="fs-display-param">none (inactive)</code></dd>
+                        </div>
+                        <div class="fs-meta-row">
+                            <dt>Strategy</dt>
+                            <dd id="fs-display-strategy">Inactive (no web font requested)</dd>
+                        </div>
+                        <div class="fs-meta-row">
+                            <dt>Fallback font</dt>
+                            <dd><code>Georgia, serif</code></dd>
+                        </div>
+                    </dl>
+                </aside>
+            </div>
+
+            <div class="fs-note">
+                <h3>How to observe real FOIT and FOUT in DevTools</h3>
+                <ol class="fs-steps">
+                    <li>Set Section 3 to <strong>Inactive</strong> (<code>?font=off</code>) and Section 4 to <strong>Inactive</strong> so only this section requests a font.</li>
+                    <li>Select <strong>Block</strong> (<code>?font=off&amp;display=block</code>) or <strong>Swap</strong> (<code>?font=off&amp;display=swap</code>).</li>
+                    <li>Open DevTools &rarr; <strong>Network</strong>, check <strong>Disable cache</strong>, and set throttling to <strong>Slow 3G</strong> (or <strong>3G</strong>).</li>
+                    <li>Reload the page and watch the sample text above: <strong>Block</strong> hides the text briefly before Inter appears; <strong>Swap</strong> shows <code>Georgia</code> immediately and then swaps to Inter.</li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <p>Font Subsetting and Performance &mdash; WDD 331R Team Teaching demo.</p>
+    </footer>
+</body>
+</html>

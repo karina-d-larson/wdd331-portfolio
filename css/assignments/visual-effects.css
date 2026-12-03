@@ -4,6 +4,16 @@
    Shared .site-nav rules live in css/components/site-nav.css.
    Effect cards stay scoped under .card-section (not shared cards.css). */
 
+/* Assignment-only effect tokens (theme-aware via shared --shadow-color). */
+:root {
+    --blur-glass: 12px;
+    --saturate-glass: 140%;
+    --filter-muted: grayscale(0.7);
+    --filter-active: grayscale(0);
+    --transition-effects: 0.25s ease;
+    --text-shadow-hero: 0 1px 2px var(--shadow-color), 0 4px 16px var(--shadow-color);
+}
+
 @layer components {
     /* ---- Hero ---- */
     .hero {
