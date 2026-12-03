@@ -14,7 +14,9 @@
     /* Typography */
     --font-family-sans: system-ui, sans-serif;
     --font-family-mono: monospace;
+    --font-size-sm: 1.4rem;
     --font-size-md: 1.6rem;
+    --font-size-lg: 1.8rem;
 
     /* Spacing */
     --spacing-xs: 4px;
