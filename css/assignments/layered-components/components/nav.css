@@ -27,8 +27,8 @@
         }
 
         &:focus-visible {
-            outline: 2px solid var(--color-focus);
-            outline-offset: 2px;
+            outline: var(--outline-width) solid var(--color-focus);
+            outline-offset: var(--outline-width);
         }
 
         /* Border indicator; shared underline on aria-current still applies */

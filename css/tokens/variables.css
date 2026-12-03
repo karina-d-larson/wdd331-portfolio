@@ -1,10 +1,20 @@
 :root {
+    /*
+     * Shared non-color design tokens.
+     *
+     * Naming conventions:
+     * - Prefer --space-* for new spacing references (--spacing-* remains the
+     *   px source / legacy alias target for compatibility).
+     * - Prefer semantic --color-accent* names (defined in colors.css) over
+     *   legacy --color-primary* aliases; retain --color-focus for focus rings.
+     * - Keep assignment-specific tokens and overrides in assignment sheets.
+     * - Keep demo-specific custom properties in team-teaching demo sheets.
+     */
+
     /* Typography */
     --font-family-sans: system-ui, sans-serif;
     --font-family-mono: monospace;
-    --font-size-sm: 1.4rem;
     --font-size-md: 1.6rem;
-    --font-size-lg: 1.8rem;
 
     /* Spacing */
     --spacing-xs: 4px;
@@ -34,7 +44,7 @@
     --font-size-body: 1rem;
     --line-height-body: 1.6;
 
-    /* Legacy spacing and type aliases (--space-* and --spacing-* both kept) */
+    /* Legacy spacing and type aliases (--space-* preferred for new work) */
     --font-body: var(--font-family-sans);
     --space-xs: var(--spacing-xs);
     --space-sm: var(--spacing-sm);
@@ -49,7 +59,7 @@
     --font-size-h3: 1.15rem;
 
     /*
-     * Elevation aliases and effect tokens.
+     * Elevation aliases.
      * --shadow-sm / --shadow-md / --shadow-color remain theme-aware
      * values defined in colors.css.
      */
@@ -59,12 +69,4 @@
         0 4px 8px color-mix(in oklch, var(--shadow-color) 85%, transparent),
         0 12px 24px var(--shadow-color),
         0 20px 40px color-mix(in oklch, var(--shadow-color) 70%, transparent);
-
-    /* Visual Effects assignment */
-    --blur-glass: 12px;
-    --saturate-glass: 140%;
-    --filter-muted: grayscale(0.7);
-    --filter-active: grayscale(0);
-    --transition-effects: 0.25s ease;
-    --text-shadow-hero: 0 1px 2px var(--shadow-color), 0 4px 16px var(--shadow-color);
 }

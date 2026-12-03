@@ -219,7 +219,17 @@ The site supports **Light**, **Dark**, and **System** preferences.
 - Theme UI: `css/components/theme-toggle.css`
 - Persistence: `js/theme-preference.js` (`localStorage`)
 
-Prefer semantic tokens (`--color-text`, `--color-primary`, `--color-surface`, and so on) instead of hardcoded light/dark colors.
+Prefer semantic tokens (`--color-text`, `--color-accent`, `--color-surface`, and so on) instead of hardcoded light/dark colors.
+
+## Design token conventions
+
+Shared tokens live in `css/tokens/` (`colors.css` for color/theme values, `variables.css` for spacing, type, radii, motion, and layout).
+
+- Prefer `--space-*` for new spacing references. `--spacing-*` remains as the px source behind those aliases for compatibility.
+- Prefer semantic `--color-accent*` names over legacy `--color-primary*` aliases. Keep using `--color-focus` for focus indicators.
+- Legacy aliases such as `--color-primary` remain defined so existing assignments and demos keep working.
+- Assignment-specific tokens and overrides stay in that assignment’s stylesheet (for example Unit 1 `custom-properties.css`, Unit 2 `layered-components/tokens/`, Unit 3 effect tokens in `visual-effects.css`).
+- Demo-specific custom properties stay in the matching `css/team-teaching/` sheet.
 
 ## URL convention
 
