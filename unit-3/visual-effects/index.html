@@ -164,13 +164,52 @@
             </div>
         </section>
 
-        <!-- CHOOSE TOPIC: Add your own section here if applicable -->
-        <!--
-            If a choose topic was completed for this unit
-            (blend modes, clip-path, shape-outside, advanced gradients,
-            or filter performance), a demonstration section will be
-            added here later.
-        -->
+        <!-- Advanced Gradients choose-topic: CSS-generated patterns -->
+        <section class="gradient-patterns-section">
+            <h2>Advanced Gradient Patterns</h2>
+            <p>
+                Three CSS-only patterns built from semantic color tokens—
+                no images required. The same accents adapt in light and dark mode.
+            </p>
+
+            <div class="gradient-patterns">
+                <article class="gradient-pattern">
+                    <h3>Diagonal Stripes</h3>
+                    <div
+                        class="pattern-swatch pattern-diagonal-stripes"
+                        aria-hidden="true"
+                    ></div>
+                    <p>
+                        <code>repeating-linear-gradient()</code> at an angle
+                        paints hard-edged stripe cycles without tiling math.
+                    </p>
+                </article>
+
+                <article class="gradient-pattern">
+                    <h3>Polka Dots</h3>
+                    <div
+                        class="pattern-swatch pattern-polka-dots"
+                        aria-hidden="true"
+                    ></div>
+                    <p>
+                        A tiled <code>radial-gradient()</code> draws one dot per
+                        cell; <code>background-repeat</code> fills the field.
+                    </p>
+                </article>
+
+                <article class="gradient-pattern">
+                    <h3>Grid Lines</h3>
+                    <div
+                        class="pattern-swatch pattern-grid-lines"
+                        aria-hidden="true"
+                    ></div>
+                    <p>
+                        Two layered <code>linear-gradient()</code>s—one horizontal,
+                        one vertical—stack into a one-pixel grid.
+                    </p>
+                </article>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
