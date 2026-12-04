@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticky Layouts</title>
+    <script src="../../js/theme-preference.js"></script>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/assignments/advanced-layouts/sticky-demo.css">
+</head>
+<body class="sticky-demo-page">
+    <header>
+        <div class="page-chrome">
+            <a href="../../index.html">portfolio</a>
+            <details class="theme-menu">
+                <summary class="theme-control">
+                    <span class="visually-hidden">Color scheme</span>
+                </summary>
+                <div class="theme-extra" role="group" aria-label="Choose color scheme">
+                    <label class="theme-control theme-pick" data-theme-pick="light">
+                        <input name="theme-preference" type="radio" value="light">
+                        <span aria-hidden="true">&#9788;&#65039;</span>
+                        <span class="visually-hidden">Light</span>
+                    </label>
+
+                    <label class="theme-control theme-pick" data-theme-pick="system">
+                        <input name="theme-preference" type="radio" value="system">
+                        <span aria-hidden="true">&#9881;&#65039;</span>
+                        <span class="visually-hidden">System default</span>
+                    </label>
+
+                    <label class="theme-control theme-pick" data-theme-pick="dark">
+                        <input name="theme-preference" type="radio" value="dark">
+                        <span aria-hidden="true">&#127766;</span>
+                        <span class="visually-hidden">Dark</span>
+                    </label>
+                </div>
+            </details>
+        </div>
+        <h1>Sticky Layouts</h1>
+        <p>
+            Explore how <code>position: sticky</code> keeps a table of contents
+            in view while you scroll an article—and why an ancestor with
+            <code>overflow: hidden</code> can silently break that behavior.
+        </p>
+    </header>
+
+    <div class="sticky-shell">
+        <div class="sticky-layout">
+            <nav class="sticky-toc" aria-labelledby="toc-heading">
+                <h2 id="toc-heading">On this page</h2>
+                <ol>
+                    <li><a href="#understanding-sticky">Understanding position: sticky</a></li>
+                    <li><a href="#sticky-offsets">Sticky offsets and containing blocks</a></li>
+                    <li><a href="#scroll-containers">Scroll containers</a></li>
+                    <li><a href="#overflow-bug">The overflow bug</a></li>
+                    <li><a href="#fixing-sticky">Fixing sticky positioning</a></li>
+                    <li><a href="#use-cases">Practical use cases</a></li>
+                </ol>
+            </nav>
+
+            <article class="sticky-article">
+                <section id="understanding-sticky" aria-labelledby="understanding-sticky-heading">
+                    <h2 id="understanding-sticky-heading">Understanding position: sticky</h2>
+                    <p>
+                        Sticky positioning is a hybrid between relative and fixed.
+                        The element participates in normal document flow until its
+                        nearest scroll ancestor moves past a chosen offset. At that
+                        point the browser pins the element in the viewport (or
+                        scrollport) for as long as its containing block remains in
+                        view.
+                    </p>
+                    <p>
+                        Unlike <code>position: fixed</code>, sticky elements still
+                        respect their parent’s boundaries. When the bottom of the
+                        containing block scrolls up, the sticky item travels with it
+                        instead of floating forever over later content.
+                    </p>
+                    <p>
+                        In this demo the table of contents uses sticky positioning
+                        so section links stay reachable while you read. Scroll the
+                        article and watch the nav hold its place near the top of
+                        the viewport until the article column ends.
+                    </p>
+                </section>
+
+                <section id="sticky-offsets" aria-labelledby="sticky-offsets-heading">
+                    <h2 id="sticky-offsets-heading">Sticky offsets and containing blocks</h2>
+                    <p>
+                        Sticky behavior only starts after an inset is defined.
+                        Logical properties such as
+                        <code>inset-block-start</code> describe that offset relative
+                        to the writing mode, which keeps the offset correct if the
+                        page direction changes.
+                    </p>
+                    <p>
+                        The sticky containing block is typically the nearest block-
+                        level ancestor. In a CSS Grid layout that ancestor may be a
+                        tall grid area. If the sticky item stretches to fill that
+                        area, there is nowhere left for it to “stick,” so
+                        <code>align-self: start</code> (or an intrinsic height) is
+                        essential—the sticky box must be shorter than its track.
+                    </p>
+                    <p>
+                        Offsets also reserve space for fixed chrome. A value like
+                        <code>var(--space-md)</code> keeps the TOC clear of the page
+                        edge and any overlapping header content.
+                    </p>
+                </section>
+
+                <section id="scroll-containers" aria-labelledby="scroll-containers-heading">
+                    <h2 id="scroll-containers-heading">Scroll containers</h2>
+                    <p>
+                        Sticky positioning is evaluated against a scroll container—
+                        the nearest ancestor that scrolls, or the viewport if none
+                        exists. Most article pages rely on the document itself as
+                        that scrollport, which is what this layout does.
+                    </p>
+                    <p>
+                        Nested scroll regions change the story. If a sidebar or
+                        panel becomes the scroll container, sticky children pin
+                        inside that panel instead of the page. That can be useful
+                        for in-panel toolbars, but it surprises authors who expected
+                        page-level stickiness.
+                    </p>
+                    <p>
+                        When debugging sticky layouts, identify the scrollport
+                        first. DevTools’ scroll overlays and the computed
+                        <code>position</code> value help confirm whether the element
+                        is sticky relative to the viewport or a nested box.
+                    </p>
+                </section>
+
+                <section id="overflow-bug" aria-labelledby="overflow-bug-heading">
+                    <h2 id="overflow-bug-heading">The overflow bug</h2>
+                    <p>
+                        A classic sticky failure looks like this: the CSS clearly
+                        says <code>position: sticky</code>, the offset is set, and
+                        yet the element scrolls away with the page. The culprit is
+                        often an ancestor with <code>overflow: hidden</code>,
+                        <code>auto</code>, or <code>scroll</code>.
+                    </p>
+                    <p>
+                        Any non-<code>visible</code> overflow value creates a new
+                        scroll containment context. That ancestor becomes the sticky
+                        element’s relevant scrolling ancestor—even when it never
+                        actually scrolls. Sticky then pins inside a box that moves
+                        with the document, so the “sticky” item appears broken.
+                    </p>
+                    <p>
+                        Design systems sometimes add overflow clipping to wrappers
+                        for rounded corners, shadows, or decorative bleed control.
+                        Those utilities are convenient, but they can quietly disable
+                        sticky descendants several levels deeper in the tree.
+                    </p>
+                </section>
+
+                <section id="fixing-sticky" aria-labelledby="fixing-sticky-heading">
+                    <h2 id="fixing-sticky-heading">Fixing sticky positioning</h2>
+                    <p>
+                        Once you find the overflowing ancestor, choose the smallest
+                        change that restores the intended scrollport. If clipping is
+                        unnecessary, remove the overflow declaration. If clipping
+                        really is required, prefer <code>overflow: clip</code> when
+                        it preserves sticky behavior for the document scroll, or
+                        move the clip to a child that does not wrap the sticky item.
+                    </p>
+                    <p>
+                        This page’s <code>.sticky-shell</code> is the wrapper that
+                        sits between the sticky TOC and the document scroll
+                        container. Using <code>overflow: hidden</code> there was
+                        enough to break stickiness during testing;
+                        <code>overflow: clip</code> restores clipping intent without
+                        turning the shell into the sticky scrollport.
+                    </p>
+                    <p>
+                        After a fix, re-test at multiple scroll positions and confirm
+                        the sticky element still stops at the containing block’s
+                        end—successful stickiness is not the same as accidental
+                        fixed positioning.
+                    </p>
+                </section>
+
+                <section id="use-cases" aria-labelledby="use-cases-heading">
+                    <h2 id="use-cases-heading">Practical use cases</h2>
+                    <p>
+                        Sticky layouts shine for long-form reading: section navs,
+                        definition sidebars, comparison columns, and filter bars that
+                        should remain available without covering the entire viewport.
+                        They also help multi-step forms keep progress indicators in
+                        view while fields scroll.
+                    </p>
+                    <p>
+                        Pair sticky with logical offsets and short intrinsic heights
+                        so writing-mode changes and grid alignment do not cancel the
+                        effect. Keep overflow intentional—clip only where needed,
+                        and keep sticky ancestors on the document scroll when that is
+                        the experience you want.
+                    </p>
+                    <p>
+                        When you need different behavior on small screens, return the
+                        sticky element to normal flow rather than fighting narrow
+                        viewports with tiny pinned panels. This demo stacks the TOC
+                        above the article below the layout breakpoint so anchors stay
+                        usable without consuming scarce vertical space.
+                    </p>
+                    <p>
+                        Scroll back through the earlier sections with the TOC links to
+                        confirm each anchor target and the sticky pin still cooperate.
+                        That end-to-end check is the fastest way to catch an overflow
+                        regression after a future CSS refactor.
+                    </p>
+                </section>
+            </article>
+        </div>
+    </div>
+</body>
+</html>

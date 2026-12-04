@@ -18,6 +18,10 @@ Each week new pages are added and styles updated as I work through the course as
 - [Editorial Grid Layout](unit-4/grid-layouts/editorial.html)
 - [Responsive Card Grid](unit-4/grid-layouts/cards.html)
 - [Unit 4A Grid Layouts](unit-4/grid-layouts/)
+- [Subgrid Card Layout](unit-4/advanced/subgrid.html)
+- [Container Queries](unit-4/advanced/container-demo.html)
+- [Sticky Layouts](unit-4/advanced/sticky-demo.html)
+- [Unit 4B Advanced Layouts](unit-4/advanced/)
 
 ## Team Teaching
 
@@ -59,9 +63,13 @@ css/
 │   ├── custom-properties.css
 │   ├── visual-effects.css
 │   ├── layered-components/
-│   └── grid-layouts/
-│       ├── editorial.css
-│       └── cards.css
+│   ├── grid-layouts/
+│   │   ├── editorial.css
+│   │   └── cards.css
+│   └── advanced-layouts/
+│       ├── subgrid.css
+│       ├── container-demo.css
+│       └── sticky-demo.css
 ├── team-teaching/          # Loaded only by Team Teaching demos
 │   ├── gradients-advanced.css
 │   ├── custom-media-queries.css
@@ -122,8 +130,15 @@ Coursework pages add a second stylesheet only where needed:
 - Unit 2 → `css/assignments/layered-components/main.css`
 - Unit 3 → `css/assignments/visual-effects.css`
 - Unit 4A → `css/assignments/grid-layouts/editorial.css` and `css/assignments/grid-layouts/cards.css`
+- Unit 4B → `css/assignments/advanced-layouts/subgrid.css`, `container-demo.css`, and `sticky-demo.css`
 
 These sheets keep topic-specific or intentional overrides. They should not restate shared chrome already provided by `main.css`.
+
+### Unit 4A and Unit 4B card grids
+
+The original Unit 4A responsive card grid (`unit-4/grid-layouts/cards.html`) is preserved unchanged. The Unit 4B Subgrid enhancement lives on a separate page (`unit-4/advanced/subgrid.html`) so both assignments can be graded independently. The Subgrid page loads the Unit 4A card styles first, then progressively enhances with `grid-template-rows: subgrid` inside `@supports`; unsupported browsers keep the Flexbox card layout.
+
+Container Queries demo uses `@container feature-container (min-width: 400px)` so the feature card switches from a stacked to a horizontal layout based on container width, not the viewport. Sticky Layouts uses `position: sticky` with `inset-block-start: var(--space-md)`. An earlier `overflow: hidden` on `.sticky-shell` made that wrapper the sticky scrollport and broke document-level stickiness; the fix uses `overflow: clip` instead, documented in `sticky-demo.css`.
 
 ### Team Teaching styles
 

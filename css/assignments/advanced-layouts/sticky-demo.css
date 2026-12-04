@@ -1,0 +1,178 @@
+/* Unit 4B — Sticky TOC article layout + overflow containment notes. */
+
+.sticky-demo-page {
+    padding: 0;
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+
+    > header {
+        padding-block: var(--space-md) var(--space-lg);
+        padding-inline: var(--space-md);
+        background-color: var(--color-surface);
+        border-block-end: 1px solid var(--color-border);
+        color: var(--color-text);
+
+        .page-chrome {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-sm) var(--space-md);
+            margin-block-end: var(--space-lg);
+
+            > a {
+                color: var(--color-accent);
+                font-weight: 600;
+                text-decoration: none;
+                text-transform: lowercase;
+
+                &:hover {
+                    color: var(--color-accent-hover);
+                }
+
+                &:focus-visible {
+                    outline: var(--outline-width) solid var(--color-focus);
+                    outline-offset: var(--outline-width);
+                }
+            }
+        }
+
+        h1 {
+            margin-block: 0 var(--space-sm);
+            margin-inline: 0;
+            color: var(--color-text);
+        }
+
+        > p {
+            margin: 0;
+            max-inline-size: 46rem;
+            color: var(--color-text-muted);
+
+            code {
+                font-family: var(--font-family-mono);
+                font-size: 0.9em;
+                color: var(--color-accent);
+            }
+        }
+    }
+
+    /*
+     * Overflow containment for the article shell.
+     *
+     * Ancestor that caused the problem: `.sticky-shell` (wraps the sticky TOC
+     * and sits between it and the document scroll container).
+     *
+     * Why `overflow: hidden` broke sticky: any non-visible overflow value on
+     * this ancestor makes it the sticky element's relevant scrolling ancestor.
+     * The TOC then "sticks" inside `.sticky-shell`, which itself scrolls away
+     * with the page—so sticky appears to do nothing during document scroll.
+     *
+     * Fix: use `overflow: clip` instead of `overflow: hidden`. Clipping is
+     * preserved for decorative containment, but the document remains the
+     * sticky scrollport and `position: sticky` works again.
+     */
+    .sticky-shell {
+        flex: 1;
+        overflow: clip;
+        max-inline-size: min(100%, 70rem);
+        inline-size: 100%;
+        margin-inline: auto;
+        padding-block: var(--space-xl);
+        padding-inline: var(--space-md);
+    }
+
+    .sticky-layout {
+        display: grid;
+        gap: var(--space-lg);
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .sticky-toc {
+        padding-block: var(--space-md);
+        padding-inline: var(--space-md);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-card);
+        color: var(--color-text);
+
+        h2 {
+            margin-block: 0 var(--space-sm);
+            margin-inline: 0;
+            font-size: var(--font-size-h3);
+            color: var(--color-text);
+        }
+
+        ol {
+            margin: 0;
+            padding-inline-start: var(--space-md);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        a {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 600;
+
+            &:hover {
+                color: var(--color-accent-hover);
+                text-decoration: underline;
+            }
+
+            &:focus-visible {
+                outline: var(--outline-width) solid var(--color-focus);
+                outline-offset: var(--outline-width);
+            }
+        }
+    }
+
+    .sticky-article {
+        min-inline-size: 0;
+        max-inline-size: 65ch;
+
+        section {
+            margin-block-end: var(--space-xl);
+            scroll-margin-block-start: var(--space-lg);
+        }
+
+        h2 {
+            margin-block: 0 var(--space-md);
+            margin-inline: 0;
+            color: var(--color-text);
+        }
+
+        p {
+            margin-block: 0 var(--space-md);
+            margin-inline: 0;
+            color: var(--color-text);
+            line-height: var(--line-height-body);
+        }
+
+        code {
+            font-family: var(--font-family-mono);
+            font-size: 0.9em;
+            color: var(--color-accent);
+        }
+    }
+}
+
+@media (min-width: 48rem) {
+    .sticky-demo-page {
+        .sticky-layout {
+            grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+        }
+
+        .sticky-toc {
+            position: sticky;
+            inset-block-start: var(--space-md);
+            align-self: start;
+            inline-size: 100%;
+        }
+    }
+}
