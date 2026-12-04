@@ -1,0 +1,59 @@
+/* Unit 4B — Subgrid card alignment (progressive enhancement).
+   Loads after grid-layouts/cards.css. Flexbox cards remain the fallback. */
+
+.subgrid-page {
+    > header > p {
+        max-inline-size: 46rem;
+    }
+}
+
+/*
+ * Shared parent tracks per card row:
+ *   1 media placeholder | 2 title | 3 body | 4 read-more
+ * Each card spans those four tracks. The content wrapper is a nested
+ * subgrid spanning tracks 2–4 so h2 / p / a participate in alignment.
+ */
+@supports (grid-template-rows: subgrid) {
+    .subgrid-page .card-grid {
+        /* Preserve Unit 4A column pattern; tune row gap for shared tracks. */
+        column-gap: var(--space-md);
+        row-gap: var(--space-sm);
+        align-items: stretch;
+    }
+
+    .subgrid-page .card {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 4;
+        /* Flex fallback properties from cards.css no longer apply here. */
+    }
+
+    .subgrid-page .card > div:first-child {
+        /* Keeps the fixed 8rem placeholder; sizes the shared media track. */
+        block-size: 8rem;
+        min-block-size: 8rem;
+    }
+
+    .subgrid-page .card > div:last-child {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 3;
+        /* Subgrid uses the parent row-gap; drop the flex gap/flex-grow. */
+        gap: 0;
+        flex: unset;
+        min-block-size: 0;
+        align-items: start;
+    }
+
+    .subgrid-page .card h2,
+    .subgrid-page .card p,
+    .subgrid-page .card a {
+        min-inline-size: 0;
+    }
+
+    .subgrid-page .card a {
+        /* Track alignment replaces margin-block-start: auto. */
+        margin-block-start: 0;
+        align-self: end;
+    }
+}

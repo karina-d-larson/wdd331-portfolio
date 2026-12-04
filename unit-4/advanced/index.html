@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 4B Advanced Layouts</title>
+    <script src="../../js/theme-preference.js"></script>
+    <link rel="stylesheet" href="../../css/main.css">
+</head>
+<body class="page-shell">
+    <nav class="site-nav">
+        <a href="../../index.html">&larr; Home</a>
+        <details class="theme-menu">
+            <summary class="theme-control">
+                <span class="visually-hidden">Color scheme</span>
+            </summary>
+            <div class="theme-extra" role="group" aria-label="Choose color scheme">
+                <label class="theme-control theme-pick" data-theme-pick="light">
+                    <input name="theme-preference" type="radio" value="light">
+                    <span aria-hidden="true">&#9788;&#65039;</span>
+                    <span class="visually-hidden">Light</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="system">
+                    <input name="theme-preference" type="radio" value="system">
+                    <span aria-hidden="true">&#9881;&#65039;</span>
+                    <span class="visually-hidden">System default</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="dark">
+                    <input name="theme-preference" type="radio" value="dark">
+                    <span aria-hidden="true">&#127766;</span>
+                    <span class="visually-hidden">Dark</span>
+                </label>
+            </div>
+        </details>
+    </nav>
+
+    <header class="page-header">
+        <h1>Unit 4B — Advanced Layouts</h1>
+        <p>
+            Subgrid card alignment, container-query components, and sticky
+            navigation—each demo builds on shared tokens while keeping the
+            original Unit 4A card grid available for comparison.
+        </p>
+    </header>
+
+    <main>
+        <div class="assignment-cards">
+            <article class="assignment-card">
+                <h3>Subgrid Card Layout</h3>
+                <p>
+                    Shared parent row tracks align titles, descriptions, and
+                    read-more links across each card row, with a Flexbox fallback.
+                </p>
+                <a href="subgrid.html">View Subgrid demo</a>
+            </article>
+            <article class="assignment-card">
+                <h3>Container Queries</h3>
+                <p>
+                    The same feature card adapts from a stacked layout to a
+                    horizontal layout when its container reaches about 400px.
+                </p>
+                <a href="container-demo.html">View container queries</a>
+            </article>
+            <article class="assignment-card">
+                <h3>Sticky Layouts</h3>
+                <p>
+                    A sticky table of contents beside a long article, including
+                    the overflow containment fix that restores sticky behavior.
+                </p>
+                <a href="sticky-demo.html">View sticky layouts</a>
+            </article>
+            <article class="assignment-card">
+                <h3>Original Unit 4A Card Grid</h3>
+                <p>
+                    The Flexbox-based responsive card grid from Unit 4A, preserved
+                    separately so both assignments can be graded independently.
+                </p>
+                <a href="../grid-layouts/cards.html">View original card grid</a>
+            </article>
+        </div>
+    </main>
+
+    <footer class="page-footer">
+        <p>Unit 4B Advanced Layouts &mdash; WDD 331R assignment.</p>
+    </footer>
+</body>
+</html>

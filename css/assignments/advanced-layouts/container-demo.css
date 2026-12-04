@@ -1,0 +1,197 @@
+/* Unit 4B — Container Queries demo.
+   Component layout changes only via @container — not viewport media queries. */
+
+.container-demo-page {
+    padding: 0;
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+
+    main {
+        flex: 1;
+        max-inline-size: min(100%, 70rem);
+        inline-size: 100%;
+        margin-inline: auto;
+        padding-block: var(--space-lg);
+        padding-inline: var(--space-md);
+    }
+
+    > header {
+        padding-block: var(--space-md) var(--space-lg);
+        padding-inline: var(--space-md);
+        background-color: var(--color-surface);
+        border-block-end: 1px solid var(--color-border);
+        color: var(--color-text);
+
+        .page-chrome {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-sm) var(--space-md);
+            margin-block-end: var(--space-lg);
+
+            > a {
+                color: var(--color-accent);
+                font-weight: 600;
+                text-decoration: none;
+                text-transform: lowercase;
+
+                &:hover {
+                    color: var(--color-accent-hover);
+                }
+
+                &:focus-visible {
+                    outline: var(--outline-width) solid var(--color-focus);
+                    outline-offset: var(--outline-width);
+                }
+            }
+        }
+
+        h1 {
+            margin-block: 0 var(--space-sm);
+            margin-inline: 0;
+            color: var(--color-text);
+        }
+
+        > p {
+            margin: 0;
+            max-inline-size: 46rem;
+            color: var(--color-text-muted);
+        }
+    }
+
+    /* Side-by-side on wide viewports; wraps/stacks when space is tight. */
+    .cq-demo-stage {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: start;
+        gap: var(--space-lg);
+    }
+
+    .cq-context {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+        min-inline-size: 0;
+
+        h2 {
+            margin: 0;
+            font-size: var(--font-size-h2);
+            color: var(--color-text);
+        }
+    }
+
+    .cq-context-note {
+        margin: 0;
+        color: var(--color-text-muted);
+        font-size: 0.9375rem;
+    }
+
+    /* Keep this context under the ~400px container breakpoint. */
+    .cq-context--narrow {
+        flex: 1 1 16rem;
+        max-inline-size: 22rem;
+    }
+
+    .cq-context--wide {
+        flex: 2 1 28rem;
+        max-inline-size: 100%;
+    }
+
+    /* ---- Sized containers ---- */
+    .feature-container {
+        container-type: inline-size;
+        container-name: feature-container;
+        inline-size: 100%;
+        min-inline-size: 0;
+    }
+
+    /* Default / fallback: readable vertical stack */
+    .feature-card {
+        display: flex;
+        flex-direction: column;
+        min-inline-size: 0;
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-card);
+        overflow: hidden;
+        color: var(--color-text);
+    }
+
+    .feature-card__visual {
+        flex-shrink: 0;
+        block-size: 8rem;
+        background-image: linear-gradient(
+            135deg,
+            color-mix(in oklch, var(--color-accent) 55%, var(--color-surface)),
+            color-mix(in oklch, var(--color-secondary-accent) 45%, var(--color-surface))
+        );
+    }
+
+    .feature-card__body {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+        flex: 1;
+        padding-block: var(--space-md);
+        padding-inline: var(--space-md);
+        min-inline-size: 0;
+    }
+
+    .feature-card h3 {
+        margin: 0;
+        font-size: var(--font-size-h3);
+        line-height: 1.3;
+        color: var(--color-text);
+    }
+
+    .feature-card p {
+        margin: 0;
+        color: var(--color-text-muted);
+        line-height: var(--line-height-body);
+    }
+
+    .feature-card a {
+        margin-block-start: auto;
+        color: var(--color-accent);
+        font-weight: 600;
+        text-decoration: none;
+        align-self: flex-start;
+
+        &:hover {
+            color: var(--color-accent-hover);
+            text-decoration: underline;
+        }
+
+        &:focus-visible {
+            outline: var(--outline-width) solid var(--color-focus);
+            outline-offset: var(--outline-width);
+        }
+    }
+}
+
+/*
+ * Query the named feature-container. Rules target descendants of that
+ * container — never the container element itself.
+ */
+@container feature-container (min-width: 400px) {
+    .container-demo-page .feature-card {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .container-demo-page .feature-card__visual {
+        inline-size: min(42%, 12rem);
+        block-size: auto;
+        min-block-size: 8rem;
+        align-self: stretch;
+    }
+
+    .container-demo-page .feature-card__body {
+        justify-content: center;
+    }
+}
