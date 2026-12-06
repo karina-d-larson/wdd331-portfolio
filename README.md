@@ -29,6 +29,7 @@ Each week new pages are added and styles updated as I work through the course as
 - [Container Queries](unit-4/advanced/container-demo.html)
 - [Sticky Layouts](unit-4/advanced/sticky-demo.html)
 - [Unit 4B Advanced Layouts](unit-4/advanced/)
+- [Meaningful Motion](unit-6/motion/)
 
 ## Team Teaching
 
@@ -72,6 +73,7 @@ css/
 │   ├── visual-effects.css
 │   ├── resume.css          # Resume screen styles (@layer components)
 │   ├── contact.css         # Contact page note / status styles
+│   ├── motion.css          # Unit 6A dashboard motion + View Transitions
 │   ├── layered-components/
 │   ├── grid-layouts/
 │   │   ├── editorial.css
@@ -94,6 +96,8 @@ css/
 js/
 ├── theme-preference.js
 ├── contact-form.js         # Demo contact submit guard (enables send after hookup)
+├── assignments/
+│   └── motion.js           # Unit 6A archive toggle + View Transitions
 ├── team-teaching/
 │   ├── logical-properties.js
 │   ├── css-masonry-layout.js
@@ -113,6 +117,8 @@ unit-5/
     └── index.html          # Interpolate Size and Intrinsic Height Transitions demo
 
 unit-6/
+├── motion/
+│   └── index.html          # Meaningful Motion dashboard (Unit 6A)
 ├── view-transitions/
 │   └── index.html          # View Transitions API demo
 └── scroll-gallery/
@@ -147,6 +153,7 @@ Coursework and portfolio pages add a second stylesheet only where needed:
 - Unit 4B → `css/assignments/advanced-layouts/subgrid.css`, `container-demo.css`, and `sticky-demo.css`
 - Resume → `css/assignments/resume.css`
 - Contact → `css/assignments/contact.css`
+- Unit 6A Meaningful Motion → `css/assignments/motion.css` (+ `js/assignments/motion.js`)
 
 These sheets keep topic-specific or intentional overrides. They should not restate shared chrome already provided by `main.css`.
 
@@ -378,6 +385,54 @@ Resume screen styles are authored inside `@layer components` so layered print ru
 - Native HTML constraint validation preserved
 - Submit starts **disabled** and is enabled only after `js/contact-form.js` registers `preventDefault`, with a `<noscript>` explanation so no-JS browsers cannot POST or place values in the URL
 - Accessible `role="status"` / `aria-live="polite"` confirmation that nothing was transmitted
+
+## Meaningful Motion (Unit 6A)
+
+`unit-6/motion/` is an activity dashboard that practices explicit transitions, a status-badge keyframe, reduced-motion containment, and a View Transitions choose-topic toggle.
+
+### Architecture notes (intentional starter deviations)
+
+The instructor starter HTML referenced local CSS/JS beside the page. This portfolio keeps authored assets centralized:
+
+- Styles: `css/main.css` + `css/assignments/motion.css`
+- Script: `js/assignments/motion.js` (defer)
+
+Body markup, class names, element order, and content otherwise match the instructor HTML. The only source HTML addition is the deferred script reference; archive state (`hidden`, `aria-pressed`, button label) is applied at runtime.
+
+### Interaction transitions
+
+All transitions name properties explicitly — no `transition: all`.
+
+| Control | Properties | Timing |
+|---------|------------|--------|
+| Nav links | `color` | 240ms out → 120ms in, `ease-out` |
+| `.nav-cta` | `background-color`, `color` | 240ms out → 120ms in, `ease-out` |
+| Primary button | `background-color`, `border-color`, `color`, `transform` | 240ms out → 120ms in, `ease-out` (+ subtle lift) |
+| Secondary button | `background-color`, `border-color`, `color` | 240ms out → 120ms in, `ease-out` |
+| Ghost button | `background-color`, `color` | 240ms out → 120ms in, `ease-out` |
+| Cards | `transform`, `box-shadow`, `border-color` | 240ms out → 120ms in, `ease-out` (hover + `:focus-within`) |
+| `.card-link` | `color`, `text-underline-offset` | 180ms out → 120ms in, `ease-out` |
+
+Static color, border, and focus-ring feedback live outside the motion query so they remain available under reduced motion.
+
+### Status badge keyframe
+
+`.status-badge` uses a gentle `status-pulse` animation (`transform: scale()` and `opacity` only) at **2.2s**, `ease-in-out`, **infinite alternate**. Under reduced motion the badge stays visibly styled (teal “Live” chrome) without continuous animation.
+
+### Reduced-motion containment
+
+Motion transitions, lifts, and the badge animation are gated with `@media (prefers-reduced-motion: no-preference)`. A narrow `@media (prefers-reduced-motion: reduce)` block resets shared `.btn` transitions and clears card/badge transforms/animations so inherited shared motion does not leak through.
+
+### View Transitions archive toggle
+
+`js/assignments/motion.js` wires the existing **View Archive** button:
+
+- Default view: all six cards
+- Archive view: only Complete-tagged cards (three)
+- Toggle restores the full dashboard; visible label swaps to **Show all** with `aria-pressed` synchronized
+- When `document.startViewTransition` is available and reduced motion is off, the DOM update runs inside a View Transition (**280ms** via `--motion-vt`)
+- Unique `view-transition-name` values identify participating cards; `[hidden]` cards use `view-transition-name: none` and are removed from layout/tab order
+- Immediate DOM updates (no animation) when the API is missing or `prefers-reduced-motion: reduce`; VT pseudo-element animations are also forced off under reduce
 
 ## URL convention
 
