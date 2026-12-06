@@ -107,6 +107,7 @@
         }
 
         .resume-section h2 {
+            display: block;
             font-family: Arial, Helvetica, sans-serif;
             font-size: 13pt;
             font-weight: 700;
@@ -117,6 +118,24 @@
             border-block-end: 1pt solid #333;
             break-after: avoid;
             page-break-after: avoid;
+        }
+
+        .icon {
+            display: none;
+        }
+
+        .resume-social-link {
+            display: inline;
+            min-inline-size: 0;
+            min-block-size: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: #000;
+        }
+
+        .resume-print-label {
+            display: inline;
         }
 
         .resume-section > p {

@@ -14,8 +14,9 @@ Each week new pages are added and styles updated as I work through the course as
 ### Portfolio
 
 - [Home](index.html)
-- [Resume](resume.html)
+- [Resume](resume.html) — printable resume with accessible SVG icon system
 - [Contact](contact.html)
+- [Accessible SVG Icon System](resume.html)
 
 ### Course Work
 
@@ -64,7 +65,8 @@ css/
 │   ├── buttons.css
 │   ├── forms.css           # Fields, checkbox choice row, field-sizing textarea
 │   ├── theme-toggle.css
-│   └── site-nav.css
+│   ├── site-nav.css
+│   └── icons.css           # Shared .icon sizing for inline SVG sprites
 ├── utilities/
 │   └── utilities.css
 ├── print.css               # @media print rules (final print cascade layer)
@@ -109,7 +111,7 @@ js/
     ├── masonry.pkgd.min.js # Masonry.js v4.2.2
     └── masonry.LICENSE.txt # MIT license / attribution
 
-resume.html                 # Printable resume (screen + shared print.css)
+resume.html                 # Printable resume + Lucide SVG sprite (screen + print.css)
 contact.html                # Accessible contact form demo
 
 unit-5/
@@ -125,6 +127,8 @@ unit-6/
     └── index.html          # Scroll Galleries and SVG Controls demo
 
 assets/
+├── icons/
+│   └── LICENSE-lucide.txt  # Lucide v0.468.0 ISC license notice
 └── fonts/
     └── font-subsetting/    # Inter v4.1 baseline, WOFF2 subsets, and SIL OFL 1.1
         ├── Inter-Regular.woff2
@@ -362,6 +366,16 @@ Note that `--font-size-md` is the **1rem** scale mid step (it previously meant ~
 
 `resume.html` is a permanent portfolio page using `.page-shell`, shared Home / Resume / Contact navigation, theme controls, and `css/assignments/resume.css` for screen layout.
 
+### Accessible SVG icon system
+
+The resume embeds one hidden inline SVG sprite (first child of `body`) with **eight** Lucide **v0.468.0** `<symbol>` definitions (`user-round`, `graduation-cap`, `briefcase-business`, `folder-code`, `code-xml`, `award`, `linkedin`, `github`). Decorative section heading icons and icon-only LinkedIn/GitHub controls reference those symbols with `<use href="#…">`. Shared sizing lives in `css/components/icons.css` (`.icon`), imported by `css/main.css`.
+
+- Decorative SVGs use `aria-hidden="true"` and `focusable="false"`
+- Icon-only professional links expose accessible names via `aria-label` (LinkedIn profile / GitHub profile)
+- Screen print labels (`.resume-print-label`) stay visually hidden; print CSS reveals them and hides icons
+- Strokes use `currentColor` so icons follow light/dark accent/text colors without hardcoded fills
+- Icon paths and ISC license notice: Lucide v0.468.0 — see `assets/icons/LICENSE-lucide.txt` and https://github.com/lucide-icons/lucide/tree/0.468.0
+
 Shared print rules live in `css/print.css`, imported by `css/main.css` into the final **`print`** cascade layer and wrapped in `@media print`:
 
 - US Letter `@page` with sensible margins
@@ -369,6 +383,7 @@ Shared print rules live in `css/print.css`, imported by `css/main.css` into the 
 - Fixed `pt` typography (about 22pt name, 13pt section headings, 11–12pt entry headings, 11pt body)
 - Navigation and theme chrome hidden
 - Professional and project link `href` values surfaced with `::after`
+- Icons hidden; `.resume-print-label` text shown so LinkedIn/GitHub remain readable before printed URLs
 - `break-inside: avoid` on `.resume-entry`; headings kept with following content where possible
 - `orphans` / `widows: 3` on body text containers
 - Skill chips flatten to a compact wrapping list
