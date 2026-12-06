@@ -1,0 +1,536 @@
+/*
+ * Unit 6A — Meaningful Motion with Reduced-Motion Support
+ * Loaded only by unit-6/motion/. Assignment-local styles; shared chrome
+ * comes from css/main.css. Motion (transitions, animation, lifts) lives
+ * inside prefers-reduced-motion: no-preference.
+ */
+
+:root {
+    /*
+     * Without theme radios on this page, allow light-dark() semantic
+     * tokens to follow the OS color scheme.
+     */
+    color-scheme: light dark;
+
+    /* Assignment motion timing tokens */
+    --motion-fast: 120ms;
+    --motion-base: 180ms;
+    --motion-out: 240ms;
+    --motion-vt: 280ms;
+    --motion-ease: ease-out;
+    --motion-ease-in-out: ease-in-out;
+}
+
+@layer components {
+    /* ---- Page shell ---- */
+
+    body {
+        margin: 0;
+        min-block-size: 100vh;
+    }
+
+    .site-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-md);
+        padding-block: var(--space-md);
+        padding-inline: clamp(var(--space-md), 4vw, var(--space-xl));
+        border-block-end: 1px solid var(--color-border);
+        background-color: var(--color-surface);
+        color: var(--header-text);
+    }
+
+    .site-name {
+        font-family: var(--font-family-heading);
+        font-size: var(--font-size-heading-sm);
+        font-weight: var(--font-weight-bold);
+        line-height: var(--line-height-heading);
+        letter-spacing: 0.04em;
+        text-transform: lowercase;
+        color: var(--color-accent);
+    }
+
+    .site-header nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-sm) var(--space-md);
+    }
+
+    .site-header nav a {
+        font-size: var(--font-size-label);
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--line-height-label);
+        color: var(--color-text);
+        text-decoration: none;
+        padding-block: var(--space-xs);
+        border-radius: var(--radius-sm);
+
+        &:hover {
+            color: var(--color-accent);
+        }
+
+        &:focus-visible {
+            color: var(--color-accent);
+            outline: var(--outline-width) solid var(--color-focus);
+            outline-offset: var(--outline-width);
+        }
+    }
+
+    .site-header nav a.nav-cta {
+        padding-block: var(--space-xs);
+        padding-inline: var(--space-md);
+        border-radius: var(--radius-md);
+        background-color: var(--color-accent);
+        color: var(--color-surface);
+
+        &:hover {
+            background-color: var(--color-accent-hover);
+            color: var(--color-surface);
+        }
+
+        &:focus-visible {
+            background-color: var(--color-accent-hover);
+            color: var(--color-surface);
+            outline: var(--outline-width) solid var(--color-focus);
+            outline-offset: var(--outline-width);
+        }
+    }
+
+    main {
+        max-inline-size: 72rem;
+        margin-inline: auto;
+        padding-block: var(--space-lg) var(--space-xl);
+        padding-inline: clamp(var(--space-md), 4vw, var(--space-xl));
+    }
+
+    /* ---- Dashboard header / status ---- */
+
+    .dashboard-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: var(--space-md) var(--space-lg);
+        margin-block-end: var(--space-lg);
+
+        h1 {
+            margin-block: 0 var(--space-xs);
+        }
+
+        p {
+            margin: 0;
+            color: var(--color-text-muted);
+            font-size: var(--font-size-body);
+        }
+    }
+
+    .status {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-sm);
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding-block: var(--space-xs);
+        padding-inline: var(--space-sm);
+        border-radius: var(--radius-sm);
+        background-color: color-mix(in oklch, var(--color-secondary-accent) 18%, var(--color-surface));
+        color: var(--color-secondary-accent);
+        font-size: var(--font-size-caption);
+        font-weight: var(--font-weight-bold);
+        line-height: var(--line-height-caption);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        /* Solid presence without motion — pulse added only when allowed */
+        box-shadow: 0 0 0 1px color-mix(in oklch, var(--color-secondary-accent) 35%, transparent);
+    }
+
+    .status-label {
+        color: var(--color-text-muted);
+        font-size: var(--font-size-label);
+        line-height: var(--line-height-label);
+    }
+
+    /* ---- Actions / buttons ---- */
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+        margin-block-end: var(--space-lg);
+    }
+
+    /*
+     * Instructor markup uses .btn-primary / .btn-secondary / .btn-ghost.
+     * Shared .btn provides base control chrome; variants are assignment-local.
+     */
+    .actions .btn-primary {
+        background-color: var(--color-accent);
+        border-color: var(--color-accent);
+        color: var(--color-surface);
+
+        &:hover {
+            background-color: var(--color-accent-hover);
+            border-color: var(--color-accent-hover);
+        }
+
+        &:focus-visible {
+            outline: var(--outline-width) solid var(--color-focus);
+            outline-offset: var(--outline-width);
+        }
+    }
+
+    .actions .btn-secondary {
+        background-color: var(--color-surface);
+        border-color: var(--color-border-strong);
+        color: var(--color-accent);
+
+        &:hover {
+            background-color: color-mix(in oklch, var(--color-accent) 8%, var(--color-surface));
+            border-color: var(--color-accent);
+            color: var(--color-accent-hover);
+        }
+
+        &:focus-visible {
+            outline: var(--outline-width) solid var(--color-focus);
+            outline-offset: var(--outline-width);
+        }
+    }
+
+    .actions .btn-ghost {
+        background-color: transparent;
+        border-color: transparent;
+        color: var(--color-text-muted);
+
+        &:hover {
+            background-color: color-mix(in oklch, var(--color-text) 6%, transparent);
+            color: var(--color-text);
+        }
+
+        &:focus-visible {
+            outline: var(--outline-width) solid var(--color-focus);
+            outline-offset: var(--outline-width);
+        }
+    }
+
+    /* ---- Card grid ---- */
+
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        gap: clamp(var(--space-md), 2vw, var(--space-lg));
+    }
+
+    .card-grid .card {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+        padding: clamp(var(--space-md), 2.5vw, var(--space-lg));
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+        /* Resting elevation; lift gated to no-preference */
+    }
+
+    /*
+     * Stable unique names for View Transitions morphing.
+     * Hidden cards drop their name so snapshots never collide.
+     */
+    .card-grid .card:nth-child(1) {
+        view-transition-name: motion-card-tokens;
+    }
+
+    .card-grid .card:nth-child(2) {
+        view-transition-name: motion-card-grids;
+    }
+
+    .card-grid .card:nth-child(3) {
+        view-transition-name: motion-card-type;
+    }
+
+    .card-grid .card:nth-child(4) {
+        view-transition-name: motion-card-motion;
+    }
+
+    .card-grid .card:nth-child(5) {
+        view-transition-name: motion-card-svg;
+    }
+
+    .card-grid .card:nth-child(6) {
+        view-transition-name: motion-card-portfolio;
+    }
+
+    .card-grid .card[hidden] {
+        display: none;
+        view-transition-name: none;
+    }
+
+    .card-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--space-sm);
+
+        h2 {
+            margin: 0;
+            font-size: var(--font-size-heading-sm);
+            line-height: var(--line-height-heading);
+        }
+    }
+
+    .card-grid .card p {
+        flex: 1;
+        margin: 0;
+        color: var(--color-text-muted);
+        font-size: var(--font-size-body);
+        line-height: var(--line-height-body);
+    }
+
+    .card-tag {
+        display: inline-flex;
+        align-items: center;
+        padding-block: var(--space-xs);
+        padding-inline: var(--space-sm);
+        border-radius: var(--radius-sm);
+        font-size: var(--font-size-caption);
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--line-height-caption);
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+        /* Complete — accent tint */
+        background-color: color-mix(in oklch, var(--color-accent) 14%, var(--color-surface));
+        color: var(--color-accent);
+        border: 1px solid color-mix(in oklch, var(--color-accent) 28%, transparent);
+    }
+
+    .card-tag--active {
+        background-color: color-mix(in oklch, var(--color-secondary-accent) 16%, var(--color-surface));
+        color: var(--color-secondary-accent);
+        border-color: color-mix(in oklch, var(--color-secondary-accent) 32%, transparent);
+    }
+
+    .card-tag--pending {
+        background-color: color-mix(in oklch, var(--color-text-muted) 12%, var(--color-surface));
+        color: var(--color-text-muted);
+        border-color: var(--color-border);
+    }
+
+    .card-link {
+        align-self: flex-start;
+        margin-block-start: var(--space-xs);
+        font-size: var(--font-size-label);
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--line-height-label);
+        color: var(--color-accent);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--color-accent-hover);
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+        }
+
+        &:focus-visible {
+            color: var(--color-accent-hover);
+            outline: var(--outline-width) solid var(--color-focus);
+            outline-offset: var(--outline-width);
+        }
+    }
+
+    /* Non-motion card emphasis for keyboard / hover without transform */
+    .card-grid .card:hover,
+    .card-grid .card:focus-within {
+        border-color: color-mix(in oklch, var(--color-accent) 35%, var(--color-border));
+        box-shadow: var(--shadow-raised);
+    }
+
+    /*
+     * ---- Motion: transitions, lifts, and status pulse ----
+     * Contained in no-preference so reduced-motion users keep static
+     * color / border / focus feedback without movement.
+     */
+    @media (prefers-reduced-motion: no-preference) {
+        /* Nav links — subtler, color only; faster in / slower out */
+        .site-header nav a:not(.nav-cta) {
+            transition:
+                color var(--motion-out) var(--motion-ease);
+
+            &:hover,
+            &:focus-visible {
+                transition-duration: var(--motion-fast);
+            }
+        }
+
+        /* Contact CTA — richer background + color feedback */
+        .site-header nav a.nav-cta {
+            transition:
+                background-color var(--motion-out) var(--motion-ease),
+                color var(--motion-out) var(--motion-ease);
+
+            &:hover,
+            &:focus-visible {
+                transition-duration: var(--motion-fast);
+            }
+        }
+
+        /* Buttons — explicit properties; faster hover-in, slower hover-out */
+        .actions .btn-primary {
+            transition:
+                background-color var(--motion-out) var(--motion-ease),
+                border-color var(--motion-out) var(--motion-ease),
+                color var(--motion-out) var(--motion-ease),
+                transform var(--motion-out) var(--motion-ease);
+
+            &:hover {
+                transform: translateY(-2px);
+                transition-duration: var(--motion-fast);
+            }
+
+            &:focus-visible {
+                transition-duration: var(--motion-fast);
+            }
+        }
+
+        .actions .btn-secondary {
+            transition:
+                background-color var(--motion-out) var(--motion-ease),
+                border-color var(--motion-out) var(--motion-ease),
+                color var(--motion-out) var(--motion-ease);
+
+            &:hover,
+            &:focus-visible {
+                transition-duration: var(--motion-fast);
+            }
+        }
+
+        .actions .btn-ghost {
+            transition:
+                background-color var(--motion-out) var(--motion-ease),
+                color var(--motion-out) var(--motion-ease);
+
+            &:hover,
+            &:focus-visible {
+                transition-duration: var(--motion-fast);
+            }
+        }
+
+        /* Cards — elevation + subtle lift; focus-within matches hover */
+        .card-grid .card {
+            transition:
+                transform var(--motion-out) var(--motion-ease),
+                box-shadow var(--motion-out) var(--motion-ease),
+                border-color var(--motion-out) var(--motion-ease);
+
+            &:hover,
+            &:focus-within {
+                transform: translateY(-4px);
+                box-shadow: var(--shadow-lg);
+                transition-duration: var(--motion-fast);
+            }
+        }
+
+        /* Card links — independent from card lift */
+        .card-link {
+            transition:
+                color var(--motion-base) var(--motion-ease),
+                text-underline-offset var(--motion-base) var(--motion-ease);
+
+            &:hover,
+            &:focus-visible {
+                transition-duration: var(--motion-fast);
+            }
+        }
+
+        /* Status badge pulse — compositor-friendly only */
+        .status-badge {
+            animation: status-pulse 2.2s var(--motion-ease-in-out) infinite alternate;
+        }
+
+        /*
+         * View Transitions — short, restrained layout morph.
+         * Root crossfade muted so named cards carry the change.
+         */
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation-duration: var(--motion-vt);
+            animation-timing-function: var(--motion-ease-in-out);
+        }
+
+        ::view-transition-group(motion-card-tokens),
+        ::view-transition-group(motion-card-grids),
+        ::view-transition-group(motion-card-type),
+        ::view-transition-group(motion-card-motion),
+        ::view-transition-group(motion-card-svg),
+        ::view-transition-group(motion-card-portfolio) {
+            animation-duration: var(--motion-vt);
+            animation-timing-function: var(--motion-ease);
+        }
+
+        ::view-transition-old(motion-card-tokens),
+        ::view-transition-old(motion-card-grids),
+        ::view-transition-old(motion-card-type),
+        ::view-transition-old(motion-card-motion),
+        ::view-transition-old(motion-card-svg),
+        ::view-transition-old(motion-card-portfolio),
+        ::view-transition-new(motion-card-tokens),
+        ::view-transition-new(motion-card-grids),
+        ::view-transition-new(motion-card-type),
+        ::view-transition-new(motion-card-motion),
+        ::view-transition-new(motion-card-svg),
+        ::view-transition-new(motion-card-portfolio) {
+            animation-duration: var(--motion-vt);
+            animation-timing-function: var(--motion-ease-in-out);
+        }
+    }
+
+    /*
+     * Narrowly scoped reset: shared .btn declares color/border/background
+     * transitions outside this sheet. Kill them when the user prefers
+     * reduced motion so inherited motion does not leak through. Default
+     * path uses no-preference containment; this catches the shared sheet.
+     */
+    @media (prefers-reduced-motion: reduce) {
+        .actions .btn {
+            transition: none;
+            transform: none;
+        }
+
+        .card-grid .card {
+            transition: none;
+            transform: none;
+        }
+
+        .status-badge {
+            animation: none;
+            transform: none;
+        }
+
+        /* Belt-and-suspenders: no View Transition chrome if one still starts */
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+            animation: none !important;
+        }
+    }
+}
+
+@keyframes status-pulse {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(1.05);
+        opacity: 0.88;
+    }
+}
