@@ -14,7 +14,6 @@
     /* Secondary teal accent: light seed derived from dark #00A9A5 (oklch ~0.66 0.11 192)
        using the same L/C shifts as the primary accent (dark is +0.23 L, −0.04 C). */
     --seed-secondary-accent: oklch(0.43 0.15 192);
-    --seed-secondary-accent-hover: color-mix(in oklch, var(--seed-secondary-accent) 80%, black);
 
     --seed-link: var(--seed-accent);
     --seed-link-hover: var(--seed-accent-hover);
@@ -22,23 +21,13 @@
     --seed-border: #e2e8f0;
     --seed-border-strong: #cbd5e1;
 
-    /* ---- Accent ramp ---- */
+    /*
+     * Accent ramp — keep steps that have consumers (200, 700, 800) plus the
+     * seed mid for theme chrome. Unused mid-steps were removed in Unit 5B.
+     */
     --accent-200: color-mix(in oklch, var(--seed-accent) 30%, white);
-    --accent-300: color-mix(in oklch, var(--seed-accent) 50%, white);
-    --accent-400: color-mix(in oklch, var(--seed-accent) 75%, white);
-    --accent-500: var(--seed-accent);
-    --accent-600: color-mix(in oklch, var(--seed-accent) 80%, black);
     --accent-700: color-mix(in oklch, var(--seed-accent) 60%, black);
     --accent-800: color-mix(in oklch, var(--seed-accent) 40%, black);
-
-    /* ---- Secondary accent ramp ---- */
-    --secondary-accent-200: color-mix(in oklch, var(--seed-secondary-accent) 30%, white);
-    --secondary-accent-300: color-mix(in oklch, var(--seed-secondary-accent) 50%, white);
-    --secondary-accent-400: color-mix(in oklch, var(--seed-secondary-accent) 75%, white);
-    --secondary-accent-500: var(--seed-secondary-accent);
-    --secondary-accent-600: color-mix(in oklch, var(--seed-secondary-accent) 80%, black);
-    --secondary-accent-700: color-mix(in oklch, var(--seed-secondary-accent) 60%, black);
-    --secondary-accent-800: color-mix(in oklch, var(--seed-secondary-accent) 40%, black);
 }
 
 html:has(input[name='theme-preference'][value='dark']:checked) {
@@ -59,12 +48,8 @@ html {
     --color-text-muted: light-dark(var(--seed-text-muted), oklch(0.78 0.03 300));
     --color-accent: light-dark(var(--seed-accent), oklch(0.78 0.14 300));
     --color-accent-hover: light-dark(var(--seed-accent-hover), oklch(0.86 0.1 300));
-    /* Teal secondary accent for supporting highlights; unused by components yet. */
+    /* Teal secondary accent for supporting highlights in demos and layouts. */
     --color-secondary-accent: light-dark(var(--seed-secondary-accent), oklch(0.66 0.11 192));
-    --color-secondary-accent-hover: light-dark(
-        var(--seed-secondary-accent-hover),
-        oklch(0.74 0.07 192)
-    );
     --color-link: light-dark(var(--seed-link), oklch(0.8 0.13 300));
     --color-link-hover: light-dark(var(--seed-link-hover), oklch(0.88 0.09 300));
     --color-border: light-dark(var(--seed-border), oklch(0.38 0.03 300));
@@ -72,22 +57,19 @@ html {
 
     accent-color: var(--color-accent);
 
-    --header-bg: light-dark(var(--seed-surface), oklch(0.21 0.028 300));
     --header-text: light-dark(var(--seed-text), oklch(0.96 0.012 300));
     --theme-toggle-bg: light-dark(var(--seed-surface), oklch(0.26 0.035 300));
     --theme-toggle-border: light-dark(var(--seed-border-strong), oklch(0.45 0.04 300));
     --theme-toggle-bg-hover: light-dark(var(--accent-200), oklch(0.32 0.06 300));
-    --theme-toggle-border-hover: light-dark(var(--accent-500), oklch(0.72 0.12 300));
+    --theme-toggle-border-hover: light-dark(var(--seed-accent), oklch(0.72 0.12 300));
     --shadow-color: light-dark(oklch(0.2 0.03 300 / 0.16), oklch(0.08 0.02 300 / 0.55));
     --shadow-sm: 0 1px 2px var(--shadow-color);
     --shadow-md: 0 4px 12px var(--shadow-color);
 
     /*
-     * Legacy color aliases kept for existing assignments and demos.
-     * Prefer --color-accent* for new work; keep --color-focus for focus indicators.
+     * Prefer --color-accent* for chrome and interactive color.
+     * Keep --color-focus as a focus-ring role (may share the accent value).
      */
-    --color-primary: var(--color-accent);
-    --color-primary-hover: var(--color-accent-hover);
     --color-focus: var(--color-accent);
 
     /* Derived semantic colors shared across assignments */

@@ -45,7 +45,7 @@
         &.open {
             background-color: color-mix(in srgb, var(--color-accent) 10%, var(--color-surface));
             border-color: var(--color-accent);
-            color: var(--color-primary);
+            color: var(--color-accent);
         }
 
         &.construction {

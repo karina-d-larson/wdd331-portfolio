@@ -1,5 +1,6 @@
 /* Shared form controls for demos and assignments.
-   Classes: .note-form, .form-field (+ nested input/textarea/select) */
+   Classes: .note-form, .form-field, .form-field--choice
+   (+ nested input/textarea/select; checkbox uses --choice) */
 
 .note-form {
     display: flex;
@@ -20,9 +21,15 @@
         color: var(--color-text);
     }
 
-    :is(input, textarea, select) {
+    /* Exclude checkboxes/radios so native controls keep accent-color + size */
+    :is(
+        input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="image"], [type="hidden"]),
+        textarea,
+        select
+    ) {
         width: 100%;
-        padding: var(--space-sm) var(--space-md);
+        padding-block: var(--space-sm);
+        padding-inline: var(--space-md);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-sm);
         background-color: var(--color-surface);
@@ -41,7 +48,38 @@
     }
 
     textarea {
-        min-height: 6.5rem;
+        /* Grows with content where supported; min/max keep layout stable */
+        field-sizing: content;
+        min-block-size: 6.5rem;
+        max-block-size: 16rem;
+        overflow-y: auto;
+        /* Fallback when field-sizing is unsupported */
         resize: vertical;
+    }
+}
+
+/* Optional consent / boolean controls: label remains clickable via for/id */
+.form-field--choice {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-sm);
+
+    input[type="checkbox"],
+    input[type="radio"] {
+        flex-shrink: 0;
+        width: auto;
+        margin-block-start: 0.2em;
+        /* Inherit global accent-color from tokens; reinforce for nested contexts */
+        accent-color: var(--color-accent);
+
+        &:focus-visible {
+            outline: var(--outline-width) solid var(--color-focus);
+            outline-offset: var(--outline-width);
+        }
+    }
+
+    label {
+        font-weight: var(--font-weight-regular);
+        line-height: var(--line-height-body);
     }
 }

@@ -31,7 +31,7 @@
             padding: var(--space-xs) var(--space-sm);
             border-radius: var(--radius-sm);
             background-color: color-mix(in srgb, var(--color-accent) 10%, var(--color-surface));
-            color: var(--color-primary);
+            color: var(--color-accent);
             font-size: var(--font-size-caption);
             font-weight: var(--font-weight-semibold);
             line-height: var(--line-height-caption);
@@ -66,11 +66,11 @@
 
             a {
                 font-weight: var(--font-weight-semibold);
-                color: var(--color-primary);
+                color: var(--color-accent);
                 text-decoration: none;
 
                 &:hover {
-                    color: var(--color-primary-hover);
+                    color: var(--color-accent-hover);
                     text-decoration: underline;
                 }
 

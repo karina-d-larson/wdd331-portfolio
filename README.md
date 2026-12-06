@@ -11,7 +11,14 @@ Each week new pages are added and styles updated as I work through the course as
 
 ## Pages
 
+### Portfolio
+
 - [Home](index.html)
+- [Resume](resume.html)
+- [Contact](contact.html)
+
+### Course Work
+
 - [Custom Properties and Nesting](unit-1/custom-properties/)
 - [Layered Components](unit-2/layered-components/)
 - [Visual Effects](unit-3/visual-effects/)
@@ -54,14 +61,17 @@ css/
 │   ├── assignment-cards.css
 │   ├── cards.css
 │   ├── buttons.css
-│   ├── forms.css
+│   ├── forms.css           # Fields, checkbox choice row, field-sizing textarea
 │   ├── theme-toggle.css
 │   └── site-nav.css
 ├── utilities/
 │   └── utilities.css
-├── assignments/            # Loaded only by coursework pages
+├── print.css               # @media print rules (final print cascade layer)
+├── assignments/            # Loaded only by coursework / portfolio pages
 │   ├── custom-properties.css
 │   ├── visual-effects.css
+│   ├── resume.css          # Resume screen styles (@layer components)
+│   ├── contact.css         # Contact page note / status styles
 │   ├── layered-components/
 │   ├── grid-layouts/
 │   │   ├── editorial.css
@@ -83,6 +93,7 @@ css/
 
 js/
 ├── theme-preference.js
+├── contact-form.js         # Demo contact submit guard (enables send after hookup)
 ├── team-teaching/
 │   ├── logical-properties.js
 │   ├── css-masonry-layout.js
@@ -93,6 +104,9 @@ js/
 └── vendor/                 # Third-party libraries (committed for GitHub Pages)
     ├── masonry.pkgd.min.js # Masonry.js v4.2.2
     └── masonry.LICENSE.txt # MIT license / attribution
+
+resume.html                 # Printable resume (screen + shared print.css)
+contact.html                # Accessible contact form demo
 
 unit-5/
 └── interpolate-size/
@@ -118,19 +132,21 @@ assets/
 
 `css/main.css` declares and imports layers in this order:
 
-`tokens → base → layout → components → utilities`
+`tokens → base → layout → components → utilities → print`
 
-Shared tokens, reset/base, shell layout, navigation, theme controls, cards, buttons, and forms load through `main.css` on every page that includes it.
+Shared tokens, reset/base, shell layout, navigation, theme controls, cards, buttons, and forms load through `main.css` on every page that includes it. `css/print.css` is imported last in the `print` layer so print rules win over earlier layered sheets (including resume screen styles wrapped in `@layer components`).
 
 ### Assignment-specific styles
 
-Coursework pages add a second stylesheet only where needed:
+Coursework and portfolio pages add a second stylesheet only where needed:
 
 - Unit 1 → `css/assignments/custom-properties.css`
 - Unit 2 → `css/assignments/layered-components/main.css`
 - Unit 3 → `css/assignments/visual-effects.css`
 - Unit 4A → `css/assignments/grid-layouts/editorial.css` and `css/assignments/grid-layouts/cards.css`
 - Unit 4B → `css/assignments/advanced-layouts/subgrid.css`, `container-demo.css`, and `sticky-demo.css`
+- Resume → `css/assignments/resume.css`
+- Contact → `css/assignments/contact.css`
 
 These sheets keep topic-specific or intentional overrides. They should not restate shared chrome already provided by `main.css`.
 
@@ -241,7 +257,7 @@ The site supports **Light**, **Dark**, and **System** preferences.
 - Theme UI: `css/components/theme-toggle.css`
 - Persistence: `js/theme-preference.js` (`localStorage`)
 
-Color tokens start from OKLCH accent seeds (primary purple `--seed-accent`, optional teal `--seed-secondary-accent`) plus hex seeds for background, text, and borders. Each accent builds a `color-mix()` ramp (`--accent-200` through `--accent-800`, and matching secondary steps) used for hover/chrome states. Semantic `--color-*` tokens wrap those seeds in `light-dark()` so one stylesheet serves all three preferences.
+Color tokens start from OKLCH accent seeds (primary purple `--seed-accent`, optional teal `--seed-secondary-accent`) plus hex seeds for background, text, and borders. Kept accent ramp steps (`--accent-200`, `--accent-700`, `--accent-800`) feed chrome and visual-effects mixes. Semantic `--color-*` tokens wrap seeds in `light-dark()` so one stylesheet serves all three preferences.
 
 Prefer semantic tokens (`--color-text`, `--color-accent`, `--color-surface`, and so on) instead of hardcoded light/dark colors.
 
@@ -249,12 +265,25 @@ Prefer semantic tokens (`--color-text`, `--color-accent`, `--color-surface`, and
 
 Shared tokens live in `css/tokens/` (`colors.css` for color/theme values, `variables.css` for spacing, type, radii, motion, and layout).
 
-- Prefer `--space-*` for new spacing references. `--spacing-*` remains as the px source behind those aliases for compatibility.
-- Prefer semantic `--color-accent*` names over legacy `--color-primary*` aliases. Keep using `--color-focus` for focus indicators.
-- Legacy aliases such as `--color-primary` remain defined so existing assignments and demos keep working.
+- Prefer `--space-*` for authored spacing. `--spacing-*` remains the px source behind those aliases.
+- Prefer `--color-accent*` for interactive color. Keep `--color-focus` for focus rings (may share the accent value).
 - Prefer semantic typography tokens (`--font-size-body`, `--font-size-heading-*`, `--font-family-*`, `--font-weight-*`, `--line-height-*`) over hardcoded type values.
 - Assignment-specific tokens and overrides stay in that assignment’s stylesheet (for example Unit 1 `custom-properties.css`, Unit 2 `layered-components/tokens/`, Unit 3 effect tokens in `visual-effects.css`).
 - Demo-specific custom properties stay in the matching `css/team-teaching/` sheet.
+
+### Unit 5B token audit
+
+Shared token inventory after resume/contact work and cleanup:
+
+| File | Before | After |
+|------|--------|-------|
+| `variables.css` | 53 | **48** |
+| `colors.css` | 51 | **35** |
+| **Total** | **104** | **83** |
+
+Removed orphans and consolidated aliases included unused header/legacy type aliases (`--header-bg`, `--font-size-base`, `--font-size-h1|h2|h3`, `--font-body`), unused accent mid-ramp and secondary ramp steps, `--color-secondary-accent-hover` / `--seed-secondary-accent-hover`, and legacy `--color-primary*` after migrating consumers to `--color-accent*`. Authored spacing references were standardized to `--space-*`.
+
+**Intentional distinctions retained:** modular scale steps vs semantic size roles; caption vs label line heights (same numeric value, different roles); link / focus / accent color roles; color seeds vs semantic `light-dark()` tokens; `--spacing-*` sources vs `--space-*` aliases; distinct elevation roles (`--shadow-sm`, `--shadow-md`, `--shadow-card`, `--shadow-raised`, `--shadow-lg`); semantic `--color-secondary-accent`.
 
 ## Typography system
 
@@ -305,7 +334,7 @@ Also defined:
 - **Weights:** `--font-weight-regular` (400), `--font-weight-semibold` (600), `--font-weight-bold` (700).
 - **Line heights:** `--line-height-caption|label|body|heading|display`.
 
-**Legacy aliases** (kept for existing sheets): `--font-size-base`, `--font-size-h1|h2|h3`, `--font-body`. Note that `--font-size-md` is now the **1rem** scale mid step (it previously meant ~1.6rem).
+Note that `--font-size-md` is the **1rem** scale mid step (it previously meant ~1.6rem). Legacy `--font-size-base`, `--font-size-h*`, `--font-body`, and `--color-primary*` aliases were removed in Unit 5B after consumers migrated to semantic names.
 
 ### Web font
 
@@ -317,9 +346,38 @@ Also defined:
 
 ### Intentional assignment exceptions
 
-- **Unit 1** overrides `--font-family-body` / `--font-body` locally to a system stack for the activity board.
+- **Unit 1** overrides `--font-family-body` locally to a system stack for the activity board.
+- **Unit 2 Layered Components** overrides `--font-family-body` to a richer system stack for that assignment.
 - **Unit 3 Visual Effects** keeps an assignment-local `--ve-font-size-lead: 1.6rem` so the former shared ~1.6rem lead size remains intentional there.
 - Team-teaching demos may keep demo-specific type rules in `css/team-teaching/`.
+
+## Resume and print CSS
+
+`resume.html` is a permanent portfolio page using `.page-shell`, shared Home / Resume / Contact navigation, theme controls, and `css/assignments/resume.css` for screen layout.
+
+Shared print rules live in `css/print.css`, imported by `css/main.css` into the final **`print`** cascade layer and wrapped in `@media print`:
+
+- US Letter `@page` with sensible margins
+- White background and high-contrast black text (theme-independent; `print-color-adjust: exact` not required)
+- Fixed `pt` typography (about 22pt name, 13pt section headings, 11–12pt entry headings, 11pt body)
+- Navigation and theme chrome hidden
+- Professional and project link `href` values surfaced with `::after`
+- `break-inside: avoid` on `.resume-entry`; headings kept with following content where possible
+- `orphans` / `widows: 3` on body text containers
+- Skill chips flatten to a compact wrapping list
+
+Resume screen styles are authored inside `@layer components` so layered print rules can override them.
+
+## Contact form
+
+`contact.html` demonstrates an accessible contact pattern (not a live messaging service):
+
+- Labeled name, email, message, optional consent checkbox, and submit control
+- Shared `forms.css` patterns plus `field-sizing: content` on the textarea with min/max height and `resize: vertical` fallback
+- Global / reinforced `accent-color: var(--color-accent)` so the native checkbox uses the brand accent when checked
+- Native HTML constraint validation preserved
+- Submit starts **disabled** and is enabled only after `js/contact-form.js` registers `preventDefault`, with a `<noscript>` explanation so no-JS browsers cannot POST or place values in the URL
+- Accessible `role="status"` / `aria-live="polite"` confirmation that nothing was transmitted
 
 ## URL convention
 

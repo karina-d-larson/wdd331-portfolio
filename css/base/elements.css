@@ -8,10 +8,10 @@ body {
 }
 
 a {
-    color: var(--color-primary);
+    color: var(--color-accent);
 
     &:hover {
-        color: var(--color-primary-hover);
+        color: var(--color-accent-hover);
     }
 
     &:focus-visible {
