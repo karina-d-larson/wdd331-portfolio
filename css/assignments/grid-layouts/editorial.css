@@ -30,7 +30,7 @@
 
         > a {
             color: var(--color-accent);
-            font-weight: 600;
+            font-weight: var(--font-weight-semibold);
             text-decoration: none;
             text-transform: lowercase;
 
@@ -131,7 +131,8 @@
     .byline {
         margin-block: 0 var(--space-lg);
         color: var(--color-text-muted);
-        font-size: 0.9375rem;
+        font-size: var(--font-size-label);
+        line-height: var(--line-height-label);
     }
 
     blockquote {
@@ -170,7 +171,8 @@
         h2 {
             margin-block: 0 var(--space-sm);
             margin-inline: 0;
-            font-size: var(--font-size-h3);
+            font-size: var(--font-size-heading-sm);
+            line-height: var(--line-height-heading);
             color: var(--color-text);
         }
 
@@ -216,8 +218,9 @@
             border-radius: var(--radius-sm);
             background-color: color-mix(in oklch, var(--color-secondary-accent) 12%, var(--color-surface));
             color: var(--color-text);
-            font-size: 0.875rem;
-            font-weight: 600;
+            font-size: var(--font-size-caption);
+            font-weight: var(--font-weight-semibold);
+            line-height: var(--line-height-caption);
         }
     }
 
@@ -233,7 +236,8 @@
 
         p {
             margin: 0;
-            font-size: 0.9375rem;
+            font-size: var(--font-size-label);
+            line-height: var(--line-height-label);
         }
     }
 }

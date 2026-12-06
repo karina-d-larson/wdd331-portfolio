@@ -35,7 +35,7 @@
 
             > a {
                 color: var(--color-accent);
-                font-weight: 600;
+                font-weight: var(--font-weight-semibold);
                 text-decoration: none;
                 text-transform: lowercase;
 
@@ -79,7 +79,8 @@
 
         h2 {
             margin: 0;
-            font-size: var(--font-size-h2);
+            font-size: var(--font-size-heading-md);
+            line-height: var(--line-height-heading);
             color: var(--color-text);
         }
     }
@@ -87,7 +88,8 @@
     .cq-context-note {
         margin: 0;
         color: var(--color-text-muted);
-        font-size: 0.9375rem;
+        font-size: var(--font-size-label);
+        line-height: var(--line-height-label);
     }
 
     /* Keep this context under the ~400px container breakpoint. */
@@ -144,21 +146,22 @@
 
     .feature-card h3 {
         margin: 0;
-        font-size: var(--font-size-h3);
-        line-height: 1.3;
+        font-size: var(--font-size-heading-sm);
+        line-height: var(--line-height-heading);
         color: var(--color-text);
     }
 
     .feature-card p {
         margin: 0;
         color: var(--color-text-muted);
+        font-size: var(--font-size-body);
         line-height: var(--line-height-body);
     }
 
     .feature-card a {
         margin-block-start: auto;
         color: var(--color-accent);
-        font-weight: 600;
+        font-weight: var(--font-weight-semibold);
         text-decoration: none;
         align-self: flex-start;
 

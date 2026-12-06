@@ -252,12 +252,78 @@ Shared tokens live in `css/tokens/` (`colors.css` for color/theme values, `varia
 - Prefer `--space-*` for new spacing references. `--spacing-*` remains as the px source behind those aliases for compatibility.
 - Prefer semantic `--color-accent*` names over legacy `--color-primary*` aliases. Keep using `--color-focus` for focus indicators.
 - Legacy aliases such as `--color-primary` remain defined so existing assignments and demos keep working.
+- Prefer semantic typography tokens (`--font-size-body`, `--font-size-heading-*`, `--font-family-*`, `--font-weight-*`, `--line-height-*`) over hardcoded type values.
 - Assignment-specific tokens and overrides stay in that assignment’s stylesheet (for example Unit 1 `custom-properties.css`, Unit 2 `layered-components/tokens/`, Unit 3 effect tokens in `visual-effects.css`).
 - Demo-specific custom properties stay in the matching `css/team-teaching/` sheet.
 
+## Typography system
+
+Shared typography tokens live in `css/tokens/variables.css`. The shared Inter face is declared in `css/main.css` (after the `@import` list so cascade-layer imports stay valid).
+
+### Modular scale
+
+- **Ratio:** major third (`1.25`) with a **1rem (16px)** base.
+- **Seven steps:** `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`.
+- **Readability adjustments:** supporting steps stay fixed; larger steps use softened mobile minima while desktop maxima follow the 1.25 progression.
+
+| Step | Behavior | Size at 16px root |
+|------|----------|-------------------|
+| `xs` | Fixed | 12.8px (`0.8rem`) |
+| `sm` | Fixed | 14.4px (`0.9rem`) |
+| `md` | Fixed | 16px (`1rem`) |
+| `lg` | Fluid | 18px → 20px |
+| `xl` | Fluid | 22.5px → 25px |
+| `2xl` | Fluid | 28.125px → 31.25px |
+| `3xl` | Fluid | 35.15625px → 39.0625px |
+
+### Fluid sizing
+
+Fluid steps interpolate across a **320px–1120px** viewport range with `clamp()`.
+
+- Slope: `(Smax - Smin) / (1120 - 320)`
+- Preferred value: `(slope * 100)vw + (Smin - slope * 320)` (mins/maxes in `rem`)
+
+**Example (`lg`, 18px → 20px):**  
+slope = `(20 - 18) / 800 = 0.0025` → preferred = `0.25vw + 1.075rem` →  
+`clamp(1.125rem, 0.25vw + 1.075rem, 1.25rem)`.
+
+Outside 320–1120px, `clamp()` holds the min or max. Fixed `xs`–`md` steps keep captions, labels, and body copy stable.
+
+### Semantic roles
+
+| Role | Token | Maps to |
+|------|-------|---------|
+| Caption | `--font-size-caption` | `xs` |
+| Label | `--font-size-label` | `sm` |
+| Body | `--font-size-body` | `md` |
+| Heading sm / md / lg | `--font-size-heading-sm\|md\|lg` | `lg` / `xl` / `2xl` |
+| Display | `--font-size-display` | `3xl` (homepage hero / prominent intros) |
+
+Also defined:
+
+- **Families:** `--font-family-body` (Inter + system fallback), `--font-family-heading` (`system-ui, sans-serif`), `--font-family-mono`, plus `--font-family-sans` → body.
+- **Weights:** `--font-weight-regular` (400), `--font-weight-semibold` (600), `--font-weight-bold` (700).
+- **Line heights:** `--line-height-caption|label|body|heading|display`.
+
+**Legacy aliases** (kept for existing sheets): `--font-size-base`, `--font-size-h1|h2|h3`, `--font-body`. Note that `--font-size-md` is now the **1rem** scale mid step (it previously meant ~1.6rem).
+
+### Web font
+
+- Self-hosted **Inter Regular 400** from `assets/fonts/font-subsetting/Inter-Regular.woff2` (Inter v4.1; **SIL OFL 1.1**, see `assets/fonts/font-subsetting/LICENSE.txt`).
+- Declared once in `css/main.css` with `font-display: swap`.
+- Body stack: `"Inter", system-ui, sans-serif`.
+- Headings use the system UI stack so display type stays distinct from body Inter.
+- The Font Subsetting teaching demo keeps its own face names and loading experiments; it does not replace the shared portfolio face.
+
+### Intentional assignment exceptions
+
+- **Unit 1** overrides `--font-family-body` / `--font-body` locally to a system stack for the activity board.
+- **Unit 3 Visual Effects** keeps an assignment-local `--ve-font-size-lead: 1.6rem` so the former shared ~1.6rem lead size remains intentional there.
+- Team-teaching demos may keep demo-specific type rules in `css/team-teaching/`.
+
 ## URL convention
 
-Use **trailing-slash directory URLs** for coursework and demos (for example `unit-3/gradients-advanced/`) so relative assets resolve from the directory, not the parent folder.
+Use **trailing-slash directory URLs** in markup for coursework and demos (for example `unit-3/gradients-advanced/`) so relative assets resolve from the directory, not the parent folder. GitHub Pages serves those paths as real directories with `index.html`.
 
 ## Local development and build
 
@@ -266,6 +332,7 @@ This project uses **pnpm** and **Lightning CSS**. Pages load shared authored CSS
 ```bash
 pnpm install
 pnpm build
+npx serve .
 ```
 
 `pnpm build` runs two scripts:
@@ -275,6 +342,12 @@ pnpm build
 
 Whenever you change shared CSS under `css/` (especially files imported by `main.css`), `@custom-media` definitions, or the Custom Media Queries demo source, run `pnpm build` again before previewing or deploying.
 
-Preview the site with a local static server from the repo root (for example `npx serve`), then open pages with trailing-slash paths.
+### Local preview (`serve.json`)
+
+Root `serve.json` sets `"trailingSlash": false` for **`npx serve`**. Clean URLs remain enabled, but trailing slashes are redirected away so relative stylesheet paths on both directory indexes and individual `.html` pages resolve to `/css/...` instead of a nested false path (for example `/index/css/main.css` or `/unit-4/css/main.css`).
+
+- Directory links such as `unit-1/custom-properties/` still work; `serve` redirects to the slashless form and continues to serve `index.html`.
+- File pages such as `sticky-demo.html` redirect to extensionless paths without a trailing slash.
+- This file affects local `npx serve` only. **GitHub Pages** ignores `serve.json` and keeps using real directory / file URLs.
 
 Commit `pnpm-lock.yaml` so dependency versions stay consistent. Commit both generated files — `dist/styles.css` and `dist/custom-media-queries.css` — so GitHub Pages can serve the custom-media demo stylesheet and the shared build receipt remains in the repository (the deploy workflow does not run `pnpm build`).

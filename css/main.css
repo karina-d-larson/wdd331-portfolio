@@ -17,3 +17,12 @@
 @import url("components/site-nav.css") layer(components);
 
 @import url("utilities/utilities.css") layer(utilities);
+
+/* Shared portfolio face — after @import; name does not collide with teaching demo. */
+@font-face {
+    font-family: "Inter";
+    src: url("../assets/fonts/font-subsetting/Inter-Regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
