@@ -63,10 +63,10 @@
         max-width: var(--max-width);
         width: 100%;
         margin-inline: auto;
-        padding: var(--spacing-xl) var(--spacing-md);
+        padding: var(--space-xl) var(--space-md);
 
         h1 {
-            margin: 0 0 var(--spacing-sm);
+            margin: 0 0 var(--space-sm);
             color: #fff;
             font-size: clamp(1.75rem, 4vw + 1rem, 2.75rem);
             line-height: 1.15;
@@ -87,10 +87,10 @@
     .card-section {
         max-width: var(--max-width);
         margin-inline: auto;
-        padding: var(--spacing-xl) var(--spacing-md);
+        padding: var(--space-xl) var(--space-md);
 
         h2 {
-            margin: 0 0 var(--spacing-md);
+            margin: 0 0 var(--space-md);
             color: var(--color-text);
         }
     }
@@ -98,7 +98,7 @@
     .card-section .cards {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-        gap: var(--spacing-md);
+        gap: var(--space-md);
     }
 
     .card-section .card {
@@ -147,8 +147,8 @@
     .card-section .card-body {
         display: flex;
         flex-direction: column;
-        gap: var(--spacing-sm);
-        padding: var(--spacing-md);
+        gap: var(--space-sm);
+        padding: var(--space-md);
 
         h3 {
             margin: 0;
@@ -186,7 +186,7 @@
         place-items: center;
         isolation: isolate;
         min-height: clamp(16rem, 40vw, 24rem);
-        margin: 0 var(--spacing-md) var(--spacing-xl);
+        margin: 0 var(--space-md) var(--space-xl);
         overflow: hidden;
         border-radius: var(--radius-lg);
     }
@@ -207,9 +207,9 @@
     .glass-panel {
         position: relative;
         z-index: 1;
-        width: min(100% - (var(--spacing-md) * 2), 36rem);
-        margin: var(--spacing-lg);
-        padding: var(--spacing-lg);
+        width: min(100% - (var(--space-md) * 2), 36rem);
+        margin: var(--space-lg);
+        padding: var(--space-lg);
         color: var(--color-text);
         background:
             light-dark(
@@ -231,7 +231,7 @@
             saturate(var(--saturate-glass));
 
         h2 {
-            margin: 0 0 var(--spacing-sm);
+            margin: 0 0 var(--space-sm);
             color: var(--color-text);
         }
 
@@ -255,16 +255,16 @@
     .icon-section {
         max-width: var(--max-width);
         margin-inline: auto;
-        padding: var(--spacing-xl) var(--spacing-md);
+        padding: var(--space-xl) var(--space-md);
         color: var(--color-text);
 
         h2 {
-            margin: 0 0 var(--spacing-md);
+            margin: 0 0 var(--space-md);
             color: var(--color-text);
         }
 
         p {
-            margin: 0 0 var(--spacing-lg);
+            margin: 0 0 var(--space-lg);
             max-width: 40rem;
             color: var(--color-text-muted);
             line-height: var(--line-height-body);
@@ -276,7 +276,7 @@
         flex-wrap: wrap;
         justify-content: center;
         align-items: center;
-        gap: var(--spacing-lg);
+        gap: var(--space-lg);
     }
 
     .icon-item {
@@ -341,16 +341,16 @@
 
         max-width: var(--max-width);
         margin-inline: auto;
-        padding: var(--spacing-xl) var(--spacing-md);
+        padding: var(--space-xl) var(--space-md);
         color: var(--color-text);
 
         h2 {
-            margin: 0 0 var(--spacing-md);
+            margin: 0 0 var(--space-md);
             color: var(--color-text);
         }
 
         > p {
-            margin: 0 0 var(--spacing-lg);
+            margin: 0 0 var(--space-lg);
             max-width: 40rem;
             color: var(--color-text-muted);
             line-height: var(--line-height-body);
@@ -360,14 +360,14 @@
     .gradient-patterns {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-        gap: var(--spacing-md);
+        gap: var(--space-md);
     }
 
     .gradient-pattern {
         display: flex;
         flex-direction: column;
-        gap: var(--spacing-sm);
-        padding: var(--spacing-md);
+        gap: var(--space-sm);
+        padding: var(--space-md);
         background-color: var(--color-surface);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-lg);

@@ -7,7 +7,7 @@
 @layer components {
     .page-header {
         h1 {
-            color: var(--color-primary);
+            color: var(--color-accent);
         }
 
         p {
@@ -25,7 +25,7 @@
     code {
         font-family: var(--font-family-mono);
         font-size: 0.9em;
-        color: var(--color-primary);
+        color: var(--color-accent);
     }
 
     .vt-section {
@@ -236,7 +236,7 @@
         align-self: flex-start;
         width: fit-content;
         max-width: 100%;
-        font-size: var(--font-size-h3);
+        font-size: var(--font-size-heading-sm);
         font-weight: 700;
         line-height: 1.3;
         color: var(--color-text);
@@ -706,7 +706,7 @@
 
     .vt-subsection-heading {
         margin: 0 0 var(--space-sm);
-        font-size: var(--font-size-h3);
+        font-size: var(--font-size-heading-sm);
         color: var(--color-text);
     }
 

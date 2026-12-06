@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact form demo for Karina Larson — messages are not sent.">
+    <title>Karina Larson – Contact</title>
+    <script src="js/theme-preference.js"></script>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/assignments/contact.css">
+</head>
+<body class="page-shell contact">
+    <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <details class="theme-menu">
+            <summary class="theme-control">
+                <span class="visually-hidden">Color scheme</span>
+            </summary>
+            <div class="theme-extra" role="group" aria-label="Choose color scheme">
+                <label class="theme-control theme-pick" data-theme-pick="light">
+                    <input name="theme-preference" type="radio" value="light">
+                    <span aria-hidden="true">&#9788;&#65039;</span>
+                    <span class="visually-hidden">Light</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="system">
+                    <input name="theme-preference" type="radio" value="system">
+                    <span aria-hidden="true">&#9881;&#65039;</span>
+                    <span class="visually-hidden">System default</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="dark">
+                    <input name="theme-preference" type="radio" value="dark">
+                    <span aria-hidden="true">&#127766;</span>
+                    <span class="visually-hidden">Dark</span>
+                </label>
+            </div>
+        </details>
+        <ul>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <h1>Contact Me</h1>
+        <p>
+            Use this form to practice accessible contact patterns. It is a
+            demonstration only and does not send messages.
+        </p>
+    </header>
+
+    <main>
+        <p class="contact-demo-note" role="note">
+            Demo form: submissions stay in the browser. Nothing is emailed,
+            stored, or transmitted to a server.
+        </p>
+
+        <form id="contact-form" class="note-form" method="post" action="">
+            <div class="form-field">
+                <label for="contact-name">Name</label>
+                <input
+                    type="text"
+                    id="contact-name"
+                    name="name"
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="contact-email">Email</label>
+                <input
+                    type="email"
+                    id="contact-email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="contact-message">Message</label>
+                <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="4"
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-field form-field--choice">
+                <input
+                    type="checkbox"
+                    id="contact-consent"
+                    name="consent"
+                    value="yes"
+                >
+                <label for="contact-consent">
+                    You may contact me in response to this message.
+                </label>
+            </div>
+
+            <button type="submit" id="contact-submit" class="btn primary" disabled>
+                Send message
+            </button>
+
+            <noscript>
+                <p class="contact-noscript">
+                    JavaScript is required to use this demonstration form.
+                    The send control stays disabled so nothing is submitted
+                    or placed in the page URL without scripting.
+                </p>
+            </noscript>
+
+            <p
+                id="contact-status"
+                class="contact-status"
+                role="status"
+                aria-live="polite"
+            ></p>
+        </form>
+    </main>
+
+    <script src="js/contact-form.js" defer></script>
+</body>
+</html>

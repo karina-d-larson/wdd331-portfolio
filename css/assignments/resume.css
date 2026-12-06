@@ -1,0 +1,246 @@
+/*
+ * Unit 5B resume — screen styles.
+ * Scoped to body.resume so shared portfolio pages are unaffected.
+ *
+ * Wrapped in @layer components so css/print.css (layer print, declared
+ * after components in css/main.css) can override these rules in
+ * @media print. An unlayered assignment sheet would outrank layered
+ * print CSS regardless of specificity.
+ */
+
+@layer components {
+    .resume {
+        main {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xl);
+            padding-block: var(--space-lg) var(--space-xl);
+            max-width: min(42rem, 100%);
+        }
+
+        /* ---- Masthead ---- */
+
+        .resume-masthead {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+            padding-block-end: var(--space-lg);
+            border-block-end: 1px solid var(--color-border);
+        }
+
+        .resume-masthead h1 {
+            font-family: var(--font-family-heading);
+            font-size: var(--font-size-display);
+            font-weight: var(--font-weight-bold);
+            line-height: var(--line-height-display);
+            margin-block-end: 0;
+            color: var(--color-text);
+        }
+
+        .resume-role {
+            font-family: var(--font-family-heading);
+            font-size: var(--font-size-heading-sm);
+            font-weight: var(--font-weight-semibold);
+            line-height: var(--line-height-heading);
+            color: var(--color-accent);
+            margin-block: 0;
+        }
+
+        .resume-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm) var(--space-md);
+            list-style: none;
+            margin-block: var(--space-xs) 0;
+            padding-inline-start: 0;
+            font-size: var(--font-size-label);
+            line-height: var(--line-height-label);
+        }
+
+        .resume-links a {
+            color: var(--color-accent);
+            text-decoration: none;
+
+            &:hover {
+                color: var(--color-accent-hover);
+                text-decoration: underline;
+                text-underline-offset: 0.2em;
+            }
+
+            &:focus-visible {
+                outline: var(--outline-width) solid var(--color-focus);
+                outline-offset: var(--outline-width);
+            }
+        }
+
+        /* ---- Sections ---- */
+
+        .resume-section {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .resume-section h2 {
+            font-family: var(--font-family-heading);
+            font-size: var(--font-size-heading-md);
+            font-weight: var(--font-weight-semibold);
+            line-height: var(--line-height-heading);
+            margin-block: 0;
+            padding-block-end: var(--space-xs);
+            border-block-end: 2px solid var(--color-border-strong);
+            color: var(--color-text);
+        }
+
+        .resume-section > p {
+            margin-block: 0;
+            max-width: 65ch;
+        }
+
+        .resume-section > ul:not(.resume-skills) {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+            margin-block: 0;
+            padding-inline-start: var(--space-lg);
+        }
+
+        /* ---- Entries (experience, education, projects) ---- */
+
+        .resume-entry {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .resume-entry + .resume-entry {
+            margin-block-start: var(--space-md);
+            padding-block-start: var(--space-md);
+            border-block-start: 1px solid var(--color-border);
+        }
+
+        .resume-entry__header {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        .resume-entry h3 {
+            font-family: var(--font-family-heading);
+            font-size: var(--font-size-heading-sm);
+            font-weight: var(--font-weight-semibold);
+            line-height: var(--line-height-heading);
+            margin-block: 0;
+            color: var(--color-text);
+        }
+
+        .resume-entry__org {
+            margin-block: 0;
+            font-size: var(--font-size-body);
+            font-weight: var(--font-weight-regular);
+            line-height: var(--line-height-body);
+            color: var(--color-text);
+        }
+
+        .resume-entry__meta {
+            margin-block: 0;
+            font-size: var(--font-size-label);
+            line-height: var(--line-height-label);
+            color: var(--color-text-muted);
+        }
+
+        .resume-entry__meta a {
+            color: var(--color-accent);
+            text-decoration: none;
+            overflow-wrap: anywhere;
+
+            &:hover {
+                color: var(--color-accent-hover);
+                text-decoration: underline;
+                text-underline-offset: 0.2em;
+            }
+
+            &:focus-visible {
+                outline: var(--outline-width) solid var(--color-focus);
+                outline-offset: var(--outline-width);
+            }
+        }
+
+        .resume-entry ul {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+            margin-block: 0;
+            padding-inline-start: var(--space-lg);
+        }
+
+        .resume-entry li {
+            max-width: 65ch;
+        }
+
+        /* ---- Skills ---- */
+
+        .resume-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            list-style: none;
+            margin-block: 0;
+            padding-inline-start: 0;
+        }
+
+        .resume-skills li {
+            padding-block: var(--space-xs);
+            padding-inline: var(--space-sm);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            background-color: var(--color-surface);
+            color: var(--color-text);
+            font-size: var(--font-size-label);
+            line-height: var(--line-height-label);
+        }
+    }
+
+    /* Wider reading column on large screens while staying restrained */
+    @media (min-width: 48rem) {
+        .resume main {
+            max-width: min(48rem, 100%);
+        }
+
+        .resume .resume-entry__header {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            grid-template-areas:
+                "title meta"
+                "org org";
+            column-gap: var(--space-md);
+            align-items: baseline;
+        }
+
+        .resume .resume-entry__header h3 {
+            grid-area: title;
+        }
+
+        .resume .resume-entry__org {
+            grid-area: org;
+        }
+
+        .resume .resume-entry__meta {
+            grid-area: meta;
+            justify-self: end;
+            text-align: end;
+        }
+
+        /* Project entries: link stays under the title */
+        .resume .resume-entry__header:not(:has(.resume-entry__org)) {
+            grid-template-areas:
+                "title title"
+                "meta meta";
+        }
+
+        .resume .resume-entry__header:not(:has(.resume-entry__org)) .resume-entry__meta {
+            justify-self: start;
+            text-align: start;
+        }
+    }
+}

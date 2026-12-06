@@ -1,0 +1,244 @@
+/*
+ * Shared print stylesheet (cascade layer: print).
+ *
+ * Resume screen styles in css/assignments/resume.css are wrapped in
+ * @layer components so these print-layer rules win over them. Unlayered
+ * assignment sheets would otherwise outrank any layered print CSS.
+ *
+ * print-color-adjust: exact is not used. Resume print output intentionally
+ * forces a white page and black/high-contrast ink so light/dark screen
+ * themes do not waste toner or reduce legibility. No brand color must
+ * survive printing for the assignment.
+ */
+
+@media print {
+    @page {
+        size: letter;
+        /* 0.45in leaves room for Chrome’s optional header/footer chrome */
+        margin: 0.45in;
+    }
+
+    /* Interactive chrome — unnecessary on paper */
+    .site-nav,
+    .theme-menu,
+    .theme-control,
+    .theme-extra {
+        display: none !important;
+    }
+
+    body.resume {
+        background: #fff;
+        color: #000;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 11pt;
+        font-weight: 400;
+        line-height: 1.3;
+        min-height: 0;
+        padding: 0;
+        display: block;
+
+        main {
+            display: block;
+            max-width: none;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            gap: 0;
+        }
+
+        a {
+            color: #000;
+            text-decoration: underline;
+        }
+
+        /* ---- Masthead ---- */
+
+        .resume-masthead {
+            gap: 0.08in;
+            padding-block-end: 0.12in;
+            margin-block-end: 0.12in;
+            border-block-end: 1pt solid #000;
+        }
+
+        .resume-masthead h1 {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 22pt;
+            font-weight: 700;
+            line-height: 1.15;
+            color: #000;
+            margin: 0;
+        }
+
+        .resume-role {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12pt;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #000;
+            margin: 0;
+        }
+
+        .resume-links {
+            gap: 0.05in 0.25in;
+            margin-block: 0.08in 0;
+            font-size: 10pt;
+            line-height: 1.3;
+        }
+
+        .resume-links a {
+            color: #000;
+            text-decoration: none;
+        }
+
+        /* Surface professional URLs for paper readers */
+        .resume-links a::after {
+            content: " (" attr(href) ")";
+            font-size: 9pt;
+            font-weight: 400;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        /* ---- Sections ---- */
+
+        .resume-section {
+            gap: 0.06in;
+            margin-block-end: 0.12in;
+        }
+
+        .resume-section h2 {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13pt;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #000;
+            margin: 0;
+            padding-block-end: 0.04in;
+            border-block-end: 1pt solid #333;
+            break-after: avoid;
+            page-break-after: avoid;
+        }
+
+        .resume-section > p {
+            max-width: none;
+            margin: 0;
+            orphans: 3;
+            widows: 3;
+        }
+
+        .resume-section > ul:not(.resume-skills) {
+            gap: 0.06in;
+            margin: 0;
+            padding-inline-start: 0.2in;
+        }
+
+        /* ---- Entries ---- */
+
+        .resume-entry {
+            gap: 0.04in;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .resume-entry + .resume-entry {
+            margin-block-start: 0.08in;
+            padding-block-start: 0.06in;
+            border-block-start: 0.5pt solid #999;
+        }
+
+        .resume-entry__header {
+            display: block;
+            gap: 0;
+        }
+
+        .resume-entry__header h3,
+        .resume-entry__org,
+        .resume-entry__meta {
+            justify-self: auto;
+            text-align: start;
+        }
+
+        .resume-entry h3 {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11.5pt;
+            font-weight: 700;
+            line-height: 1.25;
+            color: #000;
+            margin: 0;
+            break-after: avoid;
+            page-break-after: avoid;
+        }
+
+        .resume-entry__org {
+            font-size: 11pt;
+            font-weight: 400;
+            line-height: 1.3;
+            color: #000;
+            margin: 0;
+        }
+
+        .resume-entry__meta {
+            font-size: 10pt;
+            line-height: 1.3;
+            color: #222;
+            margin: 0;
+        }
+
+        .resume-entry__meta a {
+            color: #000;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        /*
+         * Project link text already shows the path; print the full href on
+         * the following line so long URLs wrap without stacking twice.
+         */
+        .resume-entry__meta a::after {
+            content: "\A(" attr(href) ")";
+            white-space: pre-wrap;
+            font-size: 9pt;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .resume-entry ul {
+            gap: 0.03in;
+            margin: 0;
+            padding-inline-start: 0.2in;
+        }
+
+        .resume-entry li {
+            max-width: none;
+            orphans: 3;
+            widows: 3;
+        }
+
+        /* ---- Skills: chips → compact wrapping list ---- */
+
+        .resume-skills {
+            display: block;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            font-size: 10.5pt;
+            line-height: 1.4;
+        }
+
+        .resume-skills li {
+            display: inline;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: none;
+            color: #000;
+            font-size: inherit;
+            line-height: inherit;
+        }
+
+        .resume-skills li:not(:last-child)::after {
+            content: " · ";
+        }
+    }
+}

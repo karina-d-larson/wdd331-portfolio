@@ -1,4 +1,4 @@
-@layer tokens, base, layout, components, utilities;
+@layer tokens, base, layout, components, utilities, print;
 
 @import url("tokens/colors.css") layer(tokens);
 @import url("tokens/variables.css") layer(tokens);
@@ -17,6 +17,8 @@
 @import url("components/site-nav.css") layer(components);
 
 @import url("utilities/utilities.css") layer(utilities);
+
+@import url("print.css") layer(print);
 
 /* Shared portfolio face — after @import; name does not collide with teaching demo. */
 @font-face {

@@ -1,0 +1,50 @@
+/*
+ * Unit 5B contact — page-specific screen styles.
+ * Shared form chrome lives in css/components/forms.css.
+ */
+
+@layer components {
+    .contact {
+        .page-header {
+            padding-block-end: var(--space-md);
+        }
+
+        .page-header p {
+            max-inline-size: 65ch;
+            color: var(--color-text-muted);
+        }
+
+        .contact-demo-note {
+            margin-block: 0 var(--space-md);
+            padding-block: var(--space-sm);
+            padding-inline: var(--space-md);
+            border-inline-start: 4px solid var(--color-accent);
+            background-color: color-mix(in oklch, var(--color-accent) 10%, var(--color-surface));
+            color: var(--color-text);
+            font-size: var(--font-size-label);
+            line-height: var(--line-height-label);
+            max-inline-size: 36rem;
+        }
+
+        .contact-status {
+            min-block-size: 1.5em;
+            margin-block: 0;
+            font-size: var(--font-size-label);
+            line-height: var(--line-height-label);
+            color: var(--color-text-muted);
+        }
+
+        .contact-status:not(:empty) {
+            color: var(--color-text);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .contact-noscript {
+            margin-block: 0;
+            max-inline-size: 36rem;
+            font-size: var(--font-size-label);
+            line-height: var(--line-height-label);
+            color: var(--color-text-muted);
+        }
+    }
+}

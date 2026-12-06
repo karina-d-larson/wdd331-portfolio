@@ -10,17 +10,17 @@
 }
 
 h1 {
-    /* Matches shared --font-size-h1 (2rem); margin differs from the :is() rule */
+    /* Shared h1 uses --font-size-heading-lg; margin differs from the :is() rule */
     margin-bottom: var(--space-md);
 }
 
 h2 {
-    /* Shared h2 uses --font-size-h2 (1.35rem); this assignment uses 1.5rem */
+    /* Shared h2 uses --font-size-heading-md; this assignment uses 1.5rem */
     font-size: 1.5rem;
 }
 
 h3 {
-    /* Shared h3 uses --font-size-h3 (1.15rem); this assignment uses 1.25rem */
+    /* Shared h3 uses --font-size-heading-sm; this assignment uses 1.25rem */
     font-size: 1.25rem;
 }
 

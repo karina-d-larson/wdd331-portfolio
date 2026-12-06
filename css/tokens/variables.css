@@ -3,10 +3,10 @@
      * Shared non-color design tokens.
      *
      * Naming conventions:
-     * - Prefer --space-* for new spacing references (--spacing-* remains the
-     *   px source / legacy alias target for compatibility).
-     * - Prefer semantic --color-accent* names (defined in colors.css) over
-     *   legacy --color-primary* aliases; retain --color-focus for focus rings.
+     * - Prefer --space-* for authored spacing references (--spacing-* remains
+     *   the px source behind those aliases).
+     * - Prefer semantic --color-accent* names (defined in colors.css); keep
+     *   --color-focus for focus rings.
      * - Keep assignment-specific tokens and overrides in assignment sheets.
      * - Keep demo-specific custom properties in team-teaching demo sheets.
      */
@@ -46,7 +46,7 @@
     --font-size-heading-lg: var(--font-size-2xl);
     --font-size-display: var(--font-size-3xl);
 
-    /* Semantic line heights */
+    /* Semantic line heights (caption/label share 1.4 by role, not as one token) */
     --line-height-caption: 1.4;
     --line-height-label: 1.4;
     --line-height-body: 1.6;
@@ -59,26 +59,23 @@
     --font-weight-bold: 700;
 
     /*
-     * Compatibility aliases
-     *
-     * --font-size-md is now the 1rem scale mid step (was 1.6rem).
-     * Visual Effects keeps its intentional ~1.6rem lead via an
-     * assignment-local token in css/assignments/visual-effects.css.
-     *
-     * --font-size-h1 maps to heading-lg; reserve display for heroes.
+     * --font-size-md is the 1rem scale mid step (was historically ~1.6rem).
+     * Visual Effects keeps its intentional ~1.6rem lead via an assignment-local
+     * token in css/assignments/visual-effects.css.
      */
-    --font-size-base: var(--font-size-body);
-    --font-size-h1: var(--font-size-heading-lg);
-    --font-size-h2: var(--font-size-heading-md);
-    --font-size-h3: var(--font-size-heading-sm);
-    --font-body: var(--font-family-body);
 
-    /* Spacing */
+    /* Spacing — px sources; prefer --space-* in authored CSS */
     --spacing-xs: 4px;
     --spacing-sm: 8px;
     --spacing-md: 16px;
     --spacing-lg: 32px;
     --spacing-xl: 48px;
+
+    --space-xs: var(--spacing-xs);
+    --space-sm: var(--spacing-sm);
+    --space-md: var(--spacing-md);
+    --space-lg: var(--spacing-lg);
+    --space-xl: var(--spacing-xl);
 
     /* Radii */
     --radius-sm: 4px;
@@ -96,13 +93,6 @@
     /* Focus */
     --outline-width: 2px;
 
-    /* Legacy spacing aliases (--space-* preferred for new work) */
-    --space-xs: var(--spacing-xs);
-    --space-sm: var(--spacing-sm);
-    --space-md: var(--spacing-md);
-    --space-lg: var(--spacing-lg);
-    --space-xl: var(--spacing-xl);
-
     /* Homepage layout */
     --max-width: 56rem;
 
@@ -111,7 +101,8 @@
      * --shadow-sm / --shadow-md / --shadow-color remain theme-aware
      * values defined in colors.css.
      * --shadow-card uses two soft layers for resting elevation;
-     * --shadow-lg keeps a deeper multi-layer raised state.
+     * --shadow-lg keeps a deeper multi-layer raised state;
+     * --shadow-raised aliases --shadow-md for a named raised role.
      */
     --shadow-card:
         0 1px 2px color-mix(in oklch, var(--shadow-color) 90%, transparent),
