@@ -11,12 +11,67 @@
      * - Keep demo-specific custom properties in team-teaching demo sheets.
      */
 
-    /* Typography */
-    --font-family-sans: system-ui, sans-serif;
+    /*
+     * Typography — modular scale + semantic roles
+     *
+     * Ratio: major third (1.25) with base 1rem (16px).
+     * Viewport range for fluid steps: 320px–1120px.
+     * Fixed steps (xs–md): supporting text stays constant for readability.
+     * Fluid steps (lg–3xl): softened mobile minima; desktop maxima follow 1.25.
+     * Preferred value: slope = (Smax - Smin) / (1120 - 320);
+     *   clamp(Smin, (slope * 100)vw + (Smin - slope * 320), Smax) with rem mins/maxes.
+     */
+
+    /* Family roles (Inter face is declared in css/main.css) */
+    --font-family-body: "Inter", system-ui, sans-serif;
+    --font-family-heading: system-ui, sans-serif;
     --font-family-mono: monospace;
-    --font-size-sm: 1.4rem;
-    --font-size-md: 1.6rem;
-    --font-size-lg: 1.8rem;
+    --font-family-sans: var(--font-family-body);
+
+    /* Scale steps (root 16px) */
+    --font-size-xs: 0.8rem; /* 12.8px fixed */
+    --font-size-sm: 0.9rem; /* 14.4px fixed */
+    --font-size-md: 1rem; /* 16px fixed */
+    --font-size-lg: clamp(1.125rem, 0.25vw + 1.075rem, 1.25rem); /* 18→20px */
+    --font-size-xl: clamp(1.40625rem, 0.3125vw + 1.34375rem, 1.5625rem); /* 22.5→25px */
+    --font-size-2xl: clamp(1.7578125rem, 0.390625vw + 1.6796875rem, 1.953125rem); /* 28.125→31.25px */
+    --font-size-3xl: clamp(2.197265625rem, 0.48828125vw + 2.099609375rem, 2.44140625rem); /* 35.15625→39.0625px */
+
+    /* Semantic size roles → scale steps */
+    --font-size-caption: var(--font-size-xs);
+    --font-size-label: var(--font-size-sm);
+    --font-size-body: var(--font-size-md);
+    --font-size-heading-sm: var(--font-size-lg);
+    --font-size-heading-md: var(--font-size-xl);
+    --font-size-heading-lg: var(--font-size-2xl);
+    --font-size-display: var(--font-size-3xl);
+
+    /* Semantic line heights */
+    --line-height-caption: 1.4;
+    --line-height-label: 1.4;
+    --line-height-body: 1.6;
+    --line-height-heading: 1.25;
+    --line-height-display: 1.15;
+
+    /* Semantic weights */
+    --font-weight-regular: 400;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /*
+     * Compatibility aliases
+     *
+     * --font-size-md is now the 1rem scale mid step (was 1.6rem).
+     * Visual Effects keeps its intentional ~1.6rem lead via an
+     * assignment-local token in css/assignments/visual-effects.css.
+     *
+     * --font-size-h1 maps to heading-lg; reserve display for heroes.
+     */
+    --font-size-base: var(--font-size-body);
+    --font-size-h1: var(--font-size-heading-lg);
+    --font-size-h2: var(--font-size-heading-md);
+    --font-size-h3: var(--font-size-heading-sm);
+    --font-body: var(--font-family-body);
 
     /* Spacing */
     --spacing-xs: 4px;
@@ -41,24 +96,15 @@
     /* Focus */
     --outline-width: 2px;
 
-    /* Body type helpers */
-    --font-size-base: 1rem;
-    --font-size-body: 1rem;
-    --line-height-body: 1.6;
-
-    /* Legacy spacing and type aliases (--space-* preferred for new work) */
-    --font-body: var(--font-family-sans);
+    /* Legacy spacing aliases (--space-* preferred for new work) */
     --space-xs: var(--spacing-xs);
     --space-sm: var(--spacing-sm);
     --space-md: var(--spacing-md);
     --space-lg: var(--spacing-lg);
     --space-xl: var(--spacing-xl);
 
-    /* Homepage layout and heading sizes */
+    /* Homepage layout */
     --max-width: 56rem;
-    --font-size-h1: 2rem;
-    --font-size-h2: 1.35rem;
-    --font-size-h3: 1.15rem;
 
     /*
      * Elevation aliases.

@@ -25,7 +25,7 @@
 
             > a {
                 color: var(--color-accent);
-                font-weight: 600;
+                font-weight: var(--font-weight-semibold);
                 text-decoration: none;
                 text-transform: lowercase;
 
@@ -103,7 +103,8 @@
         h2 {
             margin-block: 0 var(--space-sm);
             margin-inline: 0;
-            font-size: var(--font-size-h3);
+            font-size: var(--font-size-heading-sm);
+            line-height: var(--line-height-heading);
             color: var(--color-text);
         }
 
@@ -118,7 +119,7 @@
         a {
             color: var(--color-accent);
             text-decoration: none;
-            font-weight: 600;
+            font-weight: var(--font-weight-semibold);
 
             &:hover {
                 color: var(--color-accent-hover);

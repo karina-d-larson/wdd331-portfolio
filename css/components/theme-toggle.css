@@ -18,7 +18,7 @@ details.theme-menu {
 
     > summary.theme-control {
         text-transform: none;
-        font-weight: normal;
+        font-weight: var(--font-weight-regular);
         list-style: none;
         width: max-content;
 

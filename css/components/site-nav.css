@@ -25,7 +25,7 @@
 
         &[aria-current="page"] {
             color: var(--color-accent-hover);
-            font-weight: 600;
+            font-weight: var(--font-weight-semibold);
             text-decoration: underline;
             text-underline-offset: 0.2em;
         }

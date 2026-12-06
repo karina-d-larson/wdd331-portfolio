@@ -15,7 +15,8 @@
     border: 1px solid transparent;
     border-radius: var(--radius-md);
     font: inherit;
-    line-height: 1.25;
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-heading);
     text-align: center;
     transition:
         background-color var(--transition-fast),
