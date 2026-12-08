@@ -430,3 +430,11 @@
         background-repeat: repeat;
     }
 }
+
+.assignment-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+    list-style: none;
+    padding-inline: var(--space-md);
+}

@@ -20,32 +20,13 @@
     }
 }
 
-/* Permanent portfolio pages — separate from Course Work / Team Teaching */
-.portfolio-links {
+.course-overviews {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-sm) var(--space-lg);
-    margin-block-start: var(--space-lg);
-
-    a {
-        font-family: var(--font-family-heading);
-        font-size: var(--font-size-heading-sm);
-        font-weight: var(--font-weight-semibold);
-        line-height: var(--line-height-heading);
-        color: var(--color-accent);
-        text-decoration: none;
-
-        &:hover {
-            color: var(--color-accent-hover);
-            text-decoration: underline;
-            text-underline-offset: 0.2em;
-        }
-
-        &:focus-visible {
-            outline: var(--outline-width) solid var(--color-focus);
-            outline-offset: var(--outline-width);
-        }
-    }
+    margin-block-end: var(--space-md);
+    padding: 0;
+    list-style: none;
 }
 
 .course-work {

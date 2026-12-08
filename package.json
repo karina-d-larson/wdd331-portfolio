@@ -6,7 +6,9 @@
   "scripts": {
     "build:shared": "lightningcss --bundle --minify css/main.css -o dist/styles.css",
     "build:custom-media": "lightningcss --custom-media --bundle --targets \"defaults\" css/team-teaching/custom-media-queries.css -o dist/custom-media-queries.css",
-    "build": "pnpm run build:shared && pnpm run build:custom-media"
+    "build": "pnpm run build:nav && pnpm run build:shared && pnpm run build:custom-media",
+    "build:nav": "node scripts/generate-nav.cjs",
+    "preview": "node scripts/preview.cjs"
   },
   "repository": {
     "type": "git",

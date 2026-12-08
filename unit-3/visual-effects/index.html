@@ -9,13 +9,21 @@
     <link rel="stylesheet" href="../../css/assignments/visual-effects.css">
 </head>
 <body>
-    <nav class="site-nav">
-        <a href="../../index.html">&larr; Home</a>
+    <!-- portfolio-nav:start -->
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="site-nav" aria-label="Portfolio">
+        <span class="site-nav__name">Karina Larson</span>
+        <ul>
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../../index.html#course-work">Course Work</a></li>
+            <li><a href="../../index.html#team-teaching">Team Teaching</a></li>
+            <li><a href="../../resume.html">Resume</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+        </ul>
         <details class="theme-menu">
             <summary class="theme-control">
                 <span class="visually-hidden">Color scheme</span>
             </summary>
-
             <div class="theme-extra" role="group" aria-label="Choose color scheme">
                 <label class="theme-control theme-pick" data-theme-pick="light">
                     <input name="theme-preference" type="radio" value="light">
@@ -36,6 +44,10 @@
                 </label>
             </div>
         </details>
+    </nav>
+    <!-- portfolio-nav:end -->
+
+    <nav class="assignment-nav" aria-label="Demo navigation">
         <ul>
             <li><a href="#">Gallery</a></li>
             <li><a href="#" aria-current="page">Effects</a></li>
@@ -56,7 +68,7 @@
         </div>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <!-- CARDS: Elevation shadows, hover transitions -->
         <section class="card-section">
             <h2>Elevation Cards</h2>

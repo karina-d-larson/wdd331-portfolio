@@ -1,16 +1,16 @@
-/* Layered Components navigation overrides.
-   Shared .site-nav chrome comes from css/components/site-nav.css.
-   Only intentional differences for this assignment remain. */
+/* Scripture Study Companion demo navigation. */
 
-.site-nav {
+.assignment-nav {
     /* Rem spacing scale vs shared --spacing-* row/column gap */
-    gap: var(--space-md);
+    padding: var(--space-md);
 
     ul {
-        /* Shared pushes the link list with margin-inline-start: auto;
-           this assignment keeps the list in normal flow. */
+        display: flex;
+        flex-wrap: wrap;
+        list-style: none;
+        margin: 0;
+        padding: 0;
         gap: var(--space-sm) var(--space-md);
-        margin-inline-start: 0;
     }
 
     a {
@@ -31,7 +31,6 @@
             outline-offset: var(--outline-width);
         }
 
-        /* Border indicator; shared underline on aria-current still applies */
         &[aria-current="page"] {
             color: var(--color-accent-hover);
             font-weight: 600;

@@ -8,8 +8,46 @@
     <script src="js/theme-preference.js"></script>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/assignments/resume.css">
+    <script src="js/resume-print.js" defer></script>
 </head>
 <body class="page-shell resume">
+    <!-- portfolio-nav:start -->
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="site-nav" aria-label="Portfolio">
+        <span class="site-nav__name">Karina Larson</span>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#course-work">Course Work</a></li>
+            <li><a href="index.html#team-teaching">Team Teaching</a></li>
+            <li><a href="resume.html" aria-current="page">Resume</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <details class="theme-menu">
+            <summary class="theme-control">
+                <span class="visually-hidden">Color scheme</span>
+            </summary>
+            <div class="theme-extra" role="group" aria-label="Choose color scheme">
+                <label class="theme-control theme-pick" data-theme-pick="light">
+                    <input name="theme-preference" type="radio" value="light">
+                    <span aria-hidden="true">&#9788;&#65039;</span>
+                    <span class="visually-hidden">Light</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="system">
+                    <input name="theme-preference" type="radio" value="system">
+                    <span aria-hidden="true">&#9881;&#65039;</span>
+                    <span class="visually-hidden">System default</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="dark">
+                    <input name="theme-preference" type="radio" value="dark">
+                    <span aria-hidden="true">&#127766;</span>
+                    <span class="visually-hidden">Dark</span>
+                </label>
+            </div>
+        </details>
+    </nav>
+    <!-- portfolio-nav:end -->
     <!-- Icons from Lucide v0.468.0, ISC license -->
     <svg xmlns="http://www.w3.org/2000/svg"
          style="display: none;"
@@ -60,41 +98,15 @@
         <symbol id="icon-github" viewBox="0 0 24 24">
             <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/>
         </symbol>
+        <!-- Printer symbol for the Print Resume button -->
+        <symbol id="icon-printer" viewBox="0 0 24 24">
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <path d="M6 9V3h12v6M6 14h12v8H6zM6 12h.01"/>
+        </symbol>
     </svg>
 
-    <nav class="site-nav">
-        <a href="index.html">Home</a>
-        <details class="theme-menu">
-            <summary class="theme-control">
-                <span class="visually-hidden">Color scheme</span>
-            </summary>
-            <div class="theme-extra" role="group" aria-label="Choose color scheme">
-                <label class="theme-control theme-pick" data-theme-pick="light">
-                    <input name="theme-preference" type="radio" value="light">
-                    <span aria-hidden="true">&#9788;&#65039;</span>
-                    <span class="visually-hidden">Light</span>
-                </label>
 
-                <label class="theme-control theme-pick" data-theme-pick="system">
-                    <input name="theme-preference" type="radio" value="system">
-                    <span aria-hidden="true">&#9881;&#65039;</span>
-                    <span class="visually-hidden">System default</span>
-                </label>
-
-                <label class="theme-control theme-pick" data-theme-pick="dark">
-                    <input name="theme-preference" type="radio" value="dark">
-                    <span aria-hidden="true">&#127766;</span>
-                    <span class="visually-hidden">Dark</span>
-                </label>
-            </div>
-        </details>
-        <ul>
-            <li><a href="resume.html" aria-current="page">Resume</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-    </nav>
-
-    <main>
+    <main id="main-content" tabindex="-1">
         <header class="resume-masthead">
             <h1>Karina Larson</h1>
             <p class="resume-role">Web Design &amp; Development</p>
@@ -134,6 +146,13 @@
                     </a>
                 </li>
             </ul>
+            <button type="button" id="print-resume" class="btn primary resume-print-button" hidden>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <use href="#icon-printer"></use>
+                </svg>
+                Print Resume
+            </button>
         </header>
 
         <section class="resume-section" aria-labelledby="summary-heading">

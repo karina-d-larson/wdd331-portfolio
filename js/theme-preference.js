@@ -52,6 +52,8 @@
 
     document.addEventListener('change', (e) => {
         if (e.target.name === 'theme-preference') {
+            // The selected option becomes hidden, so move focus to the menu control.
+            e.target.closest('.theme-menu')?.querySelector('summary')?.focus({ preventScroll: true });
             try {
                 localStorage.setItem('theme-preference', e.target.value);
             } catch {

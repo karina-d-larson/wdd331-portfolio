@@ -36,21 +36,6 @@ body {
     margin-inline: auto;
 }
 
-/* ===================== NAVIGATION ==================== */
-/* Shared chrome: css/components/site-nav.css. Local overrides only. */
-.site-nav {
-    margin-bottom: var(--space-lg);
-
-    a {
-        font-size: 0.9375rem;
-        font-weight: 500;
-
-        &:hover {
-            text-decoration: underline;
-        }
-    }
-}
-
 /* ===================== BOARD HEADER ==================== */
 .board-header {
     margin-bottom: var(--space-xl);

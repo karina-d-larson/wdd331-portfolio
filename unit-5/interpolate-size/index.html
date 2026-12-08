@@ -9,8 +9,17 @@
     <link rel="stylesheet" href="../../css/team-teaching/interpolate-size.css">
 </head>
 <body class="page-shell">
-    <nav class="site-nav">
-        <a href="../../index.html">&larr; Home</a>
+    <!-- portfolio-nav:start -->
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="site-nav" aria-label="Portfolio">
+        <span class="site-nav__name">Karina Larson</span>
+        <ul>
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../../index.html#course-work">Course Work</a></li>
+            <li><a href="../../index.html#team-teaching">Team Teaching</a></li>
+            <li><a href="../../resume.html">Resume</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+        </ul>
         <details class="theme-menu">
             <summary class="theme-control">
                 <span class="visually-hidden">Color scheme</span>
@@ -36,6 +45,7 @@
             </div>
         </details>
     </nav>
+    <!-- portfolio-nav:end -->
 
     <header class="page-header">
         <h1>Interpolate Size and Intrinsic Height Transitions</h1>
@@ -46,7 +56,7 @@
         </p>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <section class="is-section" id="is-intro" aria-labelledby="is-intro-heading">
             <h2 id="is-intro-heading">1. Introduction to Intrinsic Size Transitions</h2>
             <p class="is-section-intro">

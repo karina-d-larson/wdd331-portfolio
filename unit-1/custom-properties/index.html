@@ -9,8 +9,17 @@
     <link rel="stylesheet" href="../../css/assignments/custom-properties.css">
 </head>
 <body>
-    <nav class="site-nav">
-        <a href="../../index.html">&larr; Home</a>
+    <!-- portfolio-nav:start -->
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="site-nav" aria-label="Portfolio">
+        <span class="site-nav__name">Karina Larson</span>
+        <ul>
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../../index.html#course-work">Course Work</a></li>
+            <li><a href="../../index.html#team-teaching">Team Teaching</a></li>
+            <li><a href="../../resume.html">Resume</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+        </ul>
         <details class="theme-menu">
             <summary class="theme-control">
                 <span class="visually-hidden">Color scheme</span>
@@ -36,11 +45,12 @@
             </div>
         </details>
     </nav>
+    <!-- portfolio-nav:end -->
     <header class="board-header">
         <h1>Riverside 4th Ward</h1>
         <p>Upcoming activities, service opportunities, and announcements.</p>
     </header>
-    <main>
+    <main id="main-content" tabindex="-1">
         <section class="card-group">
             <h2>This Week</h2>
             <div class="cards">
