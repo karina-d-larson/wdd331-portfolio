@@ -9,34 +9,44 @@
     <link rel="stylesheet" href="../../css/assignments/advanced-layouts/container-demo.css">
 </head>
 <body class="container-demo-page">
+    <!-- portfolio-nav:start -->
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="site-nav" aria-label="Portfolio">
+        <span class="site-nav__name">Karina Larson</span>
+        <ul>
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../../index.html#course-work">Course Work</a></li>
+            <li><a href="../../index.html#team-teaching">Team Teaching</a></li>
+            <li><a href="../../resume.html">Resume</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+        </ul>
+        <details class="theme-menu">
+            <summary class="theme-control">
+                <span class="visually-hidden">Color scheme</span>
+            </summary>
+            <div class="theme-extra" role="group" aria-label="Choose color scheme">
+                <label class="theme-control theme-pick" data-theme-pick="light">
+                    <input name="theme-preference" type="radio" value="light">
+                    <span aria-hidden="true">&#9788;&#65039;</span>
+                    <span class="visually-hidden">Light</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="system">
+                    <input name="theme-preference" type="radio" value="system">
+                    <span aria-hidden="true">&#9881;&#65039;</span>
+                    <span class="visually-hidden">System default</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="dark">
+                    <input name="theme-preference" type="radio" value="dark">
+                    <span aria-hidden="true">&#127766;</span>
+                    <span class="visually-hidden">Dark</span>
+                </label>
+            </div>
+        </details>
+    </nav>
+    <!-- portfolio-nav:end -->
     <header>
-        <div class="page-chrome">
-            <a href="../../index.html">portfolio</a>
-            <details class="theme-menu">
-                <summary class="theme-control">
-                    <span class="visually-hidden">Color scheme</span>
-                </summary>
-                <div class="theme-extra" role="group" aria-label="Choose color scheme">
-                    <label class="theme-control theme-pick" data-theme-pick="light">
-                        <input name="theme-preference" type="radio" value="light">
-                        <span aria-hidden="true">&#9788;&#65039;</span>
-                        <span class="visually-hidden">Light</span>
-                    </label>
-
-                    <label class="theme-control theme-pick" data-theme-pick="system">
-                        <input name="theme-preference" type="radio" value="system">
-                        <span aria-hidden="true">&#9881;&#65039;</span>
-                        <span class="visually-hidden">System default</span>
-                    </label>
-
-                    <label class="theme-control theme-pick" data-theme-pick="dark">
-                        <input name="theme-preference" type="radio" value="dark">
-                        <span aria-hidden="true">&#127766;</span>
-                        <span class="visually-hidden">Dark</span>
-                    </label>
-                </div>
-            </details>
-        </div>
         <h1>Container Queries</h1>
         <p>
             Container queries let a component respond to the inline size of its
@@ -45,7 +55,7 @@
         </p>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <div class="cq-demo-stage">
             <section class="cq-context cq-context--narrow" aria-labelledby="cq-narrow-heading">
                 <h2 id="cq-narrow-heading">Narrow Context</h2>

@@ -364,7 +364,7 @@ Note that `--font-size-md` is the **1rem** scale mid step (it previously meant ~
 
 ## Resume and print CSS
 
-`resume.html` is a permanent portfolio page using `.page-shell`, shared Home / Resume / Contact navigation, theme controls, and `css/assignments/resume.css` for screen layout.
+`resume.html` is a permanent portfolio page using `.page-shell`, shared portfolio navigation, theme controls, and `css/assignments/resume.css` for screen layout.
 
 ### Accessible SVG icon system
 
@@ -381,7 +381,7 @@ Shared print rules live in `css/print.css`, imported by `css/main.css` into the 
 - US Letter `@page` with sensible margins
 - White background and high-contrast black text (theme-independent; `print-color-adjust: exact` not required)
 - Fixed `pt` typography (about 22pt name, 13pt section headings, 11–12pt entry headings, 11pt body)
-- Navigation and theme chrome hidden
+- Portfolio navigation, theme controls, and the Print Resume button are hidden on paper
 - Professional and project link `href` values surfaced with `::after`
 - Icons hidden; `.resume-print-label` text shown so LinkedIn/GitHub remain readable before printed URLs
 - `break-inside: avoid` on `.resume-entry`; headings kept with following content where possible
@@ -412,7 +412,7 @@ The instructor starter HTML referenced local CSS/JS beside the page. This portfo
 - Styles: `css/main.css` + `css/assignments/motion.css`
 - Script: `js/assignments/motion.js` (defer)
 
-Body markup, class names, element order, and content otherwise match the instructor HTML. The only source HTML addition is the deferred script reference; archive state (`hidden`, `aria-pressed`, button label) is applied at runtime.
+The shared portfolio navigation sits above the dashboard header. The dashboard menu retains its demo styling and its Home and Contact links now lead to the portfolio pages. Archive state (hidden cards, pressed state, and button label) is applied at runtime.
 
 ### Interaction transitions
 
@@ -460,22 +460,21 @@ This project uses **pnpm** and **Lightning CSS**. Pages load shared authored CSS
 ```bash
 pnpm install
 pnpm build
-npx serve .
+pnpm preview
 ```
 
-`pnpm build` runs two scripts:
+`pnpm build` runs three scripts:
 
-1. **`build:shared`** — bundles and minifies `css/main.css` (and every sheet it imports) into `dist/styles.css`. This file is the Architecture and Build assignment receipt. Live pages continue to load `css/main.css`; they do not switch to the minified bundle.
-2. **`build:custom-media`** — compiles `css/team-teaching/custom-media-queries.css` into `dist/custom-media-queries.css` with `--custom-media`, `--bundle`, and `--targets "defaults"`. That step expands `@media (--tablet)` aliases into standard media queries for the Custom Media Queries demo, which loads the compiled sheet from `dist/`.
+1. **`build:nav`** — updates the static portfolio navigation in authored pages from `scripts/portfolio-nav.html`.
+2. **`build:shared`** — bundles and minifies `css/main.css` (and every sheet it imports) into `dist/styles.css`. This file is the Architecture and Build assignment receipt. Live pages continue to load `css/main.css`; they do not switch to the minified bundle.
+3. **`build:custom-media`** — compiles `css/team-teaching/custom-media-queries.css` into `dist/custom-media-queries.css` with `--custom-media`, `--bundle`, and `--targets "defaults"`. That step expands `@media (--tablet)` aliases into standard media queries for the Custom Media Queries demo, which loads the compiled sheet from `dist/`.
 
 Whenever you change shared CSS under `css/` (especially files imported by `main.css`), `@custom-media` definitions, or the Custom Media Queries demo source, run `pnpm build` again before previewing or deploying.
 
-### Local preview (`serve.json`)
+### Shared navigation and local preview
 
-Root `serve.json` sets `"trailingSlash": false` for **`npx serve`**. Clean URLs remain enabled, but trailing slashes are redirected away so relative stylesheet paths on both directory indexes and individual `.html` pages resolve to `/css/...` instead of a nested false path (for example `/index/css/main.css` or `/unit-4/css/main.css`).
+Edit `scripts/portfolio-nav.html` to change the shared navigation, then run `pnpm build:nav`. For a new page, add the `portfolio-nav:start` and `portfolio-nav:end` HTML comments in its body and give its main landmark `id="main-content" tabindex="-1"`. Use `node scripts/generate-nav.cjs --check` to check generated markup.
 
-- Directory links such as `unit-1/custom-properties/` still work; `serve` redirects to the slashless form and continues to serve `index.html`.
-- File pages such as `sticky-demo.html` redirect to extensionless paths without a trailing slash.
-- This file affects local `npx serve` only. **GitHub Pages** ignores `serve.json` and keeps using real directory / file URLs.
+`pnpm preview` serves the site at `http://127.0.0.1:3000/` and `http://127.0.0.1:3000/wdd331-portfolio/`. The second URL mirrors the GitHub Pages repository prefix. Directories redirect to URLs ending in a slash, and individual files retain their `.html` paths.
 
 Commit `pnpm-lock.yaml` so dependency versions stay consistent. Commit both generated files — `dist/styles.css` and `dist/custom-media-queries.css` — so GitHub Pages can serve the custom-media demo stylesheet and the shared build receipt remains in the repository (the deploy workflow does not run `pnpm build`).

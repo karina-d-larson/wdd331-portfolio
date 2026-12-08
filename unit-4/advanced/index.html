@@ -8,8 +8,17 @@
     <link rel="stylesheet" href="../../css/main.css">
 </head>
 <body class="page-shell">
-    <nav class="site-nav">
-        <a href="../../index.html">&larr; Home</a>
+    <!-- portfolio-nav:start -->
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="site-nav" aria-label="Portfolio">
+        <span class="site-nav__name">Karina Larson</span>
+        <ul>
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../../index.html#course-work">Course Work</a></li>
+            <li><a href="../../index.html#team-teaching">Team Teaching</a></li>
+            <li><a href="../../resume.html">Resume</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+        </ul>
         <details class="theme-menu">
             <summary class="theme-control">
                 <span class="visually-hidden">Color scheme</span>
@@ -35,6 +44,7 @@
             </div>
         </details>
     </nav>
+    <!-- portfolio-nav:end -->
 
     <header class="page-header">
         <h1>Unit 4B — Advanced Layouts</h1>
@@ -45,7 +55,7 @@
         </p>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <div class="assignment-cards">
             <article class="assignment-card">
                 <h3>Subgrid Card Layout</h3>

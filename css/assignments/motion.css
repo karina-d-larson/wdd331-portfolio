@@ -6,12 +6,6 @@
  */
 
 :root {
-    /*
-     * Without theme radios on this page, allow light-dark() semantic
-     * tokens to follow the OS color scheme.
-     */
-    color-scheme: light dark;
-
     /* Assignment motion timing tokens */
     --motion-fast: 120ms;
     --motion-base: 180ms;

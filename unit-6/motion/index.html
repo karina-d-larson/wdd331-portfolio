@@ -4,20 +4,58 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Activity Dashboard</title>
+    <script src="../../js/theme-preference.js"></script>
     <link rel="stylesheet" href="../../css/main.css">
     <link rel="stylesheet" href="../../css/assignments/motion.css">
 </head>
 <body>
+    <!-- portfolio-nav:start -->
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="site-nav" aria-label="Portfolio">
+        <span class="site-nav__name">Karina Larson</span>
+        <ul>
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../../index.html#course-work">Course Work</a></li>
+            <li><a href="../../index.html#team-teaching">Team Teaching</a></li>
+            <li><a href="../../resume.html">Resume</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+        </ul>
+        <details class="theme-menu">
+            <summary class="theme-control">
+                <span class="visually-hidden">Color scheme</span>
+            </summary>
+            <div class="theme-extra" role="group" aria-label="Choose color scheme">
+                <label class="theme-control theme-pick" data-theme-pick="light">
+                    <input name="theme-preference" type="radio" value="light">
+                    <span aria-hidden="true">&#9788;&#65039;</span>
+                    <span class="visually-hidden">Light</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="system">
+                    <input name="theme-preference" type="radio" value="system">
+                    <span aria-hidden="true">&#9881;&#65039;</span>
+                    <span class="visually-hidden">System default</span>
+                </label>
+
+                <label class="theme-control theme-pick" data-theme-pick="dark">
+                    <input name="theme-preference" type="radio" value="dark">
+                    <span aria-hidden="true">&#127766;</span>
+                    <span class="visually-hidden">Dark</span>
+                </label>
+            </div>
+        </details>
+    </nav>
+    <!-- portfolio-nav:end -->
     <header class="site-header">
         <span class="site-name">portfolio</span>
-        <nav>
-            <a href="#">Home</a>
+        <nav aria-label="Demo navigation">
+            <a href="../../index.html">Home</a>
             <a href="#">Projects</a>
             <a href="#">About</a>
-            <a href="#" class="nav-cta">Contact</a>
+            <a href="../../contact.html" class="nav-cta">Contact</a>
         </nav>
     </header>
-    <main>
+    <main id="main-content" tabindex="-1">
         <section class="dashboard-header">
             <div>
                 <h1>Activity Dashboard</h1>

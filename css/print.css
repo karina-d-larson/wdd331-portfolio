@@ -20,6 +20,8 @@
 
     /* Interactive chrome — unnecessary on paper */
     .site-nav,
+    .skip-link,
+    .resume-print-button,
     .theme-menu,
     .theme-control,
     .theme-extra {

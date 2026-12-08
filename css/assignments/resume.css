@@ -46,6 +46,16 @@
             margin-block: 0;
         }
 
+        .resume-print-button:not([hidden]) {
+            align-self: flex-start;
+            min-block-size: 44px;
+            gap: var(--space-sm);
+        }
+
+        .resume-print-button[hidden] {
+            display: none;
+        }
+
         .resume-links {
             display: flex;
             flex-wrap: wrap;
