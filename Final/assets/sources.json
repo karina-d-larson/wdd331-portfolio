@@ -1,0 +1,261 @@
+{
+  "homepage": "https://www.byui.edu/",
+  "note": "Source inventory; media selection and optimization remain to be reviewed before publishing. Individual story platform links are not verified.",
+  "assets": [
+    {
+      "file": "images/byu-i-footer-logo.svg",
+      "source_url": "https://brightspotcdn.byui.edu/05/03/49af98c440f3b6174c307b9005a0/byu-i-footer-logo.svg",
+      "original_url": "https://brightspotcdn.byui.edu/05/03/49af98c440f3b6174c307b9005a0/byu-i-footer-logo.svg",
+      "bytes": 5949,
+      "content_type": "image/svg+xml"
+    },
+    {
+      "file": "images/levels-money-membership-byu-royal.svg",
+      "source_url": "https://brightspotcdn.byui.edu/15/ab/c42302e3428b9be0629d03228123/levels-money-membership-byu-royal.svg",
+      "original_url": "https://brightspotcdn.byui.edu/15/ab/c42302e3428b9be0629d03228123/levels-money-membership-byu-royal.svg",
+      "bytes": 1180,
+      "content_type": "image/svg+xml"
+    },
+    {
+      "file": "images/graduate-cap-byu-royal.svg",
+      "source_url": "https://brightspotcdn.byui.edu/18/37/219d30d74f3eaeabf5ce3a48adb0/graduate-cap-byu-royal.svg",
+      "original_url": "https://brightspotcdn.byui.edu/18/37/219d30d74f3eaeabf5ce3a48adb0/graduate-cap-byu-royal.svg",
+      "bytes": 840,
+      "content_type": "image/svg+xml"
+    },
+    {
+      "file": "videos/251007-danielrubio-v3-1.mp4",
+      "source_url": "https://brightspotcdn.byui.edu/38/dd/2f316fdd49399b8bbca0ef970dd0/251007-danielrubio-v3-1.mp4",
+      "original_url": "https://brightspotcdn.byui.edu/38/dd/2f316fdd49399b8bbca0ef970dd0/251007-danielrubio-v3-1.mp4",
+      "bytes": 7598233,
+      "content_type": "video/mp4"
+    },
+    {
+      "file": "images/envelope-money-payroll-byu-royal.svg",
+      "source_url": "https://brightspotcdn.byui.edu/61/32/fc0d58ca437fb6f4eb940a4f59fe/envelope-money-payroll-byu-royal.svg",
+      "original_url": "https://brightspotcdn.byui.edu/61/32/fc0d58ca437fb6f4eb940a4f59fe/envelope-money-payroll-byu-royal.svg",
+      "bytes": 1300,
+      "content_type": "image/svg+xml"
+    },
+    {
+      "file": "videos/251007-mitchell-v3-1.mp4",
+      "source_url": "https://brightspotcdn.byui.edu/6f/7e/7732380a4a1e96ed70c0f17ba198/251007-mitchell-v3-1.mp4",
+      "original_url": "https://brightspotcdn.byui.edu/6f/7e/7732380a4a1e96ed70c0f17ba198/251007-mitchell-v3-1.mp4",
+      "bytes": 10407619,
+      "content_type": "video/mp4"
+    },
+    {
+      "file": "videos/261007-mc069-banner-video-v1-1.mp4",
+      "source_url": "https://brightspotcdn.byui.edu/8c/b0/c139254143aeb2b1da01b9816939/261007-mc069-banner-video-v1-1.mp4",
+      "original_url": "https://brightspotcdn.byui.edu/8c/b0/c139254143aeb2b1da01b9816939/261007-mc069-banner-video-v1-1.mp4",
+      "bytes": 10177168,
+      "content_type": "video/mp4"
+    },
+    {
+      "file": "images/clipboard-checklist-byu-royal.svg",
+      "source_url": "https://brightspotcdn.byui.edu/b1/96/c5adc8ba462f83d6c1649e13dc9e/clipboard-checklist-byu-royal.svg",
+      "original_url": "https://brightspotcdn.byui.edu/b1/96/c5adc8ba462f83d6c1649e13dc9e/clipboard-checklist-byu-royal.svg",
+      "bytes": 1159,
+      "content_type": "image/svg+xml"
+    },
+    {
+      "file": "videos/260112-christaylor-v1-compressed.mp4",
+      "source_url": "https://brightspotcdn.byui.edu/c9/8b/d955d7774c8bbab2e4444cd21a4f/260112-christaylor-v1-compressed.mp4",
+      "original_url": "https://brightspotcdn.byui.edu/c9/8b/d955d7774c8bbab2e4444cd21a4f/260112-christaylor-v1-compressed.mp4",
+      "bytes": 9884895,
+      "content_type": "video/mp4"
+    },
+    {
+      "file": "images/byu-idaho-logo-blue-100.png",
+      "source_url": "https://brightspotcdn.byui.edu/dims4/default/854adf4/2147483647/strip/true/crop/100x58+0+0/resize/152x88!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2Ff2%2F6f%2Fa2c043a64e0488068d9dc10578cd%2Fbyu-idaho-logo-blue-100.png",
+      "original_url": "https://byu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com/f2/6f/a2c043a64e0488068d9dc10578cd/byu-idaho-logo-blue-100.png",
+      "bytes": 6524,
+      "content_type": "image/png"
+    },
+    {
+      "file": "images/chris-taylor-reel-thumbnail.png",
+      "source_url": "https://brightspotcdn.byui.edu/dims4/default/0492149/2147483647/strip/true/crop/3360x1890+0+105/resize/800x450!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2Fbc%2F36%2F97014cfa441796cfbfa8c04be356%2Fchris-taylor-reel-thumbnail.png",
+      "original_url": "https://byu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com/bc/36/97014cfa441796cfbfa8c04be356/chris-taylor-reel-thumbnail.png",
+      "bytes": 159601,
+      "content_type": "image/png"
+    },
+    {
+      "file": "images/finalalumnitemplate.webp",
+      "source_url": "https://brightspotcdn.byui.edu/dims4/default/f427afe/2147483647/strip/true/crop/890x500+0+0/resize/1780x1000!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F0c%2F02%2F3e8dd27341f9a7891627c7cf9081%2Ffinalalumnitemplate.jpg",
+      "original_url": "https://byu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com/0c/02/3e8dd27341f9a7891627c7cf9081/finalalumnitemplate.jpg",
+      "bytes": 192338,
+      "content_type": "image/webp"
+    },
+    {
+      "file": "images/190710-mountainbiking-04.webp",
+      "source_url": "https://brightspotcdn.byui.edu/dims4/default/9618814/2147483647/strip/true/crop/3818x3818+1376+0/resize/1600x1600!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F59%2F02%2F6983962741fdb5e80d19a2b9712a%2F190710-mountainbiking-04.jpg",
+      "original_url": "https://byu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com/59/02/6983962741fdb5e80d19a2b9712a/190710-mountainbiking-04.jpg",
+      "bytes": 946552,
+      "content_type": "image/webp"
+    },
+    {
+      "file": "images/apply-promo-nav-image.webp",
+      "source_url": "https://brightspotcdn.byui.edu/dims4/default/e44f725/2147483647/strip/true/crop/500x500+0+0/resize/400x400!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F42%2Fbf%2F7f5f8601482fa7b1ac1e8a93a482%2Fapply-promo-nav-image.png",
+      "original_url": "https://byu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com/42/bf/7f5f8601482fa7b1ac1e8a93a482/apply-promo-nav-image.png",
+      "bytes": 62366,
+      "content_type": "image/webp"
+    },
+    {
+      "file": "images/230909-inight-397.webp",
+      "source_url": "https://brightspotcdn.byui.edu/dims4/default/2a7f088/2147483647/strip/true/crop/4000x4000+2000+0/resize/1600x1600!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F6c%2Fda%2F38111a7e43b3a3df443588a660be%2F230909-inight-397.png",
+      "original_url": "https://byu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com/6c/da/38111a7e43b3a3df443588a660be/230909-inight-397.png",
+      "bytes": 1101148,
+      "content_type": "image/webp"
+    },
+    {
+      "file": "images/byui-giving-page-assets-0004-returned-missionary-scholarship.webp",
+      "source_url": "https://brightspotcdn.byui.edu/dims4/default/f36eaa3/2147483647/strip/true/crop/250x250+0+0/resize/400x400!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F35%2F2c%2F9d13614a487ca2a0e488c1dfadbc%2Fbyui-giving-page-assets-0004-returned-missionary-scholarship.jpg",
+      "original_url": "https://byu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com/35/2c/9d13614a487ca2a0e488c1dfadbc/byui-giving-page-assets-0004-returned-missionary-scholarship.jpg",
+      "bytes": 24082,
+      "content_type": "image/webp"
+    },
+    {
+      "file": "images/hugger-mchuggersons.webp",
+      "source_url": "https://brightspotcdn.byui.edu/dims4/default/37a3339/2147483647/strip/true/crop/1600x648+0+0/resize/1600x648!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F15%2F89%2F40a435de4db6a5515675717951dc%2Fhugger-mchuggersons.png",
+      "original_url": "https://byu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com/15/89/40a435de4db6a5515675717951dc/hugger-mchuggersons.png",
+      "bytes": 94602,
+      "content_type": "image/webp"
+    },
+    {
+      "file": "images/emily-reel-thumbnail.png",
+      "source_url": "https://brightspotcdn.byui.edu/dims4/default/420b100/2147483647/strip/true/crop/3360x1890+0+105/resize/800x450!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F6f%2Ff0%2F797bca184ec5a4caf440d946ba1d%2Femily-reel-thumbnail.png",
+      "original_url": "https://byu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com/6f/f0/797bca184ec5a4caf440d946ba1d/emily-reel-thumbnail.png",
+      "bytes": 197520,
+      "content_type": "image/png"
+    },
+    {
+      "file": "images/dixon-sean-r.webp",
+      "source_url": "https://brightspotcdn.byui.edu/dims4/default/90d1d15/2147483647/strip/true/crop/800x448+0+43/resize/1260x706!/format/webp/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F73%2Ff1%2Faafda6a64ddd9f9d406d5d03e57d%2Fdixon-sean-r.png",
+      "original_url": "https://byu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com/73/f1/aafda6a64ddd9f9d406d5d03e57d/dixon-sean-r.png",
+      "bytes": 47626,
+      "content_type": "image/webp"
+    },
+    {
+      "file": "images/brittany-reel-thumbnail.png",
+      "source_url": "https://brightspotcdn.byui.edu/dims4/default/85e0c67/2147483647/strip/true/crop/3360x1890+0+105/resize/800x450!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2Fb5%2Fa7%2F9aa800e048459bda0cf74c1d87ca%2Fbrittany-reel-thumbnail.png",
+      "original_url": "https://byu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com/b5/a7/9aa800e048459bda0cf74c1d87ca/brittany-reel-thumbnail.png",
+      "bytes": 168983,
+      "content_type": "image/png"
+    },
+    {
+      "file": "images/mitchell-reel-thumbnail.png",
+      "source_url": "https://brightspotcdn.byui.edu/dims4/default/9a4df40/2147483647/strip/true/crop/3360x1890+0+105/resize/800x450!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2Fa8%2F40%2Fef2cc69742869fe6ec936923889f%2Fmitchell-reel-thumbnail.png",
+      "original_url": "https://byu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com/a8/40/ef2cc69742869fe6ec936923889f/mitchell-reel-thumbnail.png",
+      "bytes": 162872,
+      "content_type": "image/png"
+    },
+    {
+      "file": "images/daniel-reel-thumbnail.png",
+      "source_url": "https://brightspotcdn.byui.edu/dims4/default/ea4b2e6/2147483647/strip/true/crop/3360x1890+0+105/resize/800x450!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F0e%2F55%2F48ae8c3f43ce8451086b796fb03d%2Fdaniel-reel-thumbnail.png",
+      "original_url": "https://byu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com/0e/55/48ae8c3f43ce8451086b796fb03d/daniel-reel-thumbnail.png",
+      "bytes": 204499,
+      "content_type": "image/png"
+    },
+    {
+      "file": "images/210519-campus-aerial-25-footer.png",
+      "source_url": "https://brightspotcdn.byui.edu/dims4/default/f3df881/2147483647/strip/true/crop/8000x2393+0+0/resize/1920x574!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2Fd0%2Fb7%2F3ad15df347ec9a79d4928e8327ff%2F210519-campus-aerial-25-footer.png",
+      "original_url": "https://byu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com/d0/b7/3ad15df347ec9a79d4928e8327ff/210519-campus-aerial-25-footer.png",
+      "bytes": 1691137,
+      "content_type": "image/png"
+    },
+    {
+      "file": "images/calculator-byu-royal.svg",
+      "source_url": "https://brightspotcdn.byui.edu/e3/00/254741654bfaaff9064473ab6533/calculator-byu-royal.svg",
+      "original_url": "https://brightspotcdn.byui.edu/e3/00/254741654bfaaff9064473ab6533/calculator-byu-royal.svg",
+      "bytes": 1231,
+      "content_type": "image/svg+xml"
+    },
+    {
+      "file": "videos/250918-emilyjoyner-website-v1-1.mp4",
+      "source_url": "https://brightspotcdn.byui.edu/e6/45/22657d164e988cde06d8d58d4196/250918-emilyjoyner-website-v1-1.mp4",
+      "original_url": "https://brightspotcdn.byui.edu/e6/45/22657d164e988cde06d8d58d4196/250918-emilyjoyner-website-v1-1.mp4",
+      "bytes": 12462868,
+      "content_type": "video/mp4"
+    },
+    {
+      "file": "videos/251007-brittany-v2.mp4",
+      "source_url": "https://brightspotcdn.byui.edu/e6/85/a2c60d92480a9d3157dc7bb50c30/251007-brittany-v2.mp4",
+      "original_url": "https://brightspotcdn.byui.edu/e6/85/a2c60d92480a9d3157dc7bb50c30/251007-brittany-v2.mp4",
+      "bytes": 8183658,
+      "content_type": "video/mp4"
+    },
+    {
+      "file": "images/spori-byui.svg",
+      "source_url": "https://brightspotcdn.byui.edu/f4/42/caf1e0084df08d9da579eda955a0/spori-byui.svg",
+      "original_url": "https://brightspotcdn.byui.edu/f4/42/caf1e0084df08d9da579eda955a0/spori-byui.svg",
+      "bytes": 1878,
+      "content_type": "image/svg+xml"
+    },
+    {
+      "file": "images/news-rascal-flatts.jpg",
+      "source_url": "https://brightspotcdn.byui.edu/dims4/default/1cd5050/2147483647/strip/true/crop/7510x5009%2B0%2B0/resize/800x534%21/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F04%2F0f%2F72d5af694a6d96b2023ce4b7229b%2Fmoline-35.jpg",
+      "original_url": "https://byu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com/04/0f/72d5af694a6d96b2023ce4b7229b/moline-35.jpg",
+      "content_type": "image/jpeg",
+      "bytes": 130856
+    },
+    {
+      "file": "images/news-brian-ellis.png",
+      "source_url": "https://brightspotcdn.byui.edu/dims4/default/b010b2b/2147483647/strip/true/crop/890x500%2B0%2B0/resize/800x449%21/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2Ff7%2Fd2%2F358c1e06496e8651d0677d3d355b%2F260717-brianellismag-hk-062.png",
+      "original_url": "https://byu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com/f7/d2/358c1e06496e8651d0677d3d355b/260717-brianellismag-hk-062.png",
+      "content_type": "image/png",
+      "bytes": 439628
+    }
+  ],
+  "student_stories": [
+    {
+      "title": "We Don't Just Study How Things Work at BYU-Idaho, We Build Them.",
+      "video": "videos/260112-christaylor-v1-compressed.mp4",
+      "poster": "images/chris-taylor-reel-thumbnail.png",
+      "video_source": "https://brightspotcdn.byui.edu/c9/8b/d955d7774c8bbab2e4444cd21a4f/260112-christaylor-v1-compressed.mp4",
+      "poster_source": "https://brightspotcdn.byui.edu/dims4/default/0492149/2147483647/strip/true/crop/3360x1890+0+105/resize/800x450!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2Fbc%2F36%2F97014cfa441796cfbfa8c04be356%2Fchris-taylor-reel-thumbnail.png",
+      "metadata_source": "https://www.byui.edu/",
+      "full_story_url": "https://brightspotcdn.byui.edu/c9/8b/d955d7774c8bbab2e4444cd21a4f/260112-christaylor-v1-compressed.mp4",
+      "destination": "BYU-Idaho video (MP4)"
+    },
+    {
+      "title": "BYU-Idaho Is Affordable and Life-Changing. I Would Honestly Pay More for an Experience Like This.",
+      "video": "videos/251007-danielrubio-v3-1.mp4",
+      "poster": "images/daniel-reel-thumbnail.png",
+      "video_source": "https://brightspotcdn.byui.edu/38/dd/2f316fdd49399b8bbca0ef970dd0/251007-danielrubio-v3-1.mp4",
+      "poster_source": "https://brightspotcdn.byui.edu/dims4/default/ea4b2e6/2147483647/strip/true/crop/3360x1890+0+105/resize/800x450!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F0e%2F55%2F48ae8c3f43ce8451086b796fb03d%2Fdaniel-reel-thumbnail.png",
+      "metadata_source": "https://www.byui.edu/",
+      "full_story_url": "https://brightspotcdn.byui.edu/38/dd/2f316fdd49399b8bbca0ef970dd0/251007-danielrubio-v3-1.mp4",
+      "destination": "BYU-Idaho video (MP4)"
+    },
+    {
+      "title": "I’m a World Champion Pizza Maker, and BYU-Idaho Helped Me Get There.",
+      "video": "videos/250918-emilyjoyner-website-v1-1.mp4",
+      "poster": "images/emily-reel-thumbnail.png",
+      "video_source": "https://brightspotcdn.byui.edu/e6/45/22657d164e988cde06d8d58d4196/250918-emilyjoyner-website-v1-1.mp4",
+      "poster_source": "https://brightspotcdn.byui.edu/dims4/default/420b100/2147483647/strip/true/crop/3360x1890+0+105/resize/800x450!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F6f%2Ff0%2F797bca184ec5a4caf440d946ba1d%2Femily-reel-thumbnail.png",
+      "metadata_source": "https://www.byui.edu/",
+      "full_story_url": "https://brightspotcdn.byui.edu/e6/45/22657d164e988cde06d8d58d4196/250918-emilyjoyner-website-v1-1.mp4",
+      "destination": "BYU-Idaho video (MP4)"
+    },
+    {
+      "title": "Coming to BYU-Idaho Has Opened Doors for Me That Wouldn’t Have Been Opened Anywhere Else.",
+      "video": "videos/251007-mitchell-v3-1.mp4",
+      "poster": "images/mitchell-reel-thumbnail.png",
+      "video_source": "https://brightspotcdn.byui.edu/6f/7e/7732380a4a1e96ed70c0f17ba198/251007-mitchell-v3-1.mp4",
+      "poster_source": "https://brightspotcdn.byui.edu/dims4/default/9a4df40/2147483647/strip/true/crop/3360x1890+0+105/resize/800x450!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2Fa8%2F40%2Fef2cc69742869fe6ec936923889f%2Fmitchell-reel-thumbnail.png",
+      "metadata_source": "https://www.byui.edu/",
+      "full_story_url": "https://brightspotcdn.byui.edu/6f/7e/7732380a4a1e96ed70c0f17ba198/251007-mitchell-v3-1.mp4",
+      "destination": "BYU-Idaho video (MP4)"
+    },
+    {
+      "title": "Hands-on Experience in an English Class",
+      "video": "videos/251007-brittany-v2.mp4",
+      "poster": "images/brittany-reel-thumbnail.png",
+      "video_source": "https://brightspotcdn.byui.edu/e6/85/a2c60d92480a9d3157dc7bb50c30/251007-brittany-v2.mp4",
+      "poster_source": "https://brightspotcdn.byui.edu/dims4/default/85e0c67/2147483647/strip/true/crop/3360x1890+0+105/resize/800x450!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2Fb5%2Fa7%2F9aa800e048459bda0cf74c1d87ca%2Fbrittany-reel-thumbnail.png",
+      "metadata_source": "https://www.byui.edu/",
+      "full_story_url": "https://brightspotcdn.byui.edu/e6/85/a2c60d92480a9d3157dc7bb50c30/251007-brittany-v2.mp4",
+      "destination": "BYU-Idaho video (MP4)"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+/* Discipleship and academics stack in reading order before widening. */
+.final-home .final-feature {
+    padding-block: clamp(2.75rem, 7vw, 5rem);
+}
+
+.final-home .final-feature--academics {
+    background: var(--final-surface);
+}
+
+.final-home .final-feature__inner {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+}
+
+.final-home .final-feature__copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-sm);
+}
+
+.final-home .final-feature__copy h2 {
+    margin: 0;
+    font-family: var(--final-font-heading);
+    font-size: clamp(1.625rem, 3.2vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+.final-home .final-feature__copy p {
+    max-inline-size: 48ch;
+    margin: 0;
+    color: var(--final-muted);
+    text-wrap: pretty;
+}
+
+.final-home .final-feature__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-block-size: 44px;
+    font-weight: 700;
+    text-underline-offset: 0.2em;
+}
+
+.final-home .final-feature__photo,
+.final-home .final-alumni {
+    overflow: hidden;
+    border-radius: 0.5rem;
+}
+
+.final-home .final-feature__photo {
+    aspect-ratio: 16 / 9;
+    background: var(--final-surface);
+}
+
+.final-home .final-feature__photo img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+}
+
+.final-home .final-alumni {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    border: 1px solid var(--final-border);
+    background: var(--final-brand-blue);
+    color: #fff;
+}
+
+.final-home .final-alumni__portrait {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+}
+
+/* Show only the photograph on the left half of the downloaded graphic. */
+.final-home .final-alumni__portrait img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 200%;
+    max-inline-size: none;
+    max-width: none;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: left top;
+}
+
+.final-home .final-alumni__caption {
+    display: grid;
+    align-content: center;
+    gap: var(--space-md);
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.final-home .final-alumni__caption blockquote,
+.final-home .final-alumni__caption p {
+    margin: 0;
+}
+
+.final-home .final-alumni__caption blockquote {
+    font: 700 clamp(1.25rem, 2.15vw, 1.625rem) / 1.35 var(--final-font-heading);
+    text-wrap: pretty;
+}
+
+.final-home .final-alumni__credit {
+    padding-block-start: var(--space-sm);
+    border-block-start: 1px solid rgb(255 255 255 / 0.4);
+    font-size: 0.875rem;
+}
+
+@media (min-width: 48rem) {
+    .final-home .final-feature__inner {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+}
+
+@media (min-width: 64rem) {
+    .final-home .final-alumni {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .final-home .final-alumni__portrait {
+        aspect-ratio: auto;
+        min-block-size: 17rem;
+    }
+}

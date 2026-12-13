@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en" class="final-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An unofficial BYU-Idaho homepage created by Karina Larson for WDD 331R.">
+  <title>BYU-Idaho | Unofficial Student Project</title>
+  <script src="../js/theme-preference.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="css/final.css">
+  <script src="js/final.js" defer></script>
+</head>
+<body class="final-home">
+  <a class="final-skip" href="#main-content">Skip to content</a>
+  <header class="final-header">
+    <div class="final-header__inner final-container">
+      <a class="final-logo" href="./" aria-label="BYU-Idaho unofficial homepage">
+        <img src="assets/images/byu-idaho-logo-blue-100.png" width="76" height="44" alt="BYU-Idaho">
+      </a>
+      <fieldset class="final-theme">
+        <legend class="final-sr-only">Appearance</legend>
+        <label><input type="radio" name="theme-preference" value="light"><span>Light</span></label>
+        <label><input type="radio" name="theme-preference" value="dark"><span>Dark</span></label>
+        <label><input type="radio" name="theme-preference" value="system"><span>Auto</span></label>
+      </fieldset>
+      <button class="final-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path class="final-menu-toggle__bars" d="M4 6h16M4 12h16M4 18h16"/><path class="final-menu-toggle__cross" d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <nav id="primary-navigation" class="final-primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="https://www.byui.edu/about/">About</a></li>
+          <li><a href="https://www.byui.edu/academics/">Academics</a></li>
+          <li><a href="https://www.byui.edu/admissions/">Admissions</a></li>
+          <li><a href="https://www.byui.edu/student-life/">Student Life</a></li>
+          <li><a href="https://www.byui.edu/cost-and-aid">Costs &amp; Aid</a></li>
+        </ul>
+        <div class="final-nav-actions">
+          <a class="final-button" href="https://www.byui.edu/admissions/apply">Apply</a>
+          <a class="final-button final-button--outline" href="https://info.byui.edu/">Request Info</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <section class="final-hero" aria-labelledby="hero-title">
+      <!-- Decorative footage; all meaningful page content is provided as text. -->
+      <video id="hero-video" class="final-hero__video" muted loop playsinline preload="none" poster="assets/images/210519-campus-aerial-25-footer.png" aria-hidden="true" tabindex="-1" data-src="assets/videos/261007-mc069-banner-video-v1-1.mp4"></video>
+      <div class="final-hero__content final-container">
+        <h1 id="hero-title">Christ-Centered.<br>Student-Focused.</h1>
+      </div>
+      <button id="hero-playback" class="final-hero__playback" type="button" aria-controls="hero-video" hidden>Play background video</button>
+      <p id="hero-status" class="final-sr-only" role="status"></p>
+    </section>
+    <nav class="final-quick-links final-container" aria-label="Explore BYU-Idaho">
+      <ul>
+        <li><a href="https://www.byui.edu/admissions/apply"><img src="assets/images/clipboard-checklist-byu-royal.svg" width="28" height="28" alt=""><span>Apply</span></a></li>
+        <li><a href="https://www.byui.edu/majors/"><img src="assets/images/graduate-cap-byu-royal.svg" width="28" height="28" alt=""><span>Explore Majors</span></a></li>
+        <li><a href="https://www.byui.edu/admissions/"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="6" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3m1-10 2 2 4-4"/></svg><span>Admissions</span></a></li>
+        <li><a href="https://www.byui.edu/cost-and-aid"><img src="assets/images/calculator-byu-royal.svg" width="28" height="28" alt=""><span>Costs &amp; Aid</span></a></li>
+        <li><a href="https://www.byui.edu/financial-aid/explore-byui-scholarships"><img src="assets/images/envelope-money-payroll-byu-royal.svg" width="28" height="28" alt=""><span>Scholarships</span></a></li>
+        <li><a href="https://www.byui.edu/campus-tours/"><img src="assets/images/spori-byui.svg" width="28" height="28" alt=""><span>Visit Campus</span></a></li>
+      </ul>
+    </nav>
+    <section id="discipleship" class="final-feature" aria-labelledby="discipleship-title">
+      <div class="final-container final-feature__inner">
+        <div class="final-feature__copy">
+          <h2 id="discipleship-title">Develop Discipleship</h2>
+          <p>Grow in faith, integrity, and other Christlike attributes as you build academic and professional skills.</p>
+          <a class="final-feature__link" href="https://www.byui.edu/about/">About BYU-Idaho <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="final-feature__photo">
+          <img src="assets/images/hugger-mchuggersons.webp" width="1600" height="648" alt="Two smiling students embrace outdoors on campus." loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+    <section id="academics" class="final-feature final-feature--academics" aria-labelledby="academics-title">
+      <div class="final-container final-feature__inner">
+        <div class="final-feature__copy">
+          <h2 id="academics-title">Education Designed to Take You Further</h2>
+          <p>Learn from faculty who mentor you and put what you study into practice as you prepare for a career or graduate school.</p>
+          <a class="final-feature__link" href="https://www.byui.edu/academics">Explore Academics <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <figure class="final-alumni">
+          <div class="final-alumni__portrait">
+            <img src="assets/images/finalalumnitemplate.webp" width="1780" height="1000" alt="Michael Ashford stands beside the Blue Ghost lunar lander." loading="lazy" decoding="async">
+          </div>
+          <figcaption class="final-alumni__caption">
+            <blockquote cite="https://www.byui.edu/">
+              <p>“I design spacecraft electrical systems that put lunar landers on the moon.”</p>
+            </blockquote>
+            <p class="final-alumni__credit">
+              <strong>Michael Ashford (’20)</strong><br>
+              Computer Engineering · Firefly Aerospace
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="student-stories" class="final-stories final-container" aria-labelledby="student-stories-title">
+      <div class="final-stories__intro">
+        <h2 id="student-stories-title">Hear What Students Are Saying</h2>
+        <p>Hear how students grew in faith, put their learning into practice, and found opportunities at BYU–Idaho.</p>
+        <button class="final-stories__toggle" type="button" aria-controls="student-story-list" hidden>Pause previews</button>
+      </div>
+      <div class="final-stories__navigation" role="group" aria-label="Student story carousel" hidden>
+        <button type="button" data-story-step="-1" aria-controls="student-story-list" aria-disabled="true">Previous</button>
+        <span class="final-stories__position">1 of 5</span>
+        <button type="button" data-story-step="1" aria-controls="student-story-list">Next</button>
+      </div>
+      <ul id="student-story-list" class="final-stories__track" aria-label="Student stories">
+          <li class="final-story">
+            <article aria-labelledby="story-1">
+              <img class="final-story__media" src="assets/images/chris-taylor-reel-thumbnail.png" width="800" height="450" alt="" loading="lazy" decoding="async">
+              <video class="final-story__media final-story__video" data-src="assets/videos/260112-christaylor-v1-compressed.mp4" poster="assets/images/chris-taylor-reel-thumbnail.png" muted playsinline loop preload="none" aria-hidden="true"></video>
+              <div class="final-story__caption">
+                <h3 id="story-1">We Don't Just Study How Things Work at BYU-Idaho, We Build Them.</h3>
+                <a href="https://brightspotcdn.byui.edu/c9/8b/d955d7774c8bbab2e4444cd21a4f/260112-christaylor-v1-compressed.mp4" aria-describedby="story-1">Watch full story <span>· BYU-Idaho video</span></a>
+              </div>
+              <button class="final-story__play" type="button" aria-label="Play preview" aria-describedby="story-1" hidden>▶</button>
+            </article>
+          </li>
+          <li class="final-story">
+            <article aria-labelledby="story-2">
+              <img class="final-story__media" src="assets/images/daniel-reel-thumbnail.png" width="800" height="450" alt="" loading="lazy" decoding="async">
+              <video class="final-story__media final-story__video" data-src="assets/videos/251007-danielrubio-v3-1.mp4" poster="assets/images/daniel-reel-thumbnail.png" muted playsinline loop preload="none" aria-hidden="true"></video>
+              <div class="final-story__caption">
+                <h3 id="story-2">BYU-Idaho Is Affordable and Life-Changing. I Would Honestly Pay More for an Experience Like This.</h3>
+                <a href="https://brightspotcdn.byui.edu/38/dd/2f316fdd49399b8bbca0ef970dd0/251007-danielrubio-v3-1.mp4" aria-describedby="story-2">Watch full story <span>· BYU-Idaho video</span></a>
+              </div>
+              <button class="final-story__play" type="button" aria-label="Play preview" aria-describedby="story-2" hidden>▶</button>
+            </article>
+          </li>
+          <li class="final-story">
+            <article aria-labelledby="story-3">
+              <img class="final-story__media" src="assets/images/emily-reel-thumbnail.png" width="800" height="450" alt="" loading="lazy" decoding="async">
+              <video class="final-story__media final-story__video" data-src="assets/videos/250918-emilyjoyner-website-v1-1.mp4" poster="assets/images/emily-reel-thumbnail.png" muted playsinline loop preload="none" aria-hidden="true"></video>
+              <div class="final-story__caption">
+                <h3 id="story-3">I’m a World Champion Pizza Maker, and BYU-Idaho Helped Me Get There.</h3>
+                <a href="https://brightspotcdn.byui.edu/e6/45/22657d164e988cde06d8d58d4196/250918-emilyjoyner-website-v1-1.mp4" aria-describedby="story-3">Watch full story <span>· BYU-Idaho video</span></a>
+              </div>
+              <button class="final-story__play" type="button" aria-label="Play preview" aria-describedby="story-3" hidden>▶</button>
+            </article>
+          </li>
+          <li class="final-story">
+            <article aria-labelledby="story-4">
+              <img class="final-story__media" src="assets/images/mitchell-reel-thumbnail.png" width="800" height="450" alt="" loading="lazy" decoding="async">
+              <video class="final-story__media final-story__video" data-src="assets/videos/251007-mitchell-v3-1.mp4" poster="assets/images/mitchell-reel-thumbnail.png" muted playsinline loop preload="none" aria-hidden="true"></video>
+              <div class="final-story__caption">
+                <h3 id="story-4">Coming to BYU-Idaho Has Opened Doors for Me That Wouldn’t Have Been Opened Anywhere Else.</h3>
+                <a href="https://brightspotcdn.byui.edu/6f/7e/7732380a4a1e96ed70c0f17ba198/251007-mitchell-v3-1.mp4" aria-describedby="story-4">Watch full story <span>· BYU-Idaho video</span></a>
+              </div>
+              <button class="final-story__play" type="button" aria-label="Play preview" aria-describedby="story-4" hidden>▶</button>
+            </article>
+          </li>
+          <li class="final-story">
+            <article aria-labelledby="story-5">
+              <img class="final-story__media" src="assets/images/brittany-reel-thumbnail.png" width="800" height="450" alt="" loading="lazy" decoding="async">
+              <video class="final-story__media final-story__video" data-src="assets/videos/251007-brittany-v2.mp4" poster="assets/images/brittany-reel-thumbnail.png" muted playsinline loop preload="none" aria-hidden="true"></video>
+              <div class="final-story__caption">
+                <h3 id="story-5">Hands-on Experience in an English Class</h3>
+                <a href="https://brightspotcdn.byui.edu/e6/85/a2c60d92480a9d3157dc7bb50c30/251007-brittany-v2.mp4" aria-describedby="story-5">Watch full story <span>· BYU-Idaho video</span></a>
+              </div>
+              <button class="final-story__play" type="button" aria-label="Play preview" aria-describedby="story-5" hidden>▶</button>
+            </article>
+          </li>
+      </ul>
+    </section>
+    <section id="find-your-fun" class="final-fun" aria-labelledby="final-fun-title">
+      <div class="final-container final-fun__inner">
+        <div class="final-fun__intro">
+          <h2 id="final-fun-title">Find Your Fun</h2>
+          <p>Meet people through campus activities, get involved in student life, and make time to explore the trails and waterways around Rexburg.</p>
+        </div>
+        <div class="final-fun__stage" hidden>
+          <button class="final-fun__bubble" type="button" aria-expanded="false" aria-controls="final-fun-content">
+            <span>Pop to explore</span>
+            <small>Campus &amp; Outdoors</small>
+          </button>
+        </div>
+        <div id="final-fun-content" class="final-fun__content">
+          <article class="final-fun__card" aria-labelledby="final-fun-campus">
+            <img src="assets/images/230909-inight-397.webp" width="1600" height="1600" loading="lazy" decoding="async" alt="Students raise their hands in the crowd at I-Night.">
+            <div>
+              <h3 id="final-fun-campus" tabindex="-1">Life on Campus</h3>
+              <p>Join a campus event, try a new activity, or find a group that shares your interests.</p>
+              <div class="final-fun__links">
+                <a href="https://www.byui.edu/student-life">Student Life</a>
+                <a href="https://www.byui.edu/housing/">Housing</a>
+              </div>
+            </div>
+          </article>
+          <article class="final-fun__card" aria-labelledby="final-fun-outdoors">
+            <img src="assets/images/190710-mountainbiking-04.webp" width="1600" height="1600" loading="lazy" decoding="async" alt="Two mountain bikers follow a dirt trail through green brush.">
+            <div>
+              <h3 id="final-fun-outdoors">Explore Idaho’s Epic Landscape</h3>
+              <p>Spend a weekend mountain biking, hiking, or paddling in the mountains and valleys of eastern Idaho.</p>
+              <div class="final-fun__links">
+                <a href="https://visitidaho.org/regions/east/">Explore Eastern Idaho</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="news" class="final-news final-container" aria-labelledby="final-news-title">
+      <div class="final-news__heading">
+        <h2 id="final-news-title">News at BYU–Idaho</h2>
+        <a class="final-end-link" href="https://www.byui.edu/newsroom/">Visit the Newsroom</a>
+      </div>
+      <div class="final-news__grid">
+        <article class="final-news__card">
+          <img src="assets/images/dixon-sean-r.webp" width="1260" height="706" alt="Portrait of Sean R. Dixon." loading="lazy" decoding="async">
+          <div class="final-news__copy">
+            <p class="final-news__meta">Announcements <span aria-hidden="true">·</span> <time datetime="2026-12-10">December 10, 2026</time></p>
+            <h3><a class="final-end-link" href="https://www.byui.edu/newsroom/announcements/sean-r-dixon-to-speak-at-fall-commencement">Sean R. Dixon to Speak at Fall Commencement</a></h3>
+            <p>Sean R. Dixon will address graduating students at the December 17 commencement in the BYU-Idaho Center.</p>
+          </div>
+        </article>
+        <article class="final-news__card">
+          <img src="assets/images/news-rascal-flatts.jpg" width="800" height="534" alt="The three members of Rascal Flatts perform onstage." loading="lazy" decoding="async">
+          <div class="final-news__copy">
+            <p class="final-news__meta">Campus Events <span aria-hidden="true">·</span> <time datetime="2026-11-18">November 18, 2026</time></p>
+            <h3><a class="final-end-link" href="https://www.byui.edu/live/https%3A/www.byui.edu/newsroom/categories/campus-events/country-rascal-flatts-coming-to-byu-idaho-this-spring">Country Rascal Flatts Coming to BYU-Idaho This Spring</a></h3>
+            <p>Rascal Flatts will perform at the BYU-Idaho Center on March 20, 2027.</p>
+          </div>
+        </article>
+        <article class="final-news__card">
+          <img src="assets/images/news-brian-ellis.png" width="800" height="449" alt="Brian Ellis stands beside a railing in a sunlit atrium." loading="lazy" decoding="async">
+          <div class="final-news__copy">
+            <p class="final-news__meta">Career-Ready <span aria-hidden="true">·</span> <time datetime="2026-11-13">November 13, 2026</time></p>
+            <h3><a class="final-end-link" href="https://www.byui.edu/newsroom/categories/career-ready/a-professors-guidance-opened-the-door-to-prestigious-graduate-program">A Professor’s Guidance Opened the Door to Prestigious Graduate Program</a></h3>
+            <p>A conversation with a business professor encouraged Brian Ellis to consider graduate school sooner and pursue an opportunity at the University of Chicago Booth School of Business.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="whats-next" class="final-next" aria-labelledby="final-next-title">
+      <div class="final-container final-next__inner">
+        <div>
+          <h2 id="final-next-title">What’s Next</h2>
+          <p>Ready to see yourself at BYU–Idaho? Start your application, ask a question, or come explore campus.</p>
+        </div>
+        <div class="final-next__actions">
+          <a class="final-button" href="https://www.byui.edu/admissions/apply">Apply</a>
+          <a class="final-button final-button--outline" href="https://info.byui.edu/">Request More Info</a>
+          <a class="final-end-link" href="https://www.byui.edu/campus-tours/">Visit Campus</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="final-footer">
+    <img class="final-footer__aerial" src="assets/images/210519-campus-aerial-25-footer.png" width="1920" height="574" alt="Aerial view of the BYU-Idaho campus and surrounding Rexburg." loading="lazy" decoding="async">
+    <div class="final-footer__main">
+      <div class="final-container final-footer__grid">
+        <div class="final-footer__identity">
+          <img src="assets/images/byu-i-footer-logo.svg" width="136" height="79" alt="BYU-Idaho" loading="lazy">
+          <p>Rexburg, Idaho</p>
+        </div>
+        <div>
+          <h2>Welcome Center</h2>
+          <address>101 E. Viking Drive<br>Rexburg, ID 83460</address>
+          <ul>
+            <li><a href="tel:+12084961411">Call 208-496-1411</a></li>
+            <li><a href="mailto:ask@byui.edu">ask@byui.edu</a></li>
+          </ul>
+        </div>
+        <nav aria-labelledby="final-footer-resources">
+          <h2 id="final-footer-resources">University Resources</h2>
+          <ul class="final-footer__resources">
+            <li><a href="https://www.byui.edu/contact/">Get Help</a></li>
+            <li><a href="https://www.byui.edu/speeches/devotionals">Devotionals</a></li>
+            <li><a href="https://maps.byui.edu/">Campus Map</a></li>
+            <li><a href="https://www.byui.edu/campus-tours/">Campus Tours</a></li>
+            <li><a href="https://www.byui.edu/human-resources/">Employment</a></li>
+            <li><a href="https://www.byui.edu/giving/">Give to BYU–Idaho</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <div class="final-footer__lower">
+      <div class="final-container">
+        <p><strong>Unofficial BYU–Idaho homepage · Student project by Karina Larson.</strong></p>
+        <p>This page was created for coursework. The official university website is linked below.</p>
+        <nav aria-label="Site information">
+          <ul>
+            <li><a href="https://www.byui.edu/">Official BYU–Idaho homepage</a></li>
+            <li><a href="../index.html">Return to portfolio</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

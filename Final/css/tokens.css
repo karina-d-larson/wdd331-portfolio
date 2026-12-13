@@ -1,0 +1,28 @@
+/* Brand colors and page-specific semantic roles; shared spacing stays reusable. */
+html.final-page {
+    color-scheme: light dark;
+    --final-brand-blue: #006eb6;
+    --final-heading: light-dark(var(--final-brand-blue), color-mix(in oklch, var(--final-brand-blue) 52%, white));
+    --final-deep-blue: #214491;
+    --final-sky-blue: #a0d4ed;
+    --final-bg: light-dark(#ffffff, #1a1c1e);
+    --final-surface: light-dark(#f7f8fa, #242629);
+    --final-text: light-dark(#1a1c1e, #f0f0f4);
+    --final-muted: light-dark(#45474a, #c6c6c9);
+    --final-link: light-dark(#006eb6, #a0d4ed);
+    --final-border: light-dark(#d9dde1, #45474a);
+    --final-focus: light-dark(#214491, #a0d4ed);
+    --final-content-width: 75rem;
+    /* Freely hosted substitutes for the licensed university fonts. */
+    --final-font-body: "Open Sans", Arial, sans-serif;
+    --final-font-heading: "Plus Jakarta Sans", Arial, sans-serif;
+}
+html.final-page:has(input[name="theme-preference"][value="light"]:checked) {
+    color-scheme: light;
+}
+html.final-page:has(input[name="theme-preference"][value="dark"]:checked) {
+    color-scheme: dark;
+}
+html.final-page:has(input[name="theme-preference"][value="system"]:checked) {
+    color-scheme: light dark;
+}
