@@ -19,7 +19,7 @@ Foundation: required shared css/main.css followed by scoped final CSS; shared sp
 Planned: responsive grid/flex layouts, scroll snapping on mobile videos, masonry-style desktop composition, animated gradient bubble, focus-visible and reduced-motion handling.
 
 ## Catalog Feature
-Pending: add a catalog card linking to Final/ and update README Pages after the page is ready.
+Visitors can reach the unofficial homepage through the Final Project card near the beginning of the Course Work section on my portfolio homepage.
 
 ## Build Notes
 Stitch exports remain outside the repository as visual references. This is one responsive page, not separate light/dark/mobile/desktop documents. The header, hero, quick links, discipleship, and academics sections are implemented.

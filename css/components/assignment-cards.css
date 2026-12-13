@@ -45,3 +45,13 @@
         }
     }
 }
+
+.assignment-card--featured {
+    border-inline-start: 4px solid var(--color-accent);
+}
+
+.assignment-card__label {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-semibold);
+}

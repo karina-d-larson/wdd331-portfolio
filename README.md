@@ -20,6 +20,7 @@ Each week new pages are added and styles updated as I work through the course as
 
 ### Course Work
 
+- [BYU–Idaho Unofficial Homepage](Final/) — Final Project
 - [Custom Properties and Nesting](unit-1/custom-properties/)
 - [Layered Components](unit-2/layered-components/)
 - [Visual Effects](unit-3/visual-effects/)
