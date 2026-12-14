@@ -21,7 +21,7 @@
     }
     menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
     document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && !desktop.matches && !navigation.hidden) setMenu(false, true);
+        if (event.key === 'Escape' && !document.querySelector('.final-story-dialog[open]') && !desktop.matches && !navigation.hidden) setMenu(false, true);
     });
     desktop.addEventListener('change', syncNavigation);
     syncNavigation();
@@ -33,6 +33,7 @@
     const saveData = navigator.connection?.saveData;
     let userPaused = reducedMotion.matches || Boolean(saveData);
     let inView = true;
+    let storyDialogActive = false;
     function updatePlaybackLabel() {
         playback.textContent = video.paused ? 'Play background video' : 'Pause background video';
     }
@@ -56,7 +57,7 @@
         updatePlaybackLabel();
     });
     function syncPlayback() {
-        if (document.hidden || !inView || userPaused) video.pause();
+        if (document.hidden || !inView || userPaused || storyDialogActive) video.pause();
         else play();
     }
     const observer = new IntersectionObserver(entries => {
@@ -65,6 +66,10 @@
     });
     observer.observe(video);
     document.addEventListener('visibilitychange', syncPlayback);
+    document.addEventListener('final-story-dialog-change', event => {
+        storyDialogActive = event.detail;
+        syncPlayback();
+    });
     reducedMotion.addEventListener('change', () => {
         if (reducedMotion.matches) { userPaused = true; video.pause(); }
     });
@@ -78,18 +83,24 @@
     const track = section.querySelector('.final-stories__track');
     const cards = [...track.querySelectorAll('.final-story')];
     const videos = cards.map(card => card.querySelector('video'));
-    const playButtons = cards.map(card => card.querySelector('.final-story__play'));
     const toggle = section.querySelector('.final-stories__toggle');
     const navigation = section.querySelector('.final-stories__navigation');
     const position = navigation.querySelector('.final-stories__position');
     const [previous, next] = navigation.querySelectorAll('button');
     const desktop = matchMedia('(min-width: 64rem)');
+    const fineHover = matchMedia('(hover: hover) and (pointer: fine)');
+    const dialog = document.querySelector('.final-story-dialog');
+    const dialogVideo = dialog.querySelector('video');
+    const dialogError = dialog.querySelector('.final-story-dialog__error');
+    let dialogTrigger = null;
+    let restoredTrigger = null;
+    let expanded = null;
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const connection = navigator.connection;
     let enabled = !reducedMotion.matches && !connection?.saveData;
     let active = 0;
     let hovered = null;
-    let requested = null;
+    let preferFocus = true;
     let current = null;
     let frame = 0;
 
@@ -113,12 +124,33 @@
         position.textContent = `${active + 1} of ${cards.length}`;
         previous.setAttribute('aria-disabled', String(active === 0));
         next.setAttribute('aria-disabled', String(active === cards.length - 1));
-        playButtons.forEach((button, index) => {
-            const playing = requested === index && current === index;
-            button.disabled = !enabled;
-            button.textContent = playing ? 'Ⅱ' : '▶';
-            button.setAttribute('aria-label', playing ? 'Pause preview' : 'Play preview');
+    }
+
+    const columnWidths = ['--story-column-one', '--story-column-two', '--story-column-three'];
+
+    function arrange(index) {
+        if (index === expanded) return;
+        // Read the card's current column before replacing placements.
+        const column = index === null ? null : Number(getComputedStyle(cards[index]).gridColumnStart);
+        if (expanded !== null) delete cards[expanded].dataset.expanded;
+        expanded = index;
+        columnWidths.forEach(property => track.style.removeProperty(property));
+
+        if (index === null) {
+            delete track.dataset.expandedGallery;
+            return;
+        }
+
+        const neighbors = [1, 2, 3].filter(value => value !== column);
+        let slot = 0;
+        cards.forEach((card, i) => {
+            card.style.setProperty('--story-column', i === index ? column : neighbors[slot % 2]);
+            card.style.setProperty('--story-row', slot < 2 ? 1 : 4);
+            if (i !== index) slot++;
         });
+        track.style.setProperty(columnWidths[column - 1], 'calc((33rem + 5 * var(--space-md)) * 9 / 16)');
+        cards[index].dataset.expanded = '';
+        track.dataset.expandedGallery = '';
     }
 
     function sync() {
@@ -130,10 +162,17 @@
             active = track.scrollLeft > 0 && track.scrollLeft >= track.scrollWidth - track.clientWidth - 2
                 ? cards.length - 1 : nearest;
         }
-        const focused = cards.findIndex(card => card.contains(document.activeElement) &&
-            !document.activeElement.matches('.final-story__play'));
-        const candidate = desktop.matches ? requested ?? (focused < 0 ? hovered : focused) : active;
-        const eligible = enabled && !document.hidden && candidate !== null &&
+        const focus = document.activeElement;
+        const focused = focus === restoredTrigger ? -1 : cards.findIndex(card => card.contains(focus));
+        const focusedCard = focused < 0 ? null : focused;
+        const wideIntent = preferFocus ? focusedCard ?? hovered : hovered ?? focusedCard;
+        const expand = desktop.matches && !dialogTrigger
+            ? wideIntent : null;
+
+        arrange(expand);
+
+        const candidate = desktop.matches ? wideIntent : active;
+        const eligible = enabled && !dialogTrigger && !document.hidden && candidate !== null &&
             visibleFraction(cards[candidate]) >= (desktop.matches ? 0.3 : 0.55) ? candidate : null;
 
         if (eligible !== current) {
@@ -161,7 +200,6 @@
 
     toggle.addEventListener('click', () => {
         enabled = !enabled;
-        if (!enabled) requested = null;
         sync();
     });
     navigation.addEventListener('click', event => {
@@ -177,48 +215,108 @@
     cards.forEach((card, index) => {
         const video = videos[index];
         video.addEventListener('playing', () => {
-            if (current === index && enabled && !document.hidden) card.dataset.playing = '';
+            if (current === index && enabled && !dialogTrigger && !document.hidden) card.dataset.playing = '';
             else stop(index);
         });
         video.addEventListener('error', () => delete card.dataset.playing);
-        card.addEventListener('pointerenter', event => {
-            if (event.pointerType === 'touch') return;
-            if (requested !== index) requested = null;
-            hovered = index;
-            sync();
-        });
-        card.addEventListener('pointerleave', () => {
-            if (hovered === index) hovered = null;
-            sync();
-        });
-        playButtons[index].addEventListener('click', () => {
-            requested = requested === index ? null : index;
-            hovered = null;
-            sync();
-        });
-        playButtons[index].hidden = false;
     });
 
-    track.addEventListener('focusin', event => {
-        if (!event.target.matches('.final-story__play')) {
-            requested = null;
-        }
+    // Reflow can fire pointerenter/leave without a physical mouse move.
+    // Update hover intent on pointer movement, rather than on those synthetic crossings.
+    track.addEventListener('pointermove', event => {
+        if (event.pointerType !== 'mouse' || !fineHover.matches || dialogTrigger) return;
+        const index = cards.indexOf(event.target.closest('.final-story'));
+        // Keep the current card while crossing the gallery's gutters.
+        if (index < 0 || hovered === index) return;
+        hovered = index;
+        preferFocus = false;
         schedule();
     });
-    track.addEventListener('focusout', schedule);
+    track.addEventListener('pointerleave', () => {
+        hovered = null;
+        schedule();
+    });
+
+    if (typeof dialog.showModal === 'function') {
+        const title = dialog.querySelector('h2');
+        const original = dialog.querySelector('.final-story-dialog__original');
+        cards.forEach((card, index) => {
+            const link = card.querySelector('.final-story__frame');
+            link.setAttribute('aria-haspopup', 'dialog');
+            link.addEventListener('keydown', event => {
+                if (event.key !== ' ' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+                event.preventDefault();
+                if (!event.repeat) link.click();
+            });
+            link.addEventListener('click', event => {
+                if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+                    event.metaKey || event.shiftKey || event.altKey || dialog.open) return;
+
+                title.textContent = card.querySelector('h3').textContent;
+                original.href = link.href;
+                try {
+                    dialog.showModal();
+                } catch {
+                    return; // Native link navigation still works.
+                }
+
+                event.preventDefault();
+                dialogTrigger = link;
+                hovered = null;
+                document.dispatchEvent(new CustomEvent('final-story-dialog-change', { detail: true }));
+                sync();
+                dialogError.hidden = true;
+                dialogVideo.poster = videos[index].poster;
+                dialogVideo.src = videos[index].dataset.src;
+                dialogVideo.play().catch(() => { /* Native Play remains available. */ });
+            });
+        });
+
+        dialogVideo.addEventListener('error', () => {
+            if (dialog.open) dialogError.hidden = false;
+        });
+
+        dialog.addEventListener('close', () => {
+            dialogVideo.pause();
+            dialogVideo.removeAttribute('src');
+            dialogVideo.removeAttribute('poster');
+            dialogVideo.load();
+
+            restoredTrigger = dialogTrigger;
+            restoredTrigger?.focus({ preventScroll: true });
+            dialogTrigger = null;
+            document.dispatchEvent(new CustomEvent('final-story-dialog-change', { detail: false }));
+            sync();
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && dialog.open) dialogVideo.pause();
+        });
+    }
+
+    track.addEventListener('focusin', event => {
+        if (!dialogTrigger && event.target !== restoredTrigger) {
+            restoredTrigger = null;
+            preferFocus = true;
+        }
+        sync();
+    });
+    track.addEventListener('focusout', event => {
+        if (event.target === restoredTrigger && !dialogTrigger) restoredTrigger = null;
+        schedule();
+    });
     track.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     desktop.addEventListener('change', () => {
-        requested = null;
         hovered = null;
         sync();
     });
+    fineHover.addEventListener('change', schedule);
     document.addEventListener('visibilitychange', sync);
     function respectMotionPreference() {
         if (reducedMotion.matches || connection?.saveData) {
             enabled = false;
-            requested = null;
             sync();
         }
     }

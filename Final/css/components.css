@@ -193,9 +193,19 @@
     color: white;
 }
 
+.final-home .final-story__frame {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.final-home .final-story__frame:focus-visible {
+    outline-color: white;
+    outline-offset: -5px;
+}
+
 .final-home .final-story__media {
     position: absolute;
-    z-index: -1;
     inset: 0;
     inline-size: 100%;
     block-size: 100%;
@@ -208,6 +218,8 @@
 .final-home .final-story[data-playing] .final-story__video { visibility: visible; }
 
 .final-home .final-story__caption {
+    position: relative;
+    pointer-events: none;
     padding: 2rem 1rem 0.75rem;
     background: linear-gradient(to top, rgb(8 15 20 / 0.98) 0 72%, transparent);
 }
@@ -221,43 +233,18 @@
     text-wrap: pretty;
 }
 
-.final-home .final-story__caption a {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-content: center;
-    column-gap: 0.35em;
-    min-block-size: 44px;
-    color: white;
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-underline-offset: 0.2em;
-}
-
-.final-home .final-story__caption a:focus-visible,
-.final-home .final-story__play:focus-visible {
-    outline-color: white;
-    outline-offset: 2px;
-}
-
-.final-home .final-story__play { display: none; }
-
-@media (min-width: 64rem) and (any-pointer: coarse) {
-    .final-home .final-story__play {
-        position: absolute;
-        inset-block-start: 0.75rem;
-        inset-inline-end: 0.75rem;
-        display: grid;
-        place-items: center;
-        padding: 0;
-        background: var(--final-brand-ink);
-        color: white;
-    }
-}
-
-@property --final-fun-rim-angle {
-    syntax: "<angle>";
-    inherits: false;
-    initial-value: 315deg;
+.final-home .final-story__play {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    border: 1px solid rgb(255 255 255 / 0.75);
+    border-radius: 50%;
+    background: var(--final-brand-ink);
+    color: var(--final-on-brand);
 }
 
 .final-home .final-fun h2,
@@ -472,3 +459,81 @@
 }
 
 .final-home .final-footer a:focus-visible { outline-color: #fff; }
+
+@media (min-width: 64rem) {
+    .final-home .final-story[data-expanded] article {
+        grid-template-rows: minmax(0, 1fr) auto;
+        align-items: stretch;
+    }
+
+    .final-home .final-story[data-expanded] .final-story__frame {
+        position: relative;
+        z-index: auto;
+        min-block-size: 0;
+    }
+
+    .final-home .final-story[data-expanded] .final-story__media {
+        object-fit: contain;
+    }
+
+    .final-home .final-story[data-expanded] .final-story__caption {
+        pointer-events: auto;
+        padding-block-start: 0.75rem;
+        background: none;
+    }
+}
+
+.final-home .final-story-dialog {
+    box-sizing: border-box;
+    inline-size: min(36rem, calc(100% - 1.5rem));
+    max-block-size: calc(100dvb - 1.5rem);
+    margin: auto;
+    padding: var(--space-md);
+    overflow: auto;
+    border: 1px solid var(--final-control-border);
+    border-radius: var(--radius-md);
+    background: var(--final-bg);
+    color: var(--final-text);
+}
+
+.final-home .final-story-dialog::backdrop { background: rgb(0 0 0 / 0.65); }
+
+.final-home .final-story-dialog__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+.final-home .final-story-dialog__header h2 {
+    margin: 0;
+    font: 700 clamp(1rem, 3vw, 1.35rem) / 1.25 var(--final-font-heading);
+    overflow-wrap: anywhere;
+}
+
+.final-home .final-story-dialog__header button {
+    min-block-size: 44px;
+    padding-inline: var(--space-md);
+    border: 1px solid var(--final-control-border);
+    border-radius: var(--radius-sm);
+    background: var(--final-surface);
+    color: var(--final-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.final-home .final-story-dialog__video {
+    display: block;
+    inline-size: min(100%, 26rem);
+    block-size: min(58dvb, 34rem);
+    min-block-size: 8rem;
+    margin: var(--space-md) auto var(--space-sm);
+    background: var(--final-brand-ink);
+    object-fit: contain;
+}
+
+.final-home .final-story-dialog__original {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+}
