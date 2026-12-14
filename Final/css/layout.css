@@ -145,7 +145,7 @@
     .final-home .final-stories__track {
         grid-auto-flow: row;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        grid-template-rows: repeat(6, minmax(5.5rem, auto));
+        grid-template-rows: repeat(6, 5.5rem);
         gap: var(--space-md);
         overflow: visible;
         padding: 0;
@@ -158,6 +158,20 @@
     .final-home .final-story:nth-child(3) { grid-area: 1 / 3 / 5 / 4; }
     .final-home .final-story:nth-child(4) { grid-area: 4 / 1 / 7 / 2; }
     .final-home .final-story:nth-child(5) { grid-area: 5 / 3 / 7 / 4; }
+    .final-home .final-stories__track[data-expanded-gallery] {
+        grid-template-columns: minmax(0, var(--story-column-one, 1fr))
+            minmax(0, var(--story-column-two, 1fr))
+            minmax(0, var(--story-column-three, 1fr));
+    }
+
+    .final-home .final-stories__track[data-expanded-gallery] > .final-story {
+        grid-area: var(--story-row) / var(--story-column) / span 3;
+    }
+
+    .final-home .final-stories__track[data-expanded-gallery] > .final-story[data-expanded] {
+        grid-row: 1 / -1;
+    }
+
     .final-home .final-stories__navigation { display: none; }
 }
 

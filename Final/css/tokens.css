@@ -35,9 +35,6 @@ html.final-page {
     --final-link: light-dark(var(--final-brand-blue), var(--final-brand-tint));
     --final-link-hover: light-dark(var(--final-brand-hover), color-mix(in oklch, var(--final-brand-tint) 75%, white));
     --final-focus: light-dark(var(--final-brand-hover), var(--final-brand-tint));
-    --final-photo-backing: light-dark(
-        color-mix(in oklch, var(--final-brand-blue) 30%, transparent),
-        color-mix(in oklch, var(--final-heading-tint) 32%, transparent));
     --final-brand-control-border: light-dark(var(--final-brand-blue), var(--final-heading-tint));
 
     /* Fixed bands and media treatments share a deep, low-chroma brand shade. */

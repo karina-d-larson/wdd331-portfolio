@@ -215,7 +215,11 @@
       "poster_source": "https://brightspotcdn.byui.edu/dims4/default/0492149/2147483647/strip/true/crop/3360x1890+0+105/resize/800x450!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2Fbc%2F36%2F97014cfa441796cfbfa8c04be356%2Fchris-taylor-reel-thumbnail.png",
       "metadata_source": "https://www.byui.edu/",
       "full_story_url": "https://brightspotcdn.byui.edu/c9/8b/d955d7774c8bbab2e4444cd21a4f/260112-christaylor-v1-compressed.mp4",
-      "destination": "BYU-Idaho video (MP4)"
+      "destination": "BYU-Idaho video (MP4)",
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "9:16",
+      "duration_seconds": 59.861
     },
     {
       "title": "BYU-Idaho Is Affordable and Life-Changing. I Would Honestly Pay More for an Experience Like This.",
@@ -225,7 +229,11 @@
       "poster_source": "https://brightspotcdn.byui.edu/dims4/default/ea4b2e6/2147483647/strip/true/crop/3360x1890+0+105/resize/800x450!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F0e%2F55%2F48ae8c3f43ce8451086b796fb03d%2Fdaniel-reel-thumbnail.png",
       "metadata_source": "https://www.byui.edu/",
       "full_story_url": "https://brightspotcdn.byui.edu/38/dd/2f316fdd49399b8bbca0ef970dd0/251007-danielrubio-v3-1.mp4",
-      "destination": "BYU-Idaho video (MP4)"
+      "destination": "BYU-Idaho video (MP4)",
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "9:16",
+      "duration_seconds": 30.08
     },
     {
       "title": "I’m a World Champion Pizza Maker, and BYU-Idaho Helped Me Get There.",
@@ -235,7 +243,11 @@
       "poster_source": "https://brightspotcdn.byui.edu/dims4/default/420b100/2147483647/strip/true/crop/3360x1890+0+105/resize/800x450!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F6f%2Ff0%2F797bca184ec5a4caf440d946ba1d%2Femily-reel-thumbnail.png",
       "metadata_source": "https://www.byui.edu/",
       "full_story_url": "https://brightspotcdn.byui.edu/e6/45/22657d164e988cde06d8d58d4196/250918-emilyjoyner-website-v1-1.mp4",
-      "destination": "BYU-Idaho video (MP4)"
+      "destination": "BYU-Idaho video (MP4)",
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "9:16",
+      "duration_seconds": 65.664
     },
     {
       "title": "Coming to BYU-Idaho Has Opened Doors for Me That Wouldn’t Have Been Opened Anywhere Else.",
@@ -245,7 +257,11 @@
       "poster_source": "https://brightspotcdn.byui.edu/dims4/default/9a4df40/2147483647/strip/true/crop/3360x1890+0+105/resize/800x450!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2Fa8%2F40%2Fef2cc69742869fe6ec936923889f%2Fmitchell-reel-thumbnail.png",
       "metadata_source": "https://www.byui.edu/",
       "full_story_url": "https://brightspotcdn.byui.edu/6f/7e/7732380a4a1e96ed70c0f17ba198/251007-mitchell-v3-1.mp4",
-      "destination": "BYU-Idaho video (MP4)"
+      "destination": "BYU-Idaho video (MP4)",
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "9:16",
+      "duration_seconds": 50.688
     },
     {
       "title": "Hands-on Experience in an English Class",
@@ -255,7 +271,11 @@
       "poster_source": "https://brightspotcdn.byui.edu/dims4/default/85e0c67/2147483647/strip/true/crop/3360x1890+0+105/resize/800x450!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2Fb5%2Fa7%2F9aa800e048459bda0cf74c1d87ca%2Fbrittany-reel-thumbnail.png",
       "metadata_source": "https://www.byui.edu/",
       "full_story_url": "https://brightspotcdn.byui.edu/e6/85/a2c60d92480a9d3157dc7bb50c30/251007-brittany-v2.mp4",
-      "destination": "BYU-Idaho video (MP4)"
+      "destination": "BYU-Idaho video (MP4)",
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "9:16",
+      "duration_seconds": 40.107
     }
   ]
 }
