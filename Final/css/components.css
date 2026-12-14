@@ -263,8 +263,52 @@
     color: var(--final-muted);
 }
 
+/* Main bubble shimmer. Adjust the travel and tint settings here.
+   In light-dark(), the first value is Light and the second is Dark. */
+@property --final-fun-shimmer-progress {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
+.final-home :is(.final-fun__bubble, .final-fun__drifter-surface) {
+    --final-fun-shimmer-duration: 12s;
+    --final-fun-shimmer-travel-x: 27%;
+    --final-fun-shimmer-travel-y: 10%;
+    --final-fun-shimmer-tint: light-dark(
+        oklch(from var(--final-brand-blue) l c h / 0.49),
+        oklch(from var(--final-brand-tint) l c h / 0.38)
+    );
+    --final-fun-shimmer-blue: light-dark(
+        oklch(from var(--final-brand-blue) l c h / 0.30),
+        oklch(from var(--final-brand-blue) l c h / 0.22)
+    );
+    --final-fun-bubble-base: light-dark(
+        oklch(from var(--final-brand-blue) l c h / 0.13),
+        oklch(from var(--final-brand-tint) l c h / 0.09)
+    );
+    --final-fun-bubble-rim: light-dark(
+        color-mix(in srgb, var(--final-link) 68%, transparent),
+        color-mix(in srgb, var(--final-link) 42%, transparent)
+    );
+    border: 1px solid var(--final-fun-bubble-rim);
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 40% 34%, rgb(255 255 255 / 0.14), transparent 56%),
+        radial-gradient(
+            ellipse 47% 36% at
+                calc(50% + var(--final-fun-shimmer-progress, 0) * var(--final-fun-shimmer-travel-x))
+                calc(57% - var(--final-fun-shimmer-progress, 0) * var(--final-fun-shimmer-travel-y)),
+            var(--final-fun-surface-tint, var(--final-fun-shimmer-tint)) 12%,
+            var(--final-fun-surface-blue, var(--final-fun-shimmer-blue)) 54%,
+            transparent 100%
+        ),
+        var(--final-fun-bubble-base);
+}
+
 .final-home .final-fun__bubble {
     position: relative;
+    z-index: 1;
     isolation: isolate;
     display: grid;
     place-content: center;
@@ -272,12 +316,6 @@
     inline-size: min(100%, clamp(11rem, 25vw, 18rem));
     aspect-ratio: 1;
     padding: var(--space-md);
-    border: 1px solid color-mix(in srgb, var(--final-link) 42%, transparent);
-    border-radius: 50%;
-    background:
-        radial-gradient(ellipse at 40% 34%, rgb(255 255 255 / 0.14), transparent 56%),
-        radial-gradient(circle at 55% 48%, transparent 42%, oklch(from var(--final-brand-tint) l c h / 0.38) 77%, oklch(from var(--final-brand-blue) l c h / 0.22)),
-        oklch(from var(--final-brand-tint) l c h / 0.09);
     box-shadow: inset 0 0 0.9rem oklch(from var(--final-brand-tint) l c h / 0.4), 0 0 1.2rem oklch(from var(--final-brand-tint) l c h / 0.15);
     color: var(--final-text);
     font: 700 clamp(1.125rem, 2.6vw, 1.65rem) / 1.25 var(--final-font-heading);
@@ -289,49 +327,67 @@
     font: 600 0.875rem / 1.4 var(--final-font-body);
 }
 
-.final-home .final-fun__bubble::before,
-.final-home .final-fun__bubble::after,
-.final-home .final-fun__stage::before,
-.final-home .final-fun__stage::after {
+.final-home :is(.final-fun__bubble, .final-fun__drifter-surface)::before,
+.final-home :is(.final-fun__bubble, .final-fun__drifter-surface)::after {
     content: "";
     position: absolute;
     pointer-events: none;
     border-radius: 50%;
 }
 
-.final-home .final-fun__bubble::before {
-    inset: 0.15rem;
-    background: conic-gradient(from var(--final-fun-rim-angle, 315deg), #fff9, transparent 19%, transparent 46%, oklch(from var(--final-brand-tint) l c h / 0.69) 65%, transparent 85%, #fff9);
+.final-home :is(.final-fun__bubble, .final-fun__drifter-surface)::before {
+    inset: var(--final-fun-highlight-inset, 0.15rem);
+    background: conic-gradient(from 315deg, #fff9, transparent 19%, transparent 46%, oklch(from var(--final-brand-tint) l c h / 0.69) 65%, transparent 85%, #fff9);
     mask-image: radial-gradient(transparent 62%, #000 72%);
 }
 
-.final-home .final-fun__bubble::after {
+.final-home :is(.final-fun__bubble, .final-fun__drifter-surface)::after {
     inset: 7%;
-    border: 0.2rem solid transparent;
+    border: var(--final-fun-highlight-width, 0.2rem) solid transparent;
     border-block-start-color: rgb(255 255 255 / 0.87);
     border-block-end-color: rgb(255 255 255 / 0.42);
     transform: rotate(-28deg);
 }
 
-.final-home .final-fun__stage::before,
-.final-home .final-fun__stage::after {
-    inline-size: clamp(1.5rem, 5vw, 3.25rem);
+.final-home .final-fun__drifter {
+    top: 0;
+    left: 0;
+    position: absolute;
+    pointer-events: none;
     aspect-ratio: 1;
-    border: 1px solid oklch(from var(--final-brand-blue) l c h / 0.24);
-    background: radial-gradient(circle at 35% 25%, #fff9, transparent 35%, oklch(from var(--final-brand-tint) l c h / 0.26) 72%);
 }
 
-.final-home .final-fun__stage::before { inset-block-start: 14%; inset-inline-start: 10%; }
-.final-home .final-fun__stage::after { inset-block-end: 10%; inset-inline-end: 9%; inline-size: 1.5rem; }
+/* Small bubble shimmer settings. Phase varies per bubble from 0 to 1.
+   Color strength scales the moving tint's opacity in both themes. */
+.final-home .final-fun__drifter-surface {
+    --final-fun-small-shimmer-duration: 10s;
+    --final-fun-small-shimmer-spread: 4s;
+    --final-fun-small-color-strength: 1;
+    --final-fun-shimmer-duration: calc(var(--final-fun-small-shimmer-duration) + var(--final-fun-small-shimmer-spread) * var(--final-fun-small-shimmer-phase));
+    --final-fun-shimmer-delay: calc(-1 * var(--final-fun-shimmer-duration) * var(--final-fun-small-shimmer-phase));
+    --final-fun-surface-tint: oklch(from var(--final-fun-shimmer-tint) l c h / calc(alpha * var(--final-fun-small-color-strength)));
+    --final-fun-surface-blue: oklch(from var(--final-fun-shimmer-blue) l c h / calc(alpha * var(--final-fun-small-color-strength)));
+    --final-fun-highlight-inset: 0.25px;
+    --final-fun-highlight-width: 1px;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
 
 @media (prefers-reduced-motion: no-preference) {
-    .final-home .final-fun__stage[data-shimmer] .final-fun__bubble::before {
-        animation: final-fun-reflection 4s ease-in-out;
+    .final-home :is(.final-fun__bubble, .final-fun__drifter-surface) {
+        animation: final-fun-shimmer var(--final-fun-shimmer-duration) ease-in-out var(--final-fun-shimmer-delay, 0s) infinite paused;
+    }
+
+    .final-home .final-fun__stage[data-shimmer] :is(.final-fun__bubble, .final-fun__drifter-surface) {
+        animation-play-state: running;
     }
 }
 
-@keyframes final-fun-reflection {
-    50% { --final-fun-rim-angle: 355deg; }
+@keyframes final-fun-shimmer {
+    0%, 100% { --final-fun-shimmer-progress: 0; }
+    25% { --final-fun-shimmer-progress: 1; }
+    75% { --final-fun-shimmer-progress: -1; }
 }
 
 .final-home .final-fun__card {
