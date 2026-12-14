@@ -48,7 +48,7 @@
     display: grid;
     align-items: center;
     min-block-size: clamp(21rem, 70vw, 37rem);
-    background: #152b39;
+    background: var(--final-brand-ink);
     color: #fff;
 }
 .final-home .final-hero__video {

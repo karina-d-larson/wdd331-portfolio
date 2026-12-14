@@ -1,17 +1,49 @@
 /* Brand colors and page-specific semantic roles; shared spacing stays reusable. */
 html.final-page {
     color-scheme: light dark;
-    --final-brand-blue: #006eb6;
-    --final-heading: light-dark(var(--final-brand-blue), color-mix(in oklch, var(--final-brand-blue) 52%, white));
-    --final-deep-blue: #214491;
-    --final-sky-blue: #a0d4ed;
-    --final-bg: light-dark(#ffffff, #1a1c1e);
-    --final-surface: light-dark(#f7f8fa, #242629);
-    --final-text: light-dark(#1a1c1e, #f0f0f4);
-    --final-muted: light-dark(#45474a, #c6c6c9);
-    --final-link: light-dark(#006eb6, #a0d4ed);
-    --final-border: light-dark(#d9dde1, #45474a);
-    --final-focus: light-dark(#214491, #a0d4ed);
+    --final-brand-blue: #006EB6;
+    --final-seed-bg: #fff;
+    --final-seed-surface: #f7f8fa;
+    --final-seed-text: #1a1c1e;
+    --final-seed-muted: #45474a;
+    --final-seed-border: #d9dde1;
+
+    /* Bring the light surfaces down to charcoal. Retain only a trace of the surface tint. */
+    --final-bg: light-dark(var(--final-seed-bg),
+        oklch(from var(--final-seed-bg) calc(1.222 - l) 0 0));
+    --final-surface: light-dark(var(--final-seed-surface),
+        oklch(from var(--final-seed-surface) calc(1.246 - l) calc(c * 0.8) h));
+
+    /* Lift both text seeds, keeping muted copy visibly secondary. */
+    --final-text: light-dark(var(--final-seed-text),
+        oklch(from var(--final-seed-text) calc(l + 0.735) calc(c * 0.5) h));
+    --final-muted: light-dark(var(--final-seed-muted),
+        oklch(from var(--final-seed-muted) calc(l + 0.404) calc(c * 0.55) h));
+
+    /* Decorative dividers stay quiet. Interactive boundaries use a stronger contrast. */
+    --final-border: light-dark(var(--final-seed-border),
+        oklch(from var(--final-seed-border) calc(l - 0.49) calc(c * 0.7) h));
+    --final-control-border: light-dark(
+        oklch(from var(--final-seed-border) calc(l - 0.34) c h),
+        oklch(from var(--final-seed-border) calc(l - 0.33) c h));
+
+    /* Preserve the approved heading mix. Links and focus use a paler brand tint in Dark. */
+    --final-heading-tint: color-mix(in oklch, var(--final-brand-blue) 52%, white);
+    --final-brand-tint: color-mix(in oklch, var(--final-brand-blue) 34%, white);
+    --final-brand-hover: oklch(from var(--final-brand-blue) calc(l - 0.12) calc(c * 0.94) h);
+    --final-heading: light-dark(var(--final-brand-blue), var(--final-heading-tint));
+    --final-link: light-dark(var(--final-brand-blue), var(--final-brand-tint));
+    --final-link-hover: light-dark(var(--final-brand-hover), color-mix(in oklch, var(--final-brand-tint) 75%, white));
+    --final-focus: light-dark(var(--final-brand-hover), var(--final-brand-tint));
+    --final-photo-backing: light-dark(
+        color-mix(in oklch, var(--final-brand-blue) 30%, transparent),
+        color-mix(in oklch, var(--final-heading-tint) 32%, transparent));
+    --final-brand-control-border: light-dark(var(--final-brand-blue), var(--final-heading-tint));
+
+    /* Fixed bands and media treatments share a deep, low-chroma brand shade. */
+    --final-brand-ink: oklch(from var(--final-brand-blue) calc(l - 0.28) calc(c * 0.20) h);
+    --final-on-brand: #fff;
+    --final-logo-backing: light-dark(transparent, #fff);
     --final-content-width: 75rem;
     /* Freely hosted substitutes for the licensed university fonts. */
     --final-font-body: "Open Sans", Arial, sans-serif;
