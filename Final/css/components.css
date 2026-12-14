@@ -132,9 +132,10 @@
     font-size: 0.75rem;
     font-weight: 600;
 }
-.final-home .final-quick-links svg { color: var(--final-link); flex-shrink: 0; }
-.final-home .final-quick-links img {
-    object-fit: contain;
+.final-home .final-quick-links a > svg { color: var(--final-brand-blue); flex-shrink: 0; }
+.final-home .final-quick-links img { object-fit: contain; }
+.final-home .final-quick-links img,
+.final-home .final-quick-links a > svg {
     /* Preserve the original blue artwork on a light backing in either theme. */
     box-sizing: content-box;
     padding: 4px;
