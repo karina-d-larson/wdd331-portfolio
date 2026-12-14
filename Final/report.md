@@ -28,7 +28,7 @@ Stitch exports remain outside the repository as visual references. This is one r
 Implemented: official logo artwork (original blue artwork in both themes, with a white backing in Dark), responsive primary navigation with Escape-to-close, light/dark/system selection, decorative muted hero footage with pause/play control, reduced-motion/save-data default poster, and six official quick links. Motion pauses when the hero is out of view or the tab is hidden.
 
 ## Discipleship and Academics
-The mobile layout stacks copy and media, with a photo above the alumni quote. Wider screens place copy beside media, then place the alumni portrait beside the quote. Both photos are local BYU-Idaho WebP assets listed in assets/sources.json. The alumni graphic is cropped to the photograph in CSS, and the quote and attribution are available as HTML text.
+The mobile layout stacks copy and media, with a photo above the alumni quote. Wider screens place the Discipleship photo to the left of its copy. Academics keeps copy on the left and places the alumni portrait beside the quote at 64rem. Both photos are local BYU-Idaho WebP assets listed in assets/sources.json. The alumni graphic is cropped to the photograph in CSS, and the quote and attribution are available as HTML text.
 
 ## Student Stories
 
@@ -65,3 +65,32 @@ Chromium passed 30 local checks across 320, 390, 768, 1024, and 1440px in Light,
 The six major content headings use Brand Blue in Light and a lighter blue mixed from the same brand seed in OKLCH in Dark. They keep their existing sizes and Plus Jakarta Sans, with weight 700 and a 1.15 line height. The hero, video captions, and footer retain white text. The original blue header logo is now the only header image in both themes. A white backing in Dark keeps the artwork readable without a filter or color change. Its artwork dimensions and aspect ratio are preserved, and the original white footer logo remains in use.
 
 Chromium verified 30 width, theme, and URL-base combinations. The minimum measured heading contrast was 5.06:1 in Light and 6.96:1 in Dark. Headings wrapped without clipping, the header controls fit from 320px upward, and the single blue logo retained its intrinsic proportions. Keyboard focus, Auto with an emulated dark OS, the menu, hero, student-preview pause, bubble, and no-JavaScript rendering passed smoke checks. No page-wide overflow or uncaught browser exceptions were observed. Browser testing was local and limited to Chromium.
+
+## Seed-Based Color System
+
+The light seeds are Brand Blue `#006EB6`, page `#FFFFFF`, surface `#F7F8FA`, primary text `#1A1C1E`, muted text `#45474A`, and border `#D9DDE1`. The existing Light, Dark, and Auto radios select semantic roles through `light-dark()`. The approved dark heading mix still uses 52% Brand Blue and white in OKLCH. Dark links and focus use a paler mix, with a further lift for link hover.
+
+For example, the dark surface uses `oklch(from var(--final-seed-surface) calc(1.246 - l) calc(c * 0.8) h)`. This lowers the light seed into charcoal, keeps a small lightness step above the background, and reduces chroma to keep large surfaces nearly neutral. Dark text lifts each light text seed by a different amount, preserving the distinction between main and supporting copy. Decorative dividers use a quieter border role and interactive controls use a stronger one.
+
+Fixed treatments include the exact Brand Blue fill, white on brand and media, neutral translucent video scrims, white bubble highlights, and the white backing behind the original blue logo in Dark. Photos and logo artwork retain their original colors. The footer’s lower band and opaque media fallbacks share a deep low-chroma shade derived from Brand Blue.
+
+| Rendered pair | Light | Dark |
+| --- | ---: | ---: |
+| Primary text on page / surface | 17.09 / 16.08 | 15.32 / 13.54 |
+| Muted text on page / surface | 9.32 / 8.77 | 9.24 / 8.17 |
+| Section headings, minimum | 5.06 | 6.99 |
+| Links on page / surface | 5.38 / 5.06 | 10.57 / 9.35 |
+| White on Brand Blue / hover fill | 5.38 / 8.83 | 5.38 / 8.83 |
+| Theme selector labels, minimum including selected | 5.38 | 5.38 |
+| Footer links, blue / lower band | 5.38 / 16.17 | 5.38 / 16.17 |
+| Bubble main / supporting text, minimum sampled | 14.66 / 7.96 | 7.27 / 4.58 |
+| Control borders on page / surface | 4.73 / 4.45 | 3.76 / 3.33 |
+| Focus color on page / surface | 8.83 / 8.31 | 10.57 / 9.35 |
+
+Chromium resolved the rendered colors across 40 viewport, URL-base and theme combinations at 320, 390, 768, 1024 and 1440px. These covered Auto with both emulated system schemes and explicit themes overriding the opposite system preference. Browser checks covered hover, keyboard focus, disabled styling, persistence, and the saved Dark scheme with the deferred page script blocked. The menu, hero, student carousel and pause, and bubble reveal passed smoke checks. No page-wide overflow or uncaught exceptions were observed. Bubble ratios use raster sampling behind its text at desktop width. Video scrims were kept, and contrast was not sampled across every video frame. Verification used local Chromium. No deployment was made.
+
+## Feature Photography
+
+At 48rem, explicit Grid placement puts the Discipleship photo left and copy right. The photo rotates −1.4° and the Academics portrait rotates +1.4°. Static unblurred offset shadows use translucent Brand Blue in Light and a translucent brand tint in Dark. The upright quote is separated by a 1.25rem gap and sits beside the portrait from 64rem. Below 48rem the text stays first and both photos stay straight without offset shadows.
+
+Chromium passed 32 combinations across 320, 390, 767, 768, 769, 1023, 1024, and 1440px, Light and Dark, and both local URL bases. The 1024px check with 125% root text size and the Auto check with an emulated dark OS passed. Images decoded and retained cover fitting, and no overlap, horizontal overflow, or uncaught browser exceptions were observed. Keyboard focus, menu, hero, student preview pause, and bubble reveal passed smoke checks.

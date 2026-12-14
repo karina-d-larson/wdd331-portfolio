@@ -1,5 +1,6 @@
 /* Header, theme selector, and hero controls. */
 .final-home a { color: var(--final-link); }
+.final-home a:hover { color: var(--final-link-hover); }
 .final-home :focus-visible { outline: 3px solid var(--final-focus); outline-offset: 4px; }
 .final-home .final-sr-only {
     position: absolute;
@@ -25,7 +26,7 @@
     min-block-size: 44px;
     padding: 4px 6px;
     border-radius: var(--radius-sm);
-    background: light-dark(transparent, #fff);
+    background: var(--final-logo-backing);
 }
 .final-home .final-logo img { display: block; inline-size: 58px; block-size: auto; }
 
@@ -41,7 +42,7 @@
     margin: 0;
     padding: 3px;
     min-inline-size: 0;
-    border: 1px solid var(--final-border);
+    border: 1px solid var(--final-control-border);
     border-radius: 999px;
     background: var(--final-surface);
 }
@@ -65,7 +66,7 @@
     font-size: 0.75rem;
     font-weight: 600;
 }
-.final-home .final-theme input:checked + span { background: var(--final-brand-blue); color: #fff; }
+.final-home .final-theme input:checked + span { background: var(--final-brand-blue); color: var(--final-on-brand); box-shadow: inset 0 0 0 1px var(--final-brand-control-border); }
 .final-home .final-theme input:focus-visible { outline: none; }
 .final-home .final-theme input:focus-visible + span { outline: 3px solid var(--final-focus); outline-offset: 2px; }
 .final-home .final-menu-toggle {
@@ -73,7 +74,7 @@
     place-items: center;
     inline-size: 44px;
     block-size: 44px;
-    border: 1px solid var(--final-border);
+    border: 1px solid var(--final-control-border);
     border-radius: 50%;
     background: var(--final-bg);
     color: var(--final-text);
@@ -91,14 +92,14 @@
     align-items: center;
     min-block-size: 44px;
     padding: 0.5rem 1rem;
-    border: 1px solid var(--final-brand-blue);
+    border: 1px solid var(--final-brand-control-border);
     border-radius: 999px;
     background: var(--final-brand-blue);
-    color: #fff;
+    color: var(--final-on-brand);
     text-decoration: none;
     white-space: nowrap;
 }
-.final-home .final-button:hover { background: var(--final-deep-blue); color: #fff; }
+.final-home .final-button:hover { background: var(--final-brand-hover); color: var(--final-on-brand); }
 .final-home .final-button--outline { color: var(--final-link); background: transparent; border-color: var(--final-link); }
 .final-home .final-hero__playback {
     position: absolute;
@@ -166,7 +167,7 @@
     min-block-size: 44px;
     min-inline-size: 44px;
     padding-inline: 0.875rem;
-    border: 1px solid var(--final-border);
+    border: 1px solid var(--final-control-border);
     border-radius: 999px;
     background: var(--final-surface);
     color: var(--final-text);
@@ -176,7 +177,7 @@
 }
 
 .final-home .final-stories button:enabled:not([aria-disabled="true"]) { cursor: pointer; }
-.final-home .final-stories button:is(:disabled, [aria-disabled="true"]) { color: var(--final-muted); opacity: 0.65; }
+.final-home .final-stories button:is(:disabled, [aria-disabled="true"]) { color: var(--final-muted); border-color: var(--final-border); }
 .final-home .final-stories__position { font-variant-numeric: tabular-nums; }
 
 .final-home .final-story article {
@@ -188,7 +189,7 @@
     overflow: hidden;
     border: 1px solid var(--final-border);
     border-radius: 0.5rem;
-    background: #14222c;
+    background: var(--final-brand-ink);
     color: white;
 }
 
@@ -248,7 +249,7 @@
         display: grid;
         place-items: center;
         padding: 0;
-        background: #14222c;
+        background: var(--final-brand-ink);
         color: white;
     }
 }
@@ -288,9 +289,9 @@
     border-radius: 50%;
     background:
         radial-gradient(ellipse at 40% 34%, rgb(255 255 255 / 0.14), transparent 56%),
-        radial-gradient(circle at 55% 48%, transparent 42%, rgb(160 212 237 / 0.38) 77%, rgb(0 110 182 / 0.22)),
-        rgb(160 212 237 / 0.09);
-    box-shadow: inset 0 0 0.9rem rgb(160 212 237 / 0.4), 0 0 1.2rem rgb(160 212 237 / 0.15);
+        radial-gradient(circle at 55% 48%, transparent 42%, oklch(from var(--final-brand-tint) l c h / 0.38) 77%, oklch(from var(--final-brand-blue) l c h / 0.22)),
+        oklch(from var(--final-brand-tint) l c h / 0.09);
+    box-shadow: inset 0 0 0.9rem oklch(from var(--final-brand-tint) l c h / 0.4), 0 0 1.2rem oklch(from var(--final-brand-tint) l c h / 0.15);
     color: var(--final-text);
     font: 700 clamp(1.125rem, 2.6vw, 1.65rem) / 1.25 var(--final-font-heading);
     cursor: pointer;
@@ -313,7 +314,7 @@
 
 .final-home .final-fun__bubble::before {
     inset: 0.15rem;
-    background: conic-gradient(from var(--final-fun-rim-angle, 315deg), #fff9, transparent 19%, transparent 46%, #a0d4edb0 65%, transparent 85%, #fff9);
+    background: conic-gradient(from var(--final-fun-rim-angle, 315deg), #fff9, transparent 19%, transparent 46%, oklch(from var(--final-brand-tint) l c h / 0.69) 65%, transparent 85%, #fff9);
     mask-image: radial-gradient(transparent 62%, #000 72%);
 }
 
@@ -329,8 +330,8 @@
 .final-home .final-fun__stage::after {
     inline-size: clamp(1.5rem, 5vw, 3.25rem);
     aspect-ratio: 1;
-    border: 1px solid rgb(0 110 182 / 0.24);
-    background: radial-gradient(circle at 35% 25%, #fff9, transparent 35%, rgb(160 212 237 / 0.26) 72%);
+    border: 1px solid oklch(from var(--final-brand-blue) l c h / 0.24);
+    background: radial-gradient(circle at 35% 25%, #fff9, transparent 35%, oklch(from var(--final-brand-tint) l c h / 0.26) 72%);
 }
 
 .final-home .final-fun__stage::before { inset-block-start: 14%; inset-inline-start: 10%; }
@@ -437,7 +438,7 @@
 .final-home .final-next__actions .final-button { min-block-size: 44px; }
 
 .final-home .final-footer {
-    color: #fff;
+    color: var(--final-on-brand);
     font-size: 0.9375rem;
 }
 
@@ -448,7 +449,7 @@
 }
 
 .final-home .final-footer__main { background: var(--final-brand-blue); }
-.final-home .final-footer__lower { background: #14222c; }
+.final-home .final-footer__lower { background: var(--final-brand-ink); }
 .final-home .final-footer__identity img { display: block; }
 .final-home .final-footer h2 {
     color: inherit;
